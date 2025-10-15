@@ -157,22 +157,30 @@
 
                 <div class="col-md-6">
                   <label for="name-field" class="pb-2">Your Name</label>
-                  <input type="text" name="name" id="name-field" class="form-control" required>
+                  <input type="text" name="name" id="name-field" class="form-control" placeholder="Enter your name" required pattern="[A-Za-z\s]+">
+                  <small id="name-error" class="text-danger" style="display:none;"></small>
                 </div>
 
                 <div class="col-md-6">
                   <label for="email" class="pb-2">Your Email</label>
-                  <input type="email" class="form-control" name="email" id="email" required>
+                  <input type="email" class="form-control" name="email" id="email" required ="" placeholder="Enter your Email">
+                  <!-- <input type="email" id="email" name="email" placeholder="Enter your email"> -->
+                  <small id="email-error" class="text-danger" style="display:none;"></small>
+
                 </div>
 
                 <div class="col-md-12">
                   <label for="subject" class="pb-2">Subject</label>
-                  <input type="text" class="form-control" name="subject" id="subject" required>
+                  <input type="text" class="form-control" name="subject" id="subject" placeholder="Write the subject" required>
+                  <small id="subject-error" class="text-danger" style="display:none;"></small>
+
                 </div>
 
                 <div class="col-md-12">
                   <label for="message" class="pb-2">Message</label>
-                  <textarea class="form-control" name="message" rows="10" id="message" required></textarea>
+                  <textarea class="form-control" name="message" rows="10" id="message" required placeholder="Say some message"></textarea>
+                  <small id="message-error" class="text-danger" style="display:none;"></small>
+
                 </div>
 
                 <div class="col-md-12 text-center">
@@ -189,58 +197,100 @@
         </div>
 
 <script>
-    function sendmail() {
-      const name = document.getElementById("name-field").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const subject = document.getElementById("subject").value.trim();
-      const message = document.getElementById("message").value.trim();
+  function sendmail() {
+    const name = document.getElementById("name-field").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
 
-      const errorBox = document.querySelector(".error-message");
-      const successBox = document.querySelector(".sent-message");
-      const loadingBox = document.querySelector(".loading");
+    const loadingBox = document.querySelector(".loading");
+    const errorBox = document.querySelector(".error-message");
+    const successBox = document.querySelector(".sent-message");
 
-      errorBox.style.display = "none";
-      successBox.style.display = "none";
-      loadingBox.style.display = "none";
+    // Field-specific error elements
+    const nameError = document.getElementById("name-error");
+    const emailError = document.getElementById("email-error");
+    const subjectError = document.getElementById("subject-error");
+    const messageError = document.getElementById("message-error");
 
-      if (!name || !email || !subject || !message) {
-        errorBox.textContent = "⚠ Please fill in all fields.";
-        errorBox.style.display = "block";
-        return;
-      }
+    // Reset messages
+    [nameError, emailError, subjectError, messageError].forEach(el => {
+      el.style.display = "none";
+      el.textContent = "";
+    });
+    errorBox.style.display = "none";
+    successBox.style.display = "none";
+    loadingBox.style.display = "none";
 
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailPattern.test(email)) {
-        errorBox.textContent = "⚠ Please enter a valid email address.";
-        errorBox.style.display = "block";
-        return;
-      }
+    let valid = true;
+    
 
-      loadingBox.style.display = "block";
-
-      // Make sure these keys match your EmailJS template variables:
-      const parms = {
-        from_name: name,
-        from_email: email,
-        subject: subject,
-        message: message
-      };
-
-      emailjs.send("service_dgsnjao","template_0un4eqx",parms,"m8J9Mh0LiRy5UESG4")
-        .then(() => {
-          loadingBox.style.display = "none";
-          successBox.style.display = "block";
-          document.getElementById("contact-form").reset();
-        })
-        .catch((err) => {
-          loadingBox.style.display = "none";
-          errorBox.textContent = "❌ Failed to send. Try again later.";
-          errorBox.style.display = "block";
-          console.error("EmailJS Error:", err);
-        });
+    if (!name) {
+      nameError.textContent = "Please enter your name.";
+      nameError.style.display = "block";
+      valid = false;
     }
-  </script>
 
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email) {
+      emailError.textContent = "Please enter your email.";
+      emailError.style.display = "block";
+      valid = false;
+    } else if (!emailPattern.test(email)) {
+      emailError.textContent = "Please enter a valid email.";
+      emailError.style.display = "block";
+      valid = false;
+    }
+
+    if (!subject) {
+      subjectError.textContent = "Please enter a subject.";
+      subjectError.style.display = "block";
+      valid = false;
+    }
+
+    if (!message) {
+      messageError.textContent = "Please enter a message.";
+      messageError.style.display = "block";
+      valid = false;
+    }
+
+    const nameInput = document.getElementById("name");
+  nameError = document.getElementById("nameError"); // <p id="nameError"></p>
+
+if (!/^[A-Za-z\s]+$/.test(nameInput.value)) {
+  nameError.innerText = "Please enter a valid name (letters only)";
+  valid = false;
+} else {
+  nameError.innerText = "";
+}
+
+
+    if (!valid) return;
+
+    // Start sending
+    loadingBox.style.display = "block";
+
+    const params = {
+      from_name: name,
+      from_email: email,
+      subject: subject,
+      message: message
+    };
+
+    emailjs.send("service_dgsnjao", "template_0un4eqx", params, "m8J9Mh0LiRy5UESG4")
+      .then(() => {
+        loadingBox.style.display = "none";
+        successBox.style.display = "block";
+        document.getElementById("contact-form").reset();
+      })
+      .catch((err) => {
+        loadingBox.style.display = "none";
+        errorBox.textContent = "❌ Failed to send. Try again later.";
+        errorBox.style.display = "block";
+        console.error("EmailJS Error:", err);
+      });
+  }
+</script>
 <!-- end -->  </div><!-- end -->
 
         </div>
