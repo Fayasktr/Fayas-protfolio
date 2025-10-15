@@ -209,6 +209,7 @@
 
     // Field-specific error elements
     const nameError = document.getElementById("name-error");
+    const nameInput = document.getElementById("name");
     const emailError = document.getElementById("email-error");
     const subjectError = document.getElementById("subject-error");
     const messageError = document.getElementById("message-error");
@@ -226,9 +227,16 @@
     
 
     if (!name) {
-      nameError.textContent = "Please enter your name.";
+          nameError.textContent = "Please enter your name.";
       nameError.style.display = "block";
       valid = false;
+    } else if (!/^[A-Za-z\s]+$/.test(name)) {
+      nameError.textContent = "Please enter a valid name (letters only).";
+      nameError.style.display = "block";
+      valid = false;
+    } else {
+      nameError.textContent = "";
+      nameError.style.display = "none";
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -254,15 +262,7 @@
       valid = false;
     }
 
-    const nameInput = document.getElementById("name");
-  nameError = document.getElementById("nameError"); // <p id="nameError"></p>
-
-if (!/^[A-Za-z\s]+$/.test(nameInput.value)) {
-  nameError.innerText = "Please enter a valid name (letters only)";
-  valid = false;
-} else {
-  nameError.innerText = "";
-}
+  
 
 
     if (!valid) return;
