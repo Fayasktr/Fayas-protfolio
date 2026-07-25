@@ -15,7 +15,9 @@
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -46,17 +48,19 @@
           <li><a href="about.html">About</a></li>
           <li><a href="resume.html">Resume</a></li>
           <li><a href="Skills.html">Skills</a></li>
-          <li><a href="Projects.html" class="active">Projects</a></li> 
+          <li><a href="Projects.html" class="active">Projects</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>
 
       <div class="header-social-links">
-        <!--<a href=""><i class="bi bi-twitter-x"></i></a> -->
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/share/1YgLxMyCSo/"><i class="bi bi-facebook"></i></a>
+        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
+        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i
+            class="bi bi-linkedin"></i></a>
+        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i
+            class="bi bi-instagram"></i></a>
       </div>
 
     </div>
@@ -64,99 +68,193 @@
 
   <main class="main">
 
-    <!-- Portfolio Section -->
+    <!-- Portfolio/Projects Section -->
     <section id="portfolio" class="portfolio section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Projects</h2>
-        <p>Showcasing my creative and technical journey through hands-on web development projects.</p>
+        <h2>Featured Projects</h2>
+        <p>Production-grade web applications, developer tools, and full-stack solutions built with the MERN stack.</p>
       </div><!-- End Section Title -->
-      
-      <div data-aos="fade-up">
-        <hr style="border: 2px solid black; margin: 10px 0; width: 100%;">
-        <div class="container con" >
-          <!-- <div class="wheel_2">
-            <div class="Dis_1">
-              <h3 class="Dis">Custom Sim Racing Setup</h3>
-            </div>    
-            <div class="wheel">
-                <div class="wheel_1">
-                  <img src="assets/img/Gearbox.jpg" class="PI_1 round" alt="6-Speed Gearbox">
-                  <h5 class="Dis_2" >6-Speed Gearbox</h5>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row g-4">
+
+          <!-- Project 1: ZiGo (MAIN FEATURED PROJECT) -->
+          <div class="col-12">
+            <div class="card border-0 shadow-lg p-4 p-md-5 position-relative overflow-hidden"
+              style="background: var(--surface-color); border-radius: 16px; border-left: 6px solid #34b7a7 !important;">
+              <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
+                <div>
+                  <span class="badge bg-success px-3 py-2 fs-6 mb-2"><i class="bi bi-star-fill me-1"></i> Main Featured
+                    Project</span>
+                  <h3 class="fw-bold mb-1" style="color: var(--heading-color);">ZiGo — Gadget E-Commerce Platform</h3>
+                  <p class="text-muted mb-0">Production-grade e-commerce application for gadgets with full payment &
+                    wallet pipeline</p>
                 </div>
-                
-                <div class="wheel_1">
-                  <img src="assets/img/Padals.jpg" class="PI_1 round" alt="Pedals">
-                  <h5 class="Dis_2" >Pedals</h5>
+                <div class="d-flex gap-2">
+                  <a href="https://zigo.buzz" target="_blank" class="btn btn-sm btn-primary px-3 py-2"
+                    style="background: var(--accent-color); border: none; border-radius: 8px;">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Live Demo (zigo.buzz)
+                  </a>
+                  <a href="https://github.com/Fayasktr/ZiGo" target="_blank"
+                    class="btn btn-sm btn-outline-dark px-3 py-2" style="border-radius: 8px;">
+                    <i class="bi bi-github me-1"></i> Source Code
+                  </a>
                 </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-lg-8">
+                  <p>Built a gadget-focused e-commerce platform using MERN architecture with server-side rendered EJS
+                    templates following strict MVC principles. Features custom subdomain routing and modern responsive
+                    UI design.</p>
+                  <ul class="list-unstyled mb-3">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Authentication &
+                        Security:</strong> Integrated Google OAuth login and Express session control.</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Payments & Wallet
+                        System:</strong> Integrated Razorpay payment gateway along with a custom wallet/refund mechanism
+                      and admin reporting dashboard.</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Image
+                        Pipeline:</strong> Engineered multi-step image cropping and optimization using Cropper.js,
+                      Sharp, and Cloudinary.</li>
+                    <li class="mb-2"><i
+                        class="bi bi-check-circle-fill text-success me-2"></i><strong>Invoicing:</strong> Custom dynamic
+                      EJS invoice rendering system.</li>
+                  </ul>
+                </div>
+                <div class="col-lg-4 d-flex flex-column justify-content-between">
+                  <div>
+                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Technologies Used</h6>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                      <span class="badge bg-light text-dark border">MongoDB</span>
+                      <span class="badge bg-light text-dark border">Express.js</span>
+                      <span class="badge bg-light text-dark border">Node.js</span>
+                      <span class="badge bg-light text-dark border">EJS (MVC)</span>
+                      <span class="badge bg-light text-dark border">Razorpay</span>
+                      <span class="badge bg-light text-dark border">Google OAuth</span>
+                      <span class="badge bg-light text-dark border">Cloudinary</span>
+                      <span class="badge bg-light text-dark border">Sharp</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div> -->
-          <!-- <div>
-            <video class="vid round" autoplay loop muted>
-              <source src="assets/vid/Steering.mp4" type="video/mp4">
-            </video>
           </div>
-          <div class="disc">
-            <h5 class="Dis_2" >Steering Wheel with Force Feedback</h5>
-          </div> 
-          <div class="sim">
-            <h5 >What is a Sim Racing Wheel?</h5>
-            <p>A sim racing wheel is a specialized input device used in racing simulations to recreate the feel of real-world driving. Unlike standard controllers, sim racing wheels provide steering precision, force feedback, and pedal control, offering a highly immersive experience. They are widely used by gamers, hobbyists, and professional sim racers to simulate realistic driving mechanics.</p>
-            <h5 class="Dis_2" >Custom Sim Racing Setup (Ongoing Project)</h5>
-            <p>I am currently building a custom sim racing setup from scratch to replicate the feel of a real racing vehicle. This project involves a combination of electronics, mechanical components, and custom configurations, requiring both technical skill and hands-on effort.</p>
-            <ul>
-              <li>Components Used:</li>
-              <li>Arduino Leonardo – Main controller and USB interface</li>
-              <li>Rotary Encoder – Detects steering wheel rotation accurately</li>
-              <li>Motor Driver – Drives the motor to generate force feedback</li>
-              <li>E-bike Motor (scrap) – Repurposed to simulate steering resistance</li>
-              <li>Accelerator Pedals (scrap) – Used for throttle input</li>
-              <br>
-              <li>Software Used:</li>
-              <li>EMC Utility Lite – Configured to recognize the wheel and pedals as a USB game controller</li>
-            </ul>
-            <p>This is an ongoing project, built with dedication, creativity, and hard work. I continue to improve the force feedback response, pedal mechanics, and overall performance to make the setup more realistic and reliable.</p>
-            </div> -->
-          <!-- <hr style="border: 2px solid black; margin: 10px 0; width: 100%;"> -->
-          <div class="linkedin">
-              <h3 class="Dis">Amazon Clone website</h3>
-              <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7380801451947671552" height="723" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>          </div>
-          <p>This project is a static Amazon-style webpage created to practice front-end design using HTML and CSS.</p>
-          <p><a href="https://fayasktr.github.io/Amazon/">View Live Demo</a></p>
-          <hr style="border: 2px solid black; margin: 10px 0; width: 100%;">
-              <h3 class="Dis">Classmate Clone website</h3>
-              <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7381974371323662336" height="786" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>          
-              <p>This project is a static Classmate-style webpage created to practice front-end design using HTML and CSS.</p>
-              <p> <a href="https://fayasktr.github.io/Classmate-clone/">View Live Demo</a></p>
-              <hr style="border: 2px solid black; margin: 10px 0; width: 100%;">
 
-              <h3 class="Dis">Classmate Clone website</h3>
-              <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7381974371323662336" height="786" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>          
-              <p>This project is a static Classmate-style webpage created to practice front-end design using HTML and CSS.</p>
-              <p> <a href="https://fayasktr.github.io/Classmate-clone/">View Live Demo</a></p>
-          <hr style="border: 2px solid black; margin: 10px 0; width: 100%;">
+          <!-- Project 2: Zoho Notes (PRIORITY #2) -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 border-0 shadow-sm p-4"
+              style="background: var(--surface-color); border-radius: 14px; border-left: 4px solid #0284c7 !important;">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-info text-dark px-3 py-1 fs-6"><i class="bi bi-terminal me-1"></i> Developer Tool
+                  (Priority #2)</span>
+                <a href="https://zoho-notes.onrender.com" target="_blank" class="btn btn-sm btn-outline-primary"
+                  style="border-radius: 6px;">
+                  Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <h4 class="fw-bold mt-2 mb-2">Zoho Notes — JS Compiler & Notes App</h4>
+              <p class="text-muted small mb-3">Browser-based coding environment combining a live JavaScript runner with
+                an interactive notes-taking interface.</p>
 
+              <ul class="list-unstyled small mb-3">
+                <li class="mb-2"><i class="bi bi-code-square me-2 text-primary"></i><strong>Live Code Compiler:</strong>
+                  Execute and debug JavaScript snippets directly inside the browser.</li>
+                <li class="mb-2"><i class="bi bi-journal-check me-2 text-primary"></i><strong>Integrated Notes:</strong>
+                  Take structured coding notes side-by-side while practicing problem solving.</li>
+                <li class="mb-2"><i class="bi bi-lightning-charge me-2 text-primary"></i><strong>Practice
+                    Optimization:</strong> Designed to streamline daily coding exercises and snippet storage.</li>
+              </ul>
 
-          <!-- <h3 class="Dis">Classmate clone website</h3> -->
-          <!-- <img src="assets/img/Gsm.png" class="PI_1 round" alt="Smart_Home"> -->
-          <!-- <p style="margin-top: 20px;" >This project uses an Arduino Uno and a GSM module to control and automate home appliances remotely through a mobile phone. Three bulbs are connected to the system using a relay module and can be individually switched ON or OFF via phone commands.
+              <div class="mt-auto pt-3 border-top d-flex flex-wrap gap-2">
+                <span class="badge bg-secondary">JavaScript</span>
+                <span class="badge bg-secondary">Node.js</span>
+                <span class="badge bg-secondary">Express.js</span>
+                <span class="badge bg-secondary">Live Compiler</span>
+                <span class="badge bg-secondary">Render</span>
+              </div>
+            </div>
+          </div>
 
-  One of the bulbs works automatically using an LDR sensor, which turns the light ON at night and OFF during the day. A power socket is also connected through the relay module and can be controlled remotely.
+          <!-- Project 3: Hot Potato (PRIORITY #3) -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 border-0 shadow-sm p-4"
+              style="background: var(--surface-color); border-radius: 14px; border-left: 4px solid #ea580c !important;">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge bg-warning text-dark px-3 py-1 fs-6"><i class="bi bi-bar-chart-line me-1"></i>
+                  Engagement Platform</span>
+                <a href="https://hot-potato.onrender.com" target="_blank"
+                  class="btn btn-sm btn-outline-warning text-dark" style="border-radius: 6px;">
+                  Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+              </div>
+              <h4 class="fw-bold mt-2 mb-2">Hot Potato — Compliance & Engagement Platform</h4>
+              <p class="text-muted small mb-3">Multi-role MERN application built to monitor and drive English policy
+                compliance across student batches.</p>
 
-  For safety, a gas sensor is integrated into the system. If a gas leak is detected, the GSM module automatically makes a call to the user’s registered mobile number to alert.
+              <ul class="list-unstyled small mb-3">
+                <li class="mb-2"><i class="bi bi-people me-2 text-warning"></i><strong>Multi-Role Dashboard:</strong>
+                  Dedicated roles for Admin, Coordinator, and Students.</li>
+                <li class="mb-2"><i class="bi bi-envelope-at me-2 text-warning"></i><strong>Automated Emails:</strong>
+                  Scheduled compliance email digests powered by Nodemailer.</li>
+                <li class="mb-2"><i class="bi bi-trophy me-2 text-warning"></i><strong>Real-time Leaderboard:</strong>
+                  Live Chart.js analytics leaderboard driving batch competition.</li>
+              </ul>
 
-  This project demonstrates smart home control, automation, and safety using Arduino Uno, sensors, and GSM technology.</p> -->
-          <!-- <hr style="border: 2px solid black; margin: 10px 0; width: 100%;"> -->
+              <div class="mt-auto pt-3 border-top d-flex flex-wrap gap-2">
+                <span class="badge bg-secondary">Node.js</span>
+                <span class="badge bg-secondary">Express.js</span>
+                <span class="badge bg-secondary">MongoDB</span>
+                <span class="badge bg-secondary">Nodemailer</span>
+                <span class="badge bg-secondary">Chart.js</span>
+              </div>
+            </div>
+          </div>
 
-          <!-- <h3 class="Dis">Smart Home Automation Using Arduino and Bluetooth</h3>
-          <img src="assets/img/Blue.jpg" class="PI_1 round" alt="Smart_Home">
-          <p style="margin-top: 20px;" >This project is built using an Arduino Nano, a Bluetooth module, and a relay module to control home appliances wirelessly. Three light bulbs and one power socket are connected to the relays and can be switched ON or OFF using a mobile phone via a Bluetooth control app.
+          <!-- Project 4 & 5: Frontend Clones -->
+          <div class="col-12 mt-4">
+            <h4 class="fw-bold mb-3"><i class="bi bi-layout-text-window-reverse me-2"></i> Frontend UI Practice Projects
+            </h4>
+          </div>
 
-  This system provides a simple and efficient way to manage appliances remotely within Bluetooth range, making it suitable for home automation and energy control.</p>
+          <div class="col-lg-6 col-md-12">
+            <div class="card border-0 shadow-sm p-4 h-100"
+              style="background: var(--surface-color); border-radius: 12px;">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h5 class="fw-bold mb-0">Amazon UI Clone</h5>
+                <a href="https://fayasktr.github.io/Amazon/" target="_blank"
+                  class="btn btn-sm btn-outline-secondary">Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+              </div>
+              <p class="text-muted small mb-2">Static e-commerce front-end clone modeled after Amazon's layout,
+                featuring product listings, navigation headers, and responsive CSS grids.</p>
+              <div class="d-flex gap-2">
+                <span class="badge bg-light text-dark border">HTML5</span>
+                <span class="badge bg-light text-dark border">CSS3</span>
+                <span class="badge bg-light text-dark border">JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 col-md-12">
+            <div class="card border-0 shadow-sm p-4 h-100"
+              style="background: var(--surface-color); border-radius: 12px;">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h5 class="fw-bold mb-0">Classmate UI Clone</h5>
+                <a href="https://fayasktr.github.io/Classmate-clone/" target="_blank"
+                  class="btn btn-sm btn-outline-secondary">Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+              </div>
+              <p class="text-muted small mb-2">Interactive front-end showcase website inspired by Classmate's product
+                layout with navigation links and styling precision.</p>
+              <div class="d-flex gap-2">
+                <span class="badge bg-light text-dark border">HTML5</span>
+                <span class="badge bg-light text-dark border">CSS3</span>
+              </div>
+            </div>
+          </div>
+
         </div>
-      </div> -->
-      <!-- <hr style="border: 2px solid black; margin: 10px 0; width: 100%;"> -->
+      </div>
 
     </section><!-- /Portfolio Section -->
 
@@ -166,13 +264,16 @@
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">FAYAS KP</strong> <span>All Rights Reserved<br></span></p>
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">FAYAS KP</strong> <span>All Rights Reserved<br></span>
+        </p>
       </div>
       <div class="social-links d-flex justify-content-center">
-        <!--<a href=""><i class="bi bi-twitter-x"></i></a> -->
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/share/1YgLxMyCSo/"><i class="bi bi-facebook"></i></a>
+        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
+        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i
+            class="bi bi-linkedin"></i></a>
+        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i
+            class="bi bi-instagram"></i></a>
       </div>
       <div class="credits">
       </div>
@@ -181,7 +282,8 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
 
   <!-- Preloader -->
   <div id="preloader"></div>

@@ -54,10 +54,10 @@
       </nav>
 
       <div class="header-social-links">
-        <!--<a href=""><i class="bi bi-twitter-x"></i></a> -->
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/share/1YgLxMyCSo/"><i class="bi bi-facebook"></i></a>
+        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
+        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
       </div>
 
     </div>
@@ -65,71 +65,107 @@
 
   <main class="main">
 
-    <!-- Services Section -->
-    <section id="services" class="services section">
+    <!-- Skills Section -->
+    <section id="skills" class="skills section">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h2>Skills</h2>
-        <p>Here are the key technical skills and tools I have mastered to build projects and solve real-world problems.</p>
+        <h2>Technical Skills</h2>
+        <p>Comprehensive technical stack and tools I use to engineer robust, scalable backend systems and web applications.</p>
       </div><!-- End Section Title -->
-
-      <div class="container">
-
-    <section id="skills" class="skills section">
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row skills-content skills-animation">
+        <div class="row g-4">
 
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>HTML</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+          <!-- Backend Card -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 shadow-sm border-0 p-4" style="background: var(--surface-color); border-radius: 12px; border-left: 4px solid var(--accent-color) !important;">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-server text-success fs-3 me-3"></i>
+                <h4 class="m-0 fw-bold">Backend Architecture</h4>
               </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CSS</span> <i class="val">70%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"></div>
+              <p class="text-muted small">Designing RESTful APIs, modular MVC backends, authentication pipelines, and real-time socket infrastructure.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Node.js</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Express.js</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">REST API Design</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">MVC Architecture</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">JWT & OAuth</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Socket.io</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">File Upload & Sharp</span>
               </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>JavaScript</span> <i class="val">10%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
+            </div>
           </div>
 
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>C Programing</span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+          <!-- Databases Card -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 shadow-sm border-0 p-4" style="background: var(--surface-color); border-radius: 12px; border-left: 4px solid var(--accent-color) !important;">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-database text-primary fs-3 me-3"></i>
+                <h4 class="m-0 fw-bold">Databases & Data Modeling</h4>
               </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Python</span> <i class="val">20%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100"></div>
+              <p class="text-muted small">Managing relational & NoSQL databases with schema indexing, complex aggregations, and data validation.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">MongoDB</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Mongoose ORM</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Aggregation Pipelines</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Indexing & Performance</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">PostgreSQL</span>
               </div>
-            </div><!-- End Skills Item -->
+            </div>
+          </div>
 
-            <div class="progress">
-              <span class="skill"><span>Bootstrap & Tailwind</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+          <!-- Frontend Card -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 shadow-sm border-0 p-4" style="background: var(--surface-color); border-radius: 12px; border-left: 4px solid var(--accent-color) !important;">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-code-slash text-warning fs-3 me-3"></i>
+                <h4 class="m-0 fw-bold">Frontend Development</h4>
               </div>
-            </div><!-- End Skills Item -->
+              <p class="text-muted small">Crafting dynamic user interfaces, server-side rendered templates, and responsive mobile-first layouts.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">React.js</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">JavaScript (ES6+)</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">HTML5 & CSS3</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">EJS Templating</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Bootstrap</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
 
+          <!-- Tools & DevOps Card -->
+          <div class="col-lg-6 col-md-12">
+            <div class="card h-100 shadow-sm border-0 p-4" style="background: var(--surface-color); border-radius: 12px; border-left: 4px solid var(--accent-color) !important;">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-tools text-info fs-3 me-3"></i>
+                <h4 class="m-0 fw-bold">Tools & Cloud Infrastructure</h4>
+              </div>
+              <p class="text-muted small">Utilizing industry tools for version control, cloud storage, containerization, and API testing.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Git & GitHub</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Postman</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">AWS</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Docker</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Linux</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Cloudinary</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Firebase</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Figma</span>
+                <span class="badge bg-dark px-3 py-2 fs-6 fw-normal">Jira</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Problem Solving Section -->
+          <div class="col-12 mt-4">
+            <div class="p-4 rounded text-center" style="background: #1e293b; color: white; border-radius: 12px;">
+              <h4 class="fw-bold mb-2 text-white"><i class="bi bi-trophy text-warning me-2"></i> Problem Solving & Data Structures</h4>
+              <p class="mb-3 text-light opacity-75">Active problem solver on LeetCode with <strong>250+ solved problems</strong> and a consistent daily streak.</p>
+              <a href="https://leetcode.com/u/fayas_ktr" target="_blank" class="btn btn-outline-light px-4 py-2" style="border-radius: 20px;">
+                View LeetCode Profile (<i class="bi bi-box-arrow-up-right ms-1"></i> fayas_ktr)
+              </a>
+            </div>
           </div>
 
         </div>
@@ -137,10 +173,6 @@
       </div>
 
     </section><!-- /Skills Section -->
-
-      </div>
-
-    </section><!-- /Services Section -->
 
   </main>
 
@@ -151,10 +183,10 @@
         <p>© <span>Copyright</span> <strong class="px-1 sitename">FAYAS KP</strong> <span>All Rights Reserved<br></span></p>
       </div>
       <div class="social-links d-flex justify-content-center">
-        <!--<a href=""><i class="bi bi-twitter-x"></i></a> -->
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="><i class="bi bi-instagram"></i></a>
-        <a href="https://www.facebook.com/share/1YgLxMyCSo/"><i class="bi bi-facebook"></i></a>
+        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
+        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
       </div>
       <div class="credits">
       </div>
