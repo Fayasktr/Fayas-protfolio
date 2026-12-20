@@ -1,158 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>FAYAS KP</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>About | Fayas KP</title>
+  <meta name="description" content="I’m a full-stack developer based in Tirur, Kerala. My strongest area is the backend, especially Node.js, Express and MongoDB. I also build interfaces in React and mobile apps in Flutter.">
+  <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+  
 </head>
-
-<body class="about-page">
-
-  <header id="header" class="header d-flex align-items-center light-background sticky-top">
-    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">FAYAS KP</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="resume.html">Resume</a></li>
-          <li><a href="Skills.html">Skills</a></li>
-          <li><a href="Projects.html">Projects</a></li>
-          
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="preloader" aria-hidden="true"></div>
+  <header class="mast" id="header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html" aria-label="Fayas KP home">FK<span class="period" aria-hidden="true">.</span></a>
+      <button hidden id="menu" type="button" aria-label="Navigation menu" aria-controls="navmenu" aria-expanded="false"><span></span><span></span></button>
+      <nav id="navmenu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="Projects.html">Projects</a>
+        <a href="Skills.html">Skills</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="resume.html">Résumé</a>
       </nav>
-
-      <div class="header-social-links">
-        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
-      </div>
-
+      <a class="btn dark talk" href="contact.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/></svg>Let’s talk</a>
     </div>
   </header>
-
-  <main class="main">
-
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>About Me</h2>
-        <p>Backend-focused MERN Stack Developer skilled in building production-grade web applications with Node.js, Express.js, MongoDB, and React.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-
-        <div class="row gy-4 justify-content-center">
-          <div class="col-lg-4">
-            <img src="./assets/img/about image.jpg" class="img-fluid" alt="FAYAS KP" style="border-radius: 8px;">
-          </div>
-          <div class="col-lg-8 content">
-            <h2>Backend-Focused MERN Stack Developer</h2>
-            <p class="fst-italic py-2">
-              Driven developer specializing in Node.js, Express.js, MongoDB, and React with expertise in REST API design, JWT/OAuth authentication, payment gateway integration, and MVC architecture.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>fayaskpktr@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+91 7592047575</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Tirur, Kerala, India</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>B.A. English</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>GitHub:</strong> <span><a href="https://github.com/Fayasktr" target="_blank">github.com/Fayasktr</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>LeetCode:</strong> <span><a href="https://leetcode.com/u/fayas_ktr" target="_blank">leetcode.com/u/fayas_ktr</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>LinkedIn:</strong> <span><a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank">fayas-kp-ktr</a></span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>LeetCode Solved:</strong> <span>250+ Problems (Daily Streak)</span></li>
-                </ul>
-              </div>
-            </div>
-            <p class="py-3">
-              I focus on building robust, scalable web applications with clean architecture and efficient database design. Consistent problem-solver with 250+ LeetCode submissions and an active daily practice streak. Experienced in building full-stack e-commerce platforms, developer tools, and engagement systems.
-            </p>
-          </div>
-        </div>
-
+  <main id="main">
+    <section class="wrap section about" id="about">
+      <div><img class="about-img" src="assets/img/about%20image.jpg" alt="Portrait of Fayas KP">
+        <dl class="facts"><div><dt>Based in</dt><dd>Tirur, Kerala, India</dd></div><div><dt>Degree</dt><dd>B.A. English</dd></div><div><dt>Email</dt><dd><a href="mailto:fayaskpktr@gmail.com">fayaskpktr@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a href="tel:+917592047575">+91 7592047575</a></dd></div><div><dt>LeetCode</dt><dd>250+ problems solved</dd></div></dl>
       </div>
-
-    </section><!-- /About Section -->
-
+      <div><div class="page-intro"><h1>About me<span class="period" aria-hidden="true">.</span></h1></div><h2 class="sub">Backend-focused MERN stack developer</h2>
+        <p>I’m a full-stack developer based in Tirur, Kerala. My strongest area is the backend, especially Node.js, Express and MongoDB. I also build interfaces in React and mobile apps in Flutter.</p>
+        <p>I like working through the details that make an app reliable. For ZiGo, that meant following a payment from checkout to a wallet refund. For Zoho Notes, it meant keeping code and notes side by side so I could practice without switching tabs.</p>
+        <p>I practise data structures and algorithms on LeetCode every day. I’ve solved more than 250 problems so far.</p>
+        <p>My backend work covers REST API design, JWT and OAuth authentication, payment gateways and MVC architecture.</p>
+        <div class="actions"><a class="btn dark" href="resume.html">View résumé</a><a class="btn line" href="https://www.linkedin.com/in/fayas-kp-ktr" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.1 7.4h3v9.5h-3zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.5 4.8h2.85v1.3h.05c.4-.8 1.4-1.6 2.83-1.6 3 0 3.57 1.98 3.57 4.56v5.24h-3v-4.64c0-1.1 0-2.54-1.55-2.54-1.57 0-1.77 1.21-1.77 2.46v4.72H10.1Z"/></svg>LinkedIn<span class="sr"> (new tab)</span></a></div>
+      </div>
+    </section><section class="connect"><div class="wrap split"><div><h2>Let’s talk<span class="period" aria-hidden="true">.</span></h2><p><a href="mailto:fayaskpktr@gmail.com">fayaskpktr@gmail.com</a></p></div>
+      <div class="actions"><a href="contact.html" class="btn primary"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/></svg>Get in touch</a><button hidden class="btn line copy-email" type="button" data-email="fayaskpktr@gmail.com"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2"/></svg>Copy email</button><span class="copy-result" role="status"></span></div></div></section>
   </main>
-
-  <footer id="footer" class="footer light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">FAYAS KP</strong> <span>All Rights Reserved<br></span></p>
-      </div>
-      <div class="social-links d-flex justify-content-center">
-        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i class="bi bi-instagram"></i></a>
-      </div>
-      <div class="credits">
-      </div>
+  <footer id="footer">
+    <div class="wrap footer-top">
+      <div><strong>Fayas KP</strong><p>Backend-focused MERN stack developer</p></div>
+      <nav class="social" aria-label="Social profiles"><a class="" href="https://github.com/Fayasktr" rel="noopener noreferrer" target="_blank">GitHub<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://leetcode.com/u/fayas_ktr" rel="noopener noreferrer" target="_blank">LeetCode<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://www.linkedin.com/in/fayas-kp-ktr" rel="noopener noreferrer" target="_blank">LinkedIn<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" rel="noopener noreferrer" target="_blank">Instagram<span class="sr"> (new tab)</span></a></nav>
     </div>
-
+    <div class="wrap foot">
+      <span>© Fayas KP. All rights reserved.</span>
+      <a id="scroll-top" href="#top">Back to top</a>
+    </div>
+    
   </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>

@@ -1,307 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>FAYAS KP</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
-
-  <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfcfa">
+  <title>Projects | Fayas KP</title>
+  <meta name="description" content="Explore ZiGo, Zoho Notes, Hot Potato and two front-end practice builds by Fayas KP.">
+  <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <script defer src="assets/js/portfolio.js"></script>
+  
 </head>
-
-<body class="portfolio-page">
-
-  <header id="header" class="header d-flex align-items-center light-background sticky-top">
-    <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
-
-      <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <!-- <img src="assets/img/logo.png" alt=""> -->
-        <h1 class="sitename">FAYAS KP</h1>
-      </a>
-
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="resume.html">Resume</a></li>
-          <li><a href="Skills.html">Skills</a></li>
-          <li><a href="Projects.html" class="active">Projects</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="preloader" aria-hidden="true"></div>
+  <header class="mast" id="header">
+    <div class="wrap bar">
+      <a class="logo" href="index.html" aria-label="Fayas KP home">FK<span class="period" aria-hidden="true">.</span></a>
+      <button hidden id="menu" type="button" aria-label="Navigation menu" aria-controls="navmenu" aria-expanded="false"><span></span><span></span></button>
+      <nav id="navmenu" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="Projects.html" aria-current="page">Projects</a>
+        <a href="Skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Résumé</a>
       </nav>
-
-      <div class="header-social-links">
-        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i
-            class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i
-            class="bi bi-instagram"></i></a>
-      </div>
-
+      <a class="btn dark talk" href="contact.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/></svg>Let’s talk</a>
     </div>
   </header>
-
-  <main class="main">
-
-    <!-- Portfolio/Projects Section -->
-    <section id="portfolio" class="portfolio section">
-
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Featured Projects</h2>
-        <p>Production-grade web applications, developer tools, and full-stack solutions built with the MERN stack.</p>
-      </div><!-- End Section Title -->
-
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <div class="row g-4">
-
-          <!-- Project 1: ZiGo (MAIN FEATURED PROJECT) -->
-          <div class="col-12">
-            <div class="card border-0 shadow-lg p-4 p-md-5 position-relative overflow-hidden"
-              style="background: var(--surface-color); border-radius: 16px; border-left: 6px solid #34b7a7 !important;">
-              <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 gap-2">
-                <div>
-                  <span class="badge bg-success px-3 py-2 fs-6 mb-2"><i class="bi bi-star-fill me-1"></i> Main Featured
-                    Project</span>
-                  <h3 class="fw-bold mb-1" style="color: var(--heading-color);">ZiGo — Gadget E-Commerce Platform</h3>
-                  <p class="text-muted mb-0">Production-grade e-commerce application for gadgets with full payment &
-                    wallet pipeline</p>
-                </div>
-                <div class="d-flex gap-2">
-                  <a href="https://zigo.buzz" target="_blank" class="btn btn-sm btn-primary px-3 py-2"
-                    style="background: var(--accent-color); border: none; border-radius: 8px;">
-                    <i class="bi bi-box-arrow-up-right me-1"></i> Live Demo (zigo.buzz)
-                  </a>
-                  <a href="https://github.com/Fayasktr/ZiGo" target="_blank"
-                    class="btn btn-sm btn-outline-dark px-3 py-2" style="border-radius: 8px;">
-                    <i class="bi bi-github me-1"></i> Source Code
-                  </a>
-                </div>
-              </div>
-
-              <div class="row mt-3">
-                <div class="col-lg-8">
-                  <p>Built a gadget-focused e-commerce platform using MERN architecture with server-side rendered EJS
-                    templates following strict MVC principles. Features custom subdomain routing and modern responsive
-                    UI design.</p>
-                  <ul class="list-unstyled mb-3">
-                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Authentication &
-                        Security:</strong> Integrated Google OAuth login and Express session control.</li>
-                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Payments & Wallet
-                        System:</strong> Integrated Razorpay payment gateway along with a custom wallet/refund mechanism
-                      and admin reporting dashboard.</li>
-                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Image
-                        Pipeline:</strong> Engineered multi-step image cropping and optimization using Cropper.js,
-                      Sharp, and Cloudinary.</li>
-                    <li class="mb-2"><i
-                        class="bi bi-check-circle-fill text-success me-2"></i><strong>Invoicing:</strong> Custom dynamic
-                      EJS invoice rendering system.</li>
-                  </ul>
-                </div>
-                <div class="col-lg-4 d-flex flex-column justify-content-between">
-                  <div>
-                    <h6 class="fw-bold text-uppercase text-muted small mb-2">Technologies Used</h6>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                      <span class="badge bg-light text-dark border">MongoDB</span>
-                      <span class="badge bg-light text-dark border">Express.js</span>
-                      <span class="badge bg-light text-dark border">Node.js</span>
-                      <span class="badge bg-light text-dark border">EJS (MVC)</span>
-                      <span class="badge bg-light text-dark border">Razorpay</span>
-                      <span class="badge bg-light text-dark border">Google OAuth</span>
-                      <span class="badge bg-light text-dark border">Cloudinary</span>
-                      <span class="badge bg-light text-dark border">Sharp</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: Zoho Notes (PRIORITY #2) -->
-          <div class="col-lg-6 col-md-12">
-            <div class="card h-100 border-0 shadow-sm p-4"
-              style="background: var(--surface-color); border-radius: 14px; border-left: 4px solid #0284c7 !important;">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="badge bg-info text-dark px-3 py-1 fs-6"><i class="bi bi-terminal me-1"></i> Developer Tool
-                  (Priority #2)</span>
-                <a href="https://zoho-notes.onrender.com" target="_blank" class="btn btn-sm btn-outline-primary"
-                  style="border-radius: 6px;">
-                  Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
-                </a>
-              </div>
-              <h4 class="fw-bold mt-2 mb-2">Zoho Notes — JS Compiler & Notes App</h4>
-              <p class="text-muted small mb-3">Browser-based coding environment combining a live JavaScript runner with
-                an interactive notes-taking interface.</p>
-
-              <ul class="list-unstyled small mb-3">
-                <li class="mb-2"><i class="bi bi-code-square me-2 text-primary"></i><strong>Live Code Compiler:</strong>
-                  Execute and debug JavaScript snippets directly inside the browser.</li>
-                <li class="mb-2"><i class="bi bi-journal-check me-2 text-primary"></i><strong>Integrated Notes:</strong>
-                  Take structured coding notes side-by-side while practicing problem solving.</li>
-                <li class="mb-2"><i class="bi bi-lightning-charge me-2 text-primary"></i><strong>Practice
-                    Optimization:</strong> Designed to streamline daily coding exercises and snippet storage.</li>
-              </ul>
-
-              <div class="mt-auto pt-3 border-top d-flex flex-wrap gap-2">
-                <span class="badge bg-secondary">JavaScript</span>
-                <span class="badge bg-secondary">Node.js</span>
-                <span class="badge bg-secondary">Express.js</span>
-                <span class="badge bg-secondary">Live Compiler</span>
-                <span class="badge bg-secondary">Render</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: Hot Potato (PRIORITY #3) -->
-          <div class="col-lg-6 col-md-12">
-            <div class="card h-100 border-0 shadow-sm p-4"
-              style="background: var(--surface-color); border-radius: 14px; border-left: 4px solid #ea580c !important;">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <span class="badge bg-warning text-dark px-3 py-1 fs-6"><i class="bi bi-bar-chart-line me-1"></i>
-                  Engagement Platform</span>
-                <a href="https://hot-potato.onrender.com" target="_blank"
-                  class="btn btn-sm btn-outline-warning text-dark" style="border-radius: 6px;">
-                  Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i>
-                </a>
-              </div>
-              <h4 class="fw-bold mt-2 mb-2">Hot Potato — Compliance & Engagement Platform</h4>
-              <p class="text-muted small mb-3">Multi-role MERN application built to monitor and drive English policy
-                compliance across student batches.</p>
-
-              <ul class="list-unstyled small mb-3">
-                <li class="mb-2"><i class="bi bi-people me-2 text-warning"></i><strong>Multi-Role Dashboard:</strong>
-                  Dedicated roles for Admin, Coordinator, and Students.</li>
-                <li class="mb-2"><i class="bi bi-envelope-at me-2 text-warning"></i><strong>Automated Emails:</strong>
-                  Scheduled compliance email digests powered by Nodemailer.</li>
-                <li class="mb-2"><i class="bi bi-trophy me-2 text-warning"></i><strong>Real-time Leaderboard:</strong>
-                  Live Chart.js analytics leaderboard driving batch competition.</li>
-              </ul>
-
-              <div class="mt-auto pt-3 border-top d-flex flex-wrap gap-2">
-                <span class="badge bg-secondary">Node.js</span>
-                <span class="badge bg-secondary">Express.js</span>
-                <span class="badge bg-secondary">MongoDB</span>
-                <span class="badge bg-secondary">Nodemailer</span>
-                <span class="badge bg-secondary">Chart.js</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4 & 5: Frontend Clones -->
-          <div class="col-12 mt-4">
-            <h4 class="fw-bold mb-3"><i class="bi bi-layout-text-window-reverse me-2"></i> Frontend UI Practice Projects
-            </h4>
-          </div>
-
-          <div class="col-lg-6 col-md-12">
-            <div class="card border-0 shadow-sm p-4 h-100"
-              style="background: var(--surface-color); border-radius: 12px;">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h5 class="fw-bold mb-0">Amazon UI Clone</h5>
-                <a href="https://fayasktr.github.io/Amazon/" target="_blank"
-                  class="btn btn-sm btn-outline-secondary">Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-              </div>
-              <p class="text-muted small mb-2">Static e-commerce front-end clone modeled after Amazon's layout,
-                featuring product listings, navigation headers, and responsive CSS grids.</p>
-              <div class="d-flex gap-2">
-                <span class="badge bg-light text-dark border">HTML5</span>
-                <span class="badge bg-light text-dark border">CSS3</span>
-                <span class="badge bg-light text-dark border">JavaScript</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 col-md-12">
-            <div class="card border-0 shadow-sm p-4 h-100"
-              style="background: var(--surface-color); border-radius: 12px;">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h5 class="fw-bold mb-0">Classmate UI Clone</h5>
-                <a href="https://fayasktr.github.io/Classmate-clone/" target="_blank"
-                  class="btn btn-sm btn-outline-secondary">Live Demo <i class="bi bi-box-arrow-up-right ms-1"></i></a>
-              </div>
-              <p class="text-muted small mb-2">Interactive front-end showcase website inspired by Classmate's product
-                layout with navigation links and styling precision.</p>
-              <div class="d-flex gap-2">
-                <span class="badge bg-light text-dark border">HTML5</span>
-                <span class="badge bg-light text-dark border">CSS3</span>
-              </div>
-            </div>
-          </div>
-
+  <main id="main">
+    <section class="work " id="projects" aria-label="Projects">
+    <div class="wrap">
+      <div class="project-head"><div class="page-intro"><h1>Projects<span class="period" aria-hidden="true">.</span></h1></div>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button type="button" aria-pressed="true" data-filter="All">All</button>
+          <button type="button" aria-pressed="false" data-filter="Full stack">Full stack</button>
+          <button type="button" aria-pressed="false" data-filter="Developer tools">Developer tools</button>
+          <button type="button" aria-pressed="false" data-filter="UI practice">UI practice</button>
         </div>
       </div>
-
-    </section><!-- /Portfolio Section -->
-
-  </main>
-
-  <footer id="footer" class="footer light-background">
-
-    <div class="container">
-      <div class="copyright text-center ">
-        <p>© <span>Copyright</span> <strong class="px-1 sitename">FAYAS KP</strong> <span>All Rights Reserved<br></span>
-        </p>
+      <p id="count" class="sr" role="status"></p>
+      <div class="cards">
+      <article class="project" id="zigo" data-kind="Full stack">
+        <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/zigo.svg" alt=""></div>
+        <div class="caption"><div><h3>ZiGo</h3><p>Gadget e-commerce platform</p></div>
+          <button class="expand" aria-label="View ZiGo details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        </div>
+        <div class="case">
+          <p>A gadget store with online payments, a customer wallet, refunds and an admin reporting dashboard.</p>
+          <ul class="features"><li>Built the storefront with server-rendered EJS templates, an MVC backend and custom subdomain routing.</li><li>Added Google OAuth and Express sessions for sign-in, then integrated Razorpay with the wallet and refund flow.</li><li>Connected Cropper.js, Sharp and Cloudinary for product images and built dynamic invoices in EJS.</li></ul>
+          <ul class="tags"><li>MongoDB</li><li>Express.js</li><li>Node.js</li><li>EJS</li><li>Razorpay</li><li>Google OAuth</li><li>Cloudinary</li><li>Sharp</li></ul>
+          <div class="actions"><a class="btn dark" href="https://zigo.buzz" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a><a class="btn line" href="https://github.com/Fayasktr/ZiGo" rel="noopener noreferrer" target="_blank">Source code<span class="sr"> (new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="project" id="notes" data-kind="Developer tools">
+        <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/notes.svg" alt=""></div>
+        <div class="caption"><div><h3>Zoho Notes</h3><p>JavaScript compiler &amp; notes</p></div>
+          <button class="expand" aria-label="View Zoho Notes details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        </div>
+        <div class="case">
+          <p>A browser workspace for running JavaScript and keeping practice notes beside the editor.</p>
+          <ul class="features"><li>Run and debug JavaScript snippets without leaving the page.</li><li>Save code and structured notes together while practising algorithms.</li></ul>
+          <ul class="tags"><li>JavaScript</li><li>Node.js</li><li>Express.js</li><li>Live compiler</li><li>Render</li></ul>
+          <div class="actions"><a class="btn dark" href="https://zoho-notes.onrender.com" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="project" id="potato" data-kind="Full stack">
+        <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/potato.svg" alt=""></div>
+        <div class="caption"><div><h3>Hot Potato</h3><p>Student engagement platform</p></div>
+          <button class="expand" aria-label="View Hot Potato details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        </div>
+        <div class="case">
+          <p>An English-speaking practice platform where students and coordinators can follow progress across batches.</p>
+          <ul class="features"><li>Created separate dashboards for admins, coordinators and students to monitor policy compliance.</li><li>Scheduled email summaries with Nodemailer and built a live batch leaderboard with Chart.js.</li></ul>
+          <ul class="tags"><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>EJS</li><li>Nodemailer</li><li>Chart.js</li></ul>
+          <div class="actions"><a class="btn dark" href="https://hot-potato.onrender.com" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="project" id="amazon" data-kind="UI practice">
+        <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/amazon.svg" alt=""></div>
+        <div class="caption"><div><h3>Amazon UI Clone</h3><p>Shopping interface practice</p></div>
+          <button class="expand" aria-label="View Amazon UI Clone details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        </div>
+        <div class="case">
+          <p>A front-end exercise recreating a shopping homepage with responsive product grids and navigation.</p>
+          <ul class="features"><li>Practised the desktop and mobile layouts for product listings and a multi-part navigation header.</li></ul>
+          <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+          <div class="actions"><a class="btn dark" href="https://fayasktr.github.io/Amazon/" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
+        </div>
+      </article>
+      <article class="project" id="classmate" data-kind="UI practice">
+        <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/classmate.svg" alt=""></div>
+        <div class="caption"><div><h3>Classmate UI Clone</h3><p>Stationery showcase</p></div>
+          <button class="expand" aria-label="View Classmate UI Clone details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+        </div>
+        <div class="case">
+          <p>A front-end study of a stationery catalogue with product showcases and linked navigation.</p>
+          <ul class="features"><li>Recreated the product layout, spacing and styling with HTML and CSS.</li></ul>
+          <ul class="tags"><li>HTML5</li><li>CSS3</li></ul>
+          <div class="actions"><a class="btn dark" href="https://fayasktr.github.io/Classmate-clone/" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
+        </div>
+      </article>
       </div>
-      <div class="social-links d-flex justify-content-center">
-        <a href="https://github.com/Fayasktr" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://leetcode.com/u/fayas_ktr" target="_blank" title="LeetCode"><i class="bi bi-code-slash"></i></a>
-        <a href="https://www.linkedin.com/in/fayas-kp-ktr" target="_blank" title="LinkedIn"><i
-            class="bi bi-linkedin"></i></a>
-        <a href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" target="_blank" title="Instagram"><i
-            class="bi bi-instagram"></i></a>
-      </div>
-      <div class="credits">
-      </div>
+      
     </div>
-
+    <dialog id="detail" aria-labelledby="project-name">
+      <form method="dialog"><button class="close" type="submit" aria-label="Close project" autofocus><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
+      <div id="detail-body"></div>
+    </dialog>
+    </section><section class="connect"><div class="wrap split"><div><h2>Let’s talk<span class="period" aria-hidden="true">.</span></h2><p><a href="mailto:fayaskpktr@gmail.com">fayaskpktr@gmail.com</a></p></div>
+      <div class="actions"><a href="contact.html" class="btn primary"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/></svg>Get in touch</a><button hidden class="btn line copy-email" type="button" data-email="fayaskpktr@gmail.com"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2"/></svg>Copy email</button><span class="copy-result" role="status"></span></div></div></section>
+  </main>
+  <footer id="footer">
+    <div class="wrap footer-top">
+      <div><strong>Fayas KP</strong><p>Backend-focused MERN stack developer</p></div>
+      <nav class="social" aria-label="Social profiles"><a class="" href="https://github.com/Fayasktr" rel="noopener noreferrer" target="_blank">GitHub<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://leetcode.com/u/fayas_ktr" rel="noopener noreferrer" target="_blank">LeetCode<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://www.linkedin.com/in/fayas-kp-ktr" rel="noopener noreferrer" target="_blank">LinkedIn<span class="sr"> (new tab)</span></a>
+        <a class="" href="https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA==" rel="noopener noreferrer" target="_blank">Instagram<span class="sr"> (new tab)</span></a></nav>
+    </div>
+    <div class="wrap foot">
+      <span>© Fayas KP. All rights reserved.</span>
+      <a id="scroll-top" href="#top">Back to top</a>
+    </div>
+    
   </footer>
-
-  <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-      class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
-
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
 </body>
-
 </html>
