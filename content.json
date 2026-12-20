@@ -1,0 +1,212 @@
+{
+  "name": "Fayas KP",
+  "initials": "FK",
+  "role": "Full-stack Developer",
+  "focus": "Backend-focused MERN stack developer",
+  "intro": "I build web and mobile apps with React, Node.js and Flutter. Based in Kerala, India.",
+  "email": "fayaskpktr@gmail.com",
+  "phone": "+91 7592047575",
+  "city": "Tirur, Kerala, India",
+  "address": "Koomulli Parambil Karathur, Codacal P O, Near HIM Madrassa",
+  "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.882121575153!2d75.96027358321513!3d10.875202895546524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7b1f8eca99b97%3A0xded871760c16e86!2sHIM%20Karathur%20(Hall)!5e0!3m2!1sen!2sin!4v1760113391097!5m2!1sen!2sin",
+  "social": {
+    "GitHub": "https://github.com/Fayasktr",
+    "LeetCode": "https://leetcode.com/u/fayas_ktr",
+    "LinkedIn": "https://www.linkedin.com/in/fayas-kp-ktr",
+    "Instagram": "https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="
+  },
+  "portrait": "assets/img/fayas-speaker.png",
+  "aboutPhoto": "assets/img/about%20image.jpg",
+  "about": [
+    "I’m a full-stack developer based in Tirur, Kerala. My strongest area is the backend, especially Node.js, Express and MongoDB. I also build interfaces in React and mobile apps in Flutter.",
+    "I like working through the details that make an app reliable. For ZiGo, that meant following a payment from checkout to a wallet refund. For Zoho Notes, it meant keeping code and notes side by side so I could practice without switching tabs.",
+    "I practise data structures and algorithms on LeetCode every day. I’ve solved more than 250 problems so far."
+  ],
+  "languages": [
+    "English",
+    "Malayalam"
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Arts in English",
+      "period": "2018 – 2022",
+      "place": "University of Calicut",
+      "detail": "56%"
+    },
+    {
+      "degree": "Master of Arts in Arabic",
+      "period": "2024 – Present",
+      "place": "Maulana Azad National Urdu University, Hyderabad",
+      "detail": ""
+    },
+    {
+      "degree": "MERN Stack Web Development",
+      "period": "2024 – Present",
+      "place": "Brototype, Kochi",
+      "detail": "Hands-on training in full-stack JavaScript, Node.js architecture and web application development."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Backend",
+      "description": "REST API design, session management, authentication, file uploads and real-time communication.",
+      "tools": [
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "MVC architecture",
+        "JWT",
+        "OAuth",
+        "Socket.io",
+        "Sharp"
+      ]
+    },
+    {
+      "title": "Databases",
+      "description": "Data modelling, validation, aggregation pipelines, indexing and query performance.",
+      "tools": [
+        "MongoDB",
+        "Mongoose",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "title": "Frontend",
+      "description": "Responsive interfaces and server-rendered pages.",
+      "tools": [
+        "React.js",
+        "JavaScript (ES6+)",
+        "HTML5",
+        "CSS3",
+        "EJS",
+        "Bootstrap",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "title": "Mobile",
+      "description": "Cross-platform applications for mobile devices.",
+      "tools": [
+        "Flutter",
+        "Dart"
+      ]
+    },
+    {
+      "title": "Tools & cloud",
+      "description": "Version control, API testing, design, hosting and file storage.",
+      "tools": [
+        "Git",
+        "GitHub",
+        "Postman",
+        "AWS",
+        "Docker",
+        "Linux",
+        "Cloudinary",
+        "Firebase",
+        "Figma",
+        "Jira"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "zigo",
+      "title": "ZiGo",
+      "subtitle": "Gadget e-commerce platform",
+      "type": "Full stack",
+      "date": "Apr 2026",
+      "demo": "https://zigo.buzz",
+      "source": "https://github.com/Fayasktr/ZiGo",
+      "summary": "A gadget store with online payments, a customer wallet, refunds and an admin reporting dashboard.",
+      "features": [
+        "Built the storefront with server-rendered EJS templates, an MVC backend and custom subdomain routing.",
+        "Added Google OAuth and Express sessions for sign-in, then integrated Razorpay with the wallet and refund flow.",
+        "Connected Cropper.js, Sharp and Cloudinary for product images and built dynamic invoices in EJS."
+      ],
+      "tools": [
+        "MongoDB",
+        "Express.js",
+        "Node.js",
+        "EJS",
+        "Razorpay",
+        "Google OAuth",
+        "Cloudinary",
+        "Sharp"
+      ]
+    },
+    {
+      "id": "notes",
+      "title": "Zoho Notes",
+      "subtitle": "JavaScript compiler & notes",
+      "type": "Developer tools",
+      "date": "Jan 2026",
+      "demo": "https://zoho-notes.onrender.com",
+      "summary": "A browser workspace for running JavaScript and keeping practice notes beside the editor.",
+      "features": [
+        "Run and debug JavaScript snippets without leaving the page.",
+        "Save code and structured notes together while practising algorithms."
+      ],
+      "tools": [
+        "JavaScript",
+        "Node.js",
+        "Express.js",
+        "Live compiler",
+        "Render"
+      ]
+    },
+    {
+      "id": "potato",
+      "title": "Hot Potato",
+      "subtitle": "Student engagement platform",
+      "type": "Full stack",
+      "date": "Jun 2026",
+      "demo": "https://hot-potato.onrender.com",
+      "summary": "An English-speaking practice platform where students and coordinators can follow progress across batches.",
+      "features": [
+        "Created separate dashboards for admins, coordinators and students to monitor policy compliance.",
+        "Scheduled email summaries with Nodemailer and built a live batch leaderboard with Chart.js."
+      ],
+      "tools": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "EJS",
+        "Nodemailer",
+        "Chart.js"
+      ]
+    },
+    {
+      "id": "amazon",
+      "title": "Amazon UI Clone",
+      "subtitle": "Shopping interface practice",
+      "type": "UI practice",
+      "date": "2025",
+      "demo": "https://fayasktr.github.io/Amazon/",
+      "summary": "A front-end exercise recreating a shopping homepage with responsive product grids and navigation.",
+      "features": [
+        "Practised the desktop and mobile layouts for product listings and a multi-part navigation header."
+      ],
+      "tools": [
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ]
+    },
+    {
+      "id": "classmate",
+      "title": "Classmate UI Clone",
+      "subtitle": "Stationery showcase",
+      "type": "UI practice",
+      "date": "2025",
+      "demo": "https://fayasktr.github.io/Classmate-clone/",
+      "summary": "A front-end study of a stationery catalogue with product showcases and linked navigation.",
+      "features": [
+        "Recreated the product layout, spacing and styling with HTML and CSS."
+      ],
+      "tools": [
+        "HTML5",
+        "CSS3"
+      ]
+    }
+  ]
+}

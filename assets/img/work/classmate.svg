@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#bcdafe"/><stop offset="1" stop-color="#7491d8"/></linearGradient>
+    <linearGradient id="shell" x1=".1" y1=".1" x2="1" y2="1"><stop stop-color="#595758"/><stop offset=".23" stop-color="#302d2c"/><stop offset=".7" stop-color="#090809"/><stop offset=".92" stop-color="#282425"/><stop offset="1" stop-color="#0d0c0c"/></linearGradient>
+    <linearGradient id="band"><stop stop-color="#050405"/><stop offset=".2" stop-color="#4f4b4c"/><stop offset=".56" stop-color="#111011"/><stop offset=".89" stop-color="#423e40"/><stop offset="1" stop-color="#070607"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="200%"><feDropShadow dx="1" dy="17" stdDeviation="18" flood-color="#221524" flood-opacity=".3"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H800V530H0z"/>
+  <g transform="translate(72 65) rotate(-5 328 200)" font-family="Arial,sans-serif" fill="#191919">
+    <rect width="656" height="400" rx="17" fill="#e7f2ff" filter="url(#shadow)"/>
+    
+    <text x="30" y="48" font-size="26" font-weight="bold" fill="#243f93">Classmate</text>
+    <g fill="#122e65" font-weight="bold" font-size="55" letter-spacing="-2"><text x="28" y="176">Make</text><text x="28" y="237">your mark.</text></g>
+    <rect x="32" y="280" width="151" height="39" rx="19" fill="#244ba4"/><text x="50" y="305" fill="white" font-size="16">Explore books</text>
+    <g transform="translate(333 68) rotate(-13 90 133)" filter="url(#shadow)"><rect width="185" height="268" rx="5" fill="#ef875c"/><path d="M13 0v268" stroke="#fff" stroke-width="3"/><circle cx="99" cy="130" r="65" fill="#fee3bd"/><path d="m30 194 56-89 31 49 21-20 35 60z" fill="#7caaff"/><text x="51" y="240" font-size="17" fill="white">classmate</text></g><g transform="translate(395 68) rotate(13 90 133)" filter="url(#shadow)"><rect width="185" height="268" rx="5" fill="#213b8d"/><path d="M13 0v268" stroke="#fff" stroke-width="3"/><circle cx="99" cy="130" r="65" fill="#f1ab45"/><path d="m30 194 56-89 31 49 21-20 35 60z" fill="#7caaff"/><text x="51" y="240" font-size="17" fill="white">classmate</text></g>
+  </g>
+</svg>

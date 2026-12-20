@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffdcc0"/><stop offset="1" stop-color="#f5905b"/></linearGradient>
+    <linearGradient id="shell" x1=".1" y1=".1" x2="1" y2="1"><stop stop-color="#595758"/><stop offset=".23" stop-color="#302d2c"/><stop offset=".7" stop-color="#090809"/><stop offset=".92" stop-color="#282425"/><stop offset="1" stop-color="#0d0c0c"/></linearGradient>
+    <linearGradient id="band"><stop stop-color="#050405"/><stop offset=".2" stop-color="#4f4b4c"/><stop offset=".56" stop-color="#111011"/><stop offset=".89" stop-color="#423e40"/><stop offset="1" stop-color="#070607"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="200%"><feDropShadow dx="1" dy="17" stdDeviation="18" flood-color="#221524" flood-opacity=".3"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H800V530H0z"/>
+  <g transform="translate(72 65) rotate(-5 328 200)" font-family="Arial,sans-serif" fill="#191919">
+    <rect width="656" height="400" rx="17" fill="#fff8ef" filter="url(#shadow)"/>
+    
+    <text x="31" y="44" font-size="30" font-weight="bold" letter-spacing="-1.5">ZiGo</text>
+    <text x="239" y="39" font-size="14" word-spacing="22">Shop Audio Offers</text>
+    <text x="577" y="39" font-size="13">Bag (0)</text>
+    <path d="M26 66H630" stroke="#e3d8cf"/>
+    <circle cx="467" cy="229" r="130" fill="#ff753a"/>
+    <g transform="translate(336 83) rotate(18 138 145)" filter="url(#shadow)">
+      <path d="M35 189C-46-51 311-60 236 185" fill="none" stroke="url(#band)" stroke-width="29" stroke-linecap="round"/>
+      <path d="M32 184C-46-55 311-63 239 182" fill="none" stroke="#87817a" opacity=".55" stroke-width="3"/>
+      <g transform="rotate(-10 53 205)"><rect x="17" y="147" width="63" height="116" rx="30" fill="#0f0e0f"/><rect x="40" y="144" width="60" height="124" rx="29" fill="url(#shell)"/><ellipse cx="79" cy="206" rx="18" ry="41" fill="black"/></g>
+      <g transform="rotate(9 211 205)"><rect x="154" y="144" width="81" height="128" rx="38" fill="url(#band)"/><rect x="182" y="149" width="80" height="120" rx="36" fill="url(#shell)" stroke="#403d3c" stroke-width="2"/><path d="M229 108v68q0 13-10 16" fill="none" stroke="#151414" stroke-width="14" stroke-linecap="round"/><ellipse cx="226" cy="207" rx="22" ry="27" fill="url(#shell)"/></g>
+    </g>
+    <text x="34" y="126" font-size="12" letter-spacing="2" font-weight="bold">WIRELESS AUDIO</text>
+    <g font-size="62" letter-spacing="-3.5" font-weight="bold"><text x="31" y="194">Sound in</text><text x="31" y="253">its purest</text><text x="31" y="312">form.</text></g>
+    <rect x="33" y="334" width="109" height="34" rx="17" fill="#131313"/><text x="53" y="356" font-size="14" fill="white">Shop now</text>
+  </g>
+</svg>

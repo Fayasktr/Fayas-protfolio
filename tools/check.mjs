@@ -1,0 +1,175 @@
+// Run with node tools/check.mjs. The mocks make no network requests.
+import {readFileSync, readdirSync} from "node:fs";
+import {dirname, join, relative, sep} from "node:path";
+import {fileURLToPath} from "node:url";
+
+function verify(files, existing) {
+  const assert = (v,msg) => { if(!v) throw new Error(msg); };
+  const pages = ["index.html","about.html","resume.html","contact.html","Projects.html","Skills.html","portfolio-detailss.html","starter-page.html"];
+  const attrs = (html,key) => Array.from(html.matchAll(new RegExp('\\b'+key+'="([^"]+)"','g')),m=>m[1]);
+  const c = JSON.parse(files["content.json"]);
+  const needed = [...pages.slice(0,6),...Object.values(c.social).map(url=>url.replace(/&/g,"&amp;"))];
+  let checked = 0;
+  for (const path of pages) {
+    const html=files[path];
+    assert(html, "Missing page "+path);
+    const ids = attrs(html,"id");
+    assert(new Set(ids).size===ids.length, "Duplicate IDs on "+path);
+    assert((html.match(/<h1[ >]/g)||[]).length===1,"H1 "+path);
+    for(const url of needed) assert(attrs(html,"href").includes(url), path + " missing "+url);
+    for (const url of attrs(html,"src").concat(attrs(html,"href"))) {
+      if (/^(https:|tel:|mailto:)/.test(url)) continue;
+      if (url.startsWith("#")) assert(ids.includes(url.slice(1)),path+" missing anchor "+url);
+      else assert(existing.has(decodeURIComponent(url)),"Missing asset "+url);
+      checked++;
+    }
+    for (const ref of ["for","aria-controls","aria-describedby"]) {
+      for (const id of attrs(html,ref)) assert(ids.includes(id),path+" missing "+id);
+    }
+    for (const img of html.match(/<img [^>]+>/g)||[]) assert(img.includes("alt="),"Missing image alt");
+    const stack=[];
+    for(const [,close,t] of html.matchAll(/<(\/?)([a-z0-9]+)(?:\s[^>]*?)?(\/?)>/gi)){
+      if (["meta","img","input","link","br","path","rect","hr","circle"].includes(t)) continue;
+      if(close) assert(stack.pop()===t,"Tag mismatch on "+path+": "+t);
+      else stack.push(t);
+    }
+    assert(!stack.length,"Unclosed tag in "+path);
+  }
+  for(const p of c.projects) {
+    for (const page of ["Projects.html","resume.html"]) {
+      for(const url of [p.demo,p.source].filter(Boolean)) assert(files[page].includes(url),page+" missing "+p.id);
+    }
+  }
+  const contact=files["contact.html"];
+  assert(contact.includes('id="contact-form"') && contact.includes("<iframe"),"Contact form and map");
+  for (const id of ["name","subject","message","email"]) assert(contact.includes(`id="${id}-error"`),"Field "+id);
+  const pdf=files["assets/resume.pdf"];
+  const start=+pdf.match(/startxref\n(\d+)/)[1];
+  assert(pdf.slice(start,start+4)==="xref","Bad PDF cross-reference");
+  const table=pdf.slice(start).split("\n");
+  for (let i=1;i<Number(table[1].split(" ")[1]);i++) {
+    assert(pdf.slice(+table[i+2].slice(0,10)).startsWith(i+" 0 obj"),"PDF offset "+i);
+  }
+  assert(pdf.match(/stream\n([\s\S]*?)endstream/)[1].length===Number(pdf.match(/\/Length (\d+)/)[1]),"PDF content length");
+  assert(c.projects.every(p=>pdf.includes(p.demo)),"Project links in PDF");
+  const style=files["assets/css/portfolio.css"];
+  assert(style.includes("prefers-reduced-motion") && style.includes("focus-visible"),"Reduced motion or focus state missing");
+  assert(style.split("{").length===style.split("}").length,"CSS braces");
+  return `${pages.length} pages, ${checked} internal links and assets, ${c.projects.length} projects and PDF structure verified.`;
+}
+
+async function testContact(script) {
+  const assert=(value,msg)=>{if(!value)throw Error(msg)};
+  let listener, sendCount=0,resetCount=0, focused, reject=false;
+  const fields=["name","email","subject","message"].map(id=>({
+    id,name:id,value:"",validity:{valid:true},addEventListener(){},
+    focus(){focused=id},setAttribute(k,v){this[k]=v}
+  }));
+  const status={},button={disabled:true},errors={};
+  const form={querySelector:()=>button,querySelectorAll:()=>fields,
+    addEventListener:(type,fn)=>{if(type==="submit")listener=fn},reset:()=>resetCount++};
+  const document={querySelector:id=>id==="#contact-form"?form:status,getElementById:id=>errors[id]??={}};
+  const window={emailjs:{send:async(service,template,params,options)=>{
+    sendCount++;
+    assert(service&&template&&options.publicKey,"service parameters");
+    assert(params.from_name==="Test User"&&params.from_email==="sample@example.org","email template mapping");
+    if(reject)throw Error("Simulated service failure");
+  }}};
+  new Function("document","window",script)(document,window);
+  const submit=()=>listener({preventDefault(){}});
+  await submit();
+  assert(focused==="name"&&sendCount===0,"blank form blocked");
+  ["Test User","sample@example.org","Testing","Example message"].forEach((s,i)=>fields[i].value=s);
+  fields[1].validity.valid=false;
+  await submit();
+  assert(focused==="email"&&sendCount===0,"invalid email blocked");
+  fields[1].validity.valid=true;
+  reject=true;
+  await submit();
+  assert(!button.disabled && resetCount===0 && status.className==="error","failure keeps input");
+  reject=false;
+  const pending=submit();
+  assert(button.disabled&&fields.every(f=>f.readOnly),"in-flight state");
+  await submit();
+  await pending;
+  assert(sendCount===2 && resetCount===1 && status.className==="success" && !button.disabled,"duplicate prevention and success");
+  delete window.emailjs;
+  await submit();
+  assert(!button.disabled&&status.className==="error"&&resetCount===1,"offline failure");
+  return "Contact validation, simulated success, duplicate prevention, failure and offline handling passed.";
+}
+
+async function testInteractions(script) {
+  const assert=(v,s)=>{if(!v) throw Error(s)};
+  const el=(obj={})=>({
+    hidden:false,dataset:{},events:{},children:[],selectors:{},
+    addEventListener(k,fn){this.events[k]=fn},
+    setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},
+    querySelector(k){return this.selectors[k]},
+    classList:{toggle(){}},cloneNode(){return el({hidden:this.hidden})},
+    append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},
+    focus(){this.focused=true},click(){return this.events.click?.({target:this})},...obj
+  });
+  const nav=el(),menu=el(),clipboard=el({dataset:{email:"sample@example.org"},nextElementSibling:el()});
+  const gallery=el(),dialog=el({showModal(){this.open=true},close(){this.open=false;this.events.close()}});
+  const cards=["Full stack","Developer tools","Full stack","UI practice","UI practice"].map((kind,i)=>el({
+    id:"project-"+i,dataset:{kind},selectors:{".expand":el(),".cover":el(),".case":el(),h3:el({textContent:"Project "+i})}
+  }));
+  const tabs=["All","Full stack","Developer tools","UI practice"].map(filter=>el({dataset:{filter}}));
+  const body=el();
+  const items={"#menu":menu,"#navmenu":nav,"#header":el(),".filters":gallery,"#count":el(),"#detail":dialog,"#detail-body":body};
+  const lists={".copy-email":[clipboard],".project":cards,"[data-filter]":tabs};
+  const doc=el({selectors:items,querySelectorAll:k=>lists[k],createElement:()=>el()});
+  const win=el({scrollY:0});
+  let copied;
+  const loc={hash:""};
+  new Function("document","window","location","matchMedia","navigator",script)(
+    doc,win,loc,()=>el(),{clipboard:{writeText:s=>{copied=s}}}
+  );
+  menu.click();
+  assert(menu["aria-expanded"]==="true","Menu did not open");
+  doc.events.keydown({key:"Escape"});
+  assert(menu.focused&&menu["aria-expanded"]==="false","Escape focus return");
+  tabs.forEach((t,i)=>{
+    t.click();
+    assert(cards.filter(c=>!c.hidden).length===[5,2,1,2][i],"filter "+i);
+    assert(t["aria-pressed"]==="true","active filter");
+  });
+  loc.hash="#project-0";
+  win.events.hashchange();
+  assert(dialog.open&&!cards[0].hidden,"deep link");
+  dialog.close();
+  for (const card of cards) {
+    const trigger=card.querySelector(".expand");
+    trigger.click();
+    assert(dialog.open && !body.children[1].children[1].hidden,"Project details");
+    dialog.close();
+    assert(trigger.focused,"Focus return");
+  }
+  await clipboard.click();
+  assert(copied===clipboard.dataset.email,"copy address");
+  return "Menu, Escape, project filters, detail views, deep links, focus return and clipboard passed.";
+}
+
+const base = dirname(dirname(fileURLToPath(import.meta.url)));
+const files = {};
+const names = new Set();
+function collect(dir) {
+  for (const entry of readdirSync(dir,{withFileTypes:true})) {
+    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
+    const path = join(dir,entry.name);
+    if (entry.isDirectory()) {
+      collect(path);
+      continue;
+    }
+    const key = relative(base,path).split(sep).join("/");
+    names.add(key);
+    if (/\.html$/.test(key) || ["content.json","assets/resume.pdf","assets/css/portfolio.css","assets/js/contact.js","assets/js/portfolio.js"].includes(key)) {
+      files[key]=readFileSync(path,"utf8");
+    }
+  }
+}
+collect(base);
+console.log(verify(files,names));
+console.log(await testContact(files["assets/js/contact.js"]));
+console.log(await testInteractions(files["assets/js/portfolio.js"]));

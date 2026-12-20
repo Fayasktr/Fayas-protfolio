@@ -1,0 +1,32 @@
+# Fayas KP · Developer portfolio
+
+A static portfolio with a responsive layout, local type and project illustrations. The HTML is already built. Open `index.html` directly, or use a local static server. No package install or build service is needed.
+
+## Update the portfolio
+
+1. Edit `content.json` for the profile, social links, project descriptions, URLs, education and skills.
+2. Run `node tools/build.mjs` from the repo root with Node.js 18 or later. Commit the generated HTML, SVG covers and PDF together with the source changes.
+3. Run `node tools/check.mjs`. This checks local routes, heading and label structure, project links, the PDF cross-reference table and interaction logic with simulated events. The tests never send email.
+4. Check the rendered pages at phone, tablet and laptop widths. Try keyboard navigation, the menu, filters, project dialogs, reduced motion and the contact form's invalid fields.
+
+The source for layout, case study artwork and the concise PDF is in `tools/build.mjs`. Edit the PDF copy there when changing the featured projects. The first three projects appear on the homepage. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
+
+## Existing routes
+
+- `index.html` · Profile and selected work
+- `Projects.html` · All projects, with filters, demos and project details. Link directly to a project using its ID, for example `Projects.html#zigo`.
+- `Skills.html` · Technology and problem solving
+- `about.html` · Background and profiles
+- `resume.html` · Education and project history, with a PDF at `assets/resume.pdf`
+- `contact.html` · Map and EmailJS contact form
+- `portfolio-detailss.html` · Original secondary contact route
+- `starter-page.html` · Starting point for an additional page
+
+Keep the original route names and capitalisation for existing bookmarks. The site uses relative links for hosting under a repository path.
+
+## Implementation notes
+
+- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences.
+- `assets/js/portfolio.js` adds the mobile menu, project filters, dialogs and copy action. If scripts are disabled, the navigation and complete project descriptions remain visible.
+- `assets/js/contact.js` uses the existing EmailJS browser integration. The mail service and embedded Google map require a connection. A direct email link remains available.
+- The local Plus Jakarta Sans font is distributed with its OFL in `assets/fonts/`. The original Kelly template assets and credits remain in the repository.

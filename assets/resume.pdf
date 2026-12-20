@@ -1,0 +1,129 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4724 >>
+stream
+BT .09 .11 .12 rg /F2 26 Tf 42 780 Td (Fayas KP) Tj ET
+BT .09 .11 .12 rg /F2 14 Tf 42 756 Td (Backend-focused MERN Stack Developer) Tj ET
+BT .23 .26 .27 rg /F1 10.5 Tf 42 735 Td (Tirur, Kerala, India   |   +91 7592047575   |   fayaskpktr@gmail.com) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 42 716 Td (LinkedIn) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 103 716 Td (GitHub) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 157 716 Td (LeetCode) Tj ET
+BT .66 .21 .06 rg /F2 11 Tf 42 685 Td (PROFILE) Tj ET
+.82 .83 .81 RG .7 w 42 678 m 553 678 l S
+BT .09 .11 .12 rg /F1 10.5 Tf 42 660 Td (Full-stack developer focused on backend systems, REST APIs, payment integrations and responsive) Tj ET
+BT .09 .11 .12 rg /F1 10.5 Tf 42 645 Td (web applications. Built e-commerce, coding practice and student engagement tools with JavaScript.) Tj ET
+BT .66 .21 .06 rg /F2 11 Tf 42 614 Td (TECHNICAL SKILLS) Tj ET
+.82 .83 .81 RG .7 w 42 607 m 553 607 l S
+BT .09 .11 .12 rg /F2 10.5 Tf 42 587 Td (Backend) Tj ET
+BT .09 .11 .12 rg /F1 10.5 Tf 141 587 Td (Node.js, Express, MVC, REST APIs, JWT, OAuth, Socket.io, Sharp) Tj ET
+BT .09 .11 .12 rg /F2 10.5 Tf 42 570 Td (Data) Tj ET
+BT .09 .11 .12 rg /F1 10.5 Tf 141 570 Td (MongoDB, Mongoose, aggregation pipelines, indexing, PostgreSQL) Tj ET
+BT .09 .11 .12 rg /F2 10.5 Tf 42 553 Td (Web and mobile) Tj ET
+BT .09 .11 .12 rg /F1 10.5 Tf 141 553 Td (JavaScript, React, HTML, CSS, EJS, Bootstrap, Tailwind CSS, Flutter, Dart) Tj ET
+BT .09 .11 .12 rg /F2 10.5 Tf 42 536 Td (Tools) Tj ET
+BT .09 .11 .12 rg /F1 10.5 Tf 141 536 Td (Git, GitHub, AWS, Docker, Linux, Firebase, Cloudinary, Postman, Figma, Jira) Tj ET
+BT .66 .21 .06 rg /F2 11 Tf 42 504 Td (PROJECTS) Tj ET
+.82 .83 .81 RG .7 w 42 497 m 553 497 l S
+BT .09 .11 .12 rg /F2 11.5 Tf 42 477 Td (ZiGo - Gadget e-commerce platform) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 503 477 Td (Apr 2026) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 460 Td (Integrated Google OAuth, Razorpay payments, wallet refunds and admin reports with Node.js and MongoDB.) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 446 Td (Built the product image pipeline with Cropper.js, Sharp and Cloudinary, and generated invoices with EJS.) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 42 432 Td (Live demo) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 107 432 Td (Source code) Tj ET
+BT .09 .11 .12 rg /F2 11.5 Tf 42 415 Td (Zoho Notes - JavaScript compiler and notes) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 503 415 Td (Jan 2026) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 398 Td (Built a live JavaScript runner and notes workspace for testing snippets and practising algorithms.) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 384 Td (Combined code execution and structured notes in a single browser interface using Node.js and Express.) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 42 370 Td (Live demo) Tj ET
+BT .09 .11 .12 rg /F2 11.5 Tf 42 353 Td (Hot Potato - Student engagement platform) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 503 353 Td (Jun 2026) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 336 Td (Developed dashboards for students, coordinators and admins to track English-speaking practice by batch.) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 322 Td (Automated email summaries with Nodemailer and built a live leaderboard with Chart.js.) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 42 308 Td (Live demo) Tj ET
+BT .09 .11 .12 rg /F2 11.5 Tf 42 291 Td (Amazon and Classmate - Frontend UI practice) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 503 291 Td (2025) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 274 Td (Recreated shopping and stationery interfaces using responsive grids, navigation and product catalogues.) Tj ET
+BT .09 .11 .12 rg /F1 10.3 Tf 42 260 Td (Built with HTML, CSS and JavaScript.) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 42 246 Td (Amazon) Tj ET
+BT .66 .21 .06 rg /F2 10 Tf 107 246 Td (Classmate) Tj ET
+BT .66 .21 .06 rg /F2 11 Tf 42 222 Td (EDUCATION) Tj ET
+.82 .83 .81 RG .7 w 42 215 m 553 215 l S
+BT .09 .11 .12 rg /F2 11 Tf 42 195 Td (Bachelor of Arts in English) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 474 195 Td (2018 - 2022) Tj ET
+BT .23 .26 .27 rg /F1 10.4 Tf 42 181 Td (University of Calicut  |  56%) Tj ET
+BT .09 .11 .12 rg /F2 11 Tf 42 159 Td (Master of Arts in Arabic) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 474 159 Td (2024 - Present) Tj ET
+BT .23 .26 .27 rg /F1 10.4 Tf 42 145 Td (Maulana Azad National Urdu University, Hyderabad) Tj ET
+BT .09 .11 .12 rg /F2 11 Tf 42 123 Td (MERN Stack Web Development) Tj ET
+BT .23 .26 .27 rg /F1 10 Tf 474 123 Td (2024 - Present) Tj ET
+BT .23 .26 .27 rg /F1 10.4 Tf 42 109 Td (Brototype, Kochi) Tj ET
+BT .66 .21 .06 rg /F2 11 Tf 42 82 Td (ADDITIONAL INFORMATION) Tj ET
+.82 .83 .81 RG .7 w 42 75 m 553 75 l S
+BT .09 .11 .12 rg /F1 10.5 Tf 42 56 Td (Languages: English, Malayalam     |     LeetCode: 250+ problems solved through daily practice) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 713 89 727] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/fayas-kp-ktr) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [103 713 143 727] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [157 713 207 727] /Border [0 0 0] /A << /S /URI /URI (https://leetcode.com/u/fayas_ktr) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 429 95 443] /Border [0 0 0] /A << /S /URI /URI (https://zigo.buzz) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [107 429 171 443] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr/ZiGo) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 367 95 381] /Border [0 0 0] /A << /S /URI /URI (https://zoho-notes.onrender.com) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 305 95 319] /Border [0 0 0] /A << /S /URI /URI (https://hot-potato.onrender.com) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [42 243 95 257] /Border [0 0 0] /A << /S /URI /URI (https://fayasktr.github.io/Amazon/) >> >>
+endobj
+15 0 obj
+<< /Type /Annot /Subtype /Link /Rect [107 243 165 257] /Border [0 0 0] /A << /S /URI /URI (https://fayasktr.github.io/Classmate-clone/) >> >>
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000321 00000 n 
+0000000391 00000 n 
+0000000466 00000 n 
+0000005241 00000 n 
+0000005393 00000 n 
+0000005534 00000 n 
+0000005680 00000 n 
+0000005810 00000 n 
+0000005957 00000 n 
+0000006101 00000 n 
+0000006245 00000 n 
+0000006392 00000 n 
+trailer
+<< /Size 16 /Root 1 0 R >>
+startxref
+6550
+%%EOF
