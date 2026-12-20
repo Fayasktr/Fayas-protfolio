@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 530">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#c8e5ff"/><stop offset="1" stop-color="#668ec2"/></linearGradient>
+    <linearGradient id="shell" x1=".1" y1=".1" x2="1" y2="1"><stop stop-color="#595758"/><stop offset=".23" stop-color="#302d2c"/><stop offset=".7" stop-color="#090809"/><stop offset=".92" stop-color="#282425"/><stop offset="1" stop-color="#0d0c0c"/></linearGradient>
+    <linearGradient id="band"><stop stop-color="#050405"/><stop offset=".2" stop-color="#4f4b4c"/><stop offset=".56" stop-color="#111011"/><stop offset=".89" stop-color="#423e40"/><stop offset="1" stop-color="#070607"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-35%" width="160%" height="200%"><feDropShadow dx="1" dy="17" stdDeviation="18" flood-color="#221524" flood-opacity=".3"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0H800V530H0z"/>
+  <g transform="translate(72 65) rotate(4 328 200)" font-family="Arial,sans-serif" fill="#191919">
+    <rect width="656" height="400" rx="17" fill="#f4f7fc" filter="url(#shadow)"/>
+    
+    <path d="M17 0H125V400H17Q0 400 0 383V17Q0 0 17 0" fill="#142941"/>
+    <text x="21" y="49" font-size="28" font-weight="bold" fill="white">Hire<tspan fill="#84d2fc">D</tspan></text>
+    <rect x="12" y="85" width="102" height="37" rx="8" fill="#34557c"/>
+    <g fill="white" font-size="15"><text x="26" y="109">Reports</text><text x="26" y="160">Trips</text><text x="26" y="209">Drivers</text><text x="26" y="258">Invoices</text></g>
+    <text x="150" y="53" font-weight="bold" font-size="28" fill="#142941">Fleet overview</text>
+    <rect x="510" y="25" width="121" height="34" rx="9" fill="white" stroke="#d9e2ec"/>
+    <text x="532" y="47" font-size="14">This month</text>
+    <rect x="149" y="85" width="231" height="95" rx="13" fill="#cde8ff"/>
+    <rect x="393" y="85" width="238" height="95" rx="13" fill="#cfeee1"/>
+    <g fill="#203750" font-size="16"><text x="167" y="115">Trip revenue</text><text x="413" y="115">Driver earnings</text></g>
+    <g fill="#142941" font-size="29" font-weight="bold"><text x="167" y="155">1,86,400</text><text x="413" y="155">74,200</text></g>
+    <rect x="149" y="198" width="482" height="178" rx="14" fill="white"/>
+    <text x="170" y="230" font-size="17" font-weight="bold" fill="#142941">Revenue by week</text>
+    <path d="M173 260h430m-430 38h430m-430 38h430" fill="none" stroke="#d7e0ed" stroke-dasharray="4 5"/>
+    <path d="M173 333C226 305 242 322 291 299S356 317 400 286S470 305 521 271S571 268 602 249V350H173Z" fill="#dcecff"/>
+    <path d="M173 333C226 305 242 322 291 299S356 317 400 286S470 305 521 271S571 268 602 249" fill="none" stroke="#3067cf" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="602" cy="249" r="6" fill="#3067cf" stroke="#fff" stroke-width="2"/>
+  </g>
+</svg>

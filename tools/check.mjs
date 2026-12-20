@@ -36,7 +36,8 @@ function verify(files, existing) {
     assert(!stack.length,"Unclosed tag in "+path);
   }
   for(const p of c.projects) {
-    for (const page of ["Projects.html","resume.html"]) {
+    for (const page of p.featured ? ["Projects.html","resume.html","index.html"] : ["Projects.html"]) {
+      assert(files[page].includes(p.title),page+" missing "+p.title);
       for(const url of [p.demo,p.source].filter(Boolean)) assert(files[page].includes(url),page+" missing "+p.id);
     }
   }
@@ -51,7 +52,21 @@ function verify(files, existing) {
     assert(pdf.slice(+table[i+2].slice(0,10)).startsWith(i+" 0 obj"),"PDF offset "+i);
   }
   assert(pdf.match(/stream\n([\s\S]*?)endstream/)[1].length===Number(pdf.match(/\/Length (\d+)/)[1]),"PDF content length");
-  assert(c.projects.every(p=>pdf.includes(p.demo)),"Project links in PDF");
+  assert(pdf.includes("/Count 1 "), "Expected a single-page résumé");
+  for (const url of [c.social.LinkedIn,c.social.GitHub,...c.projects.filter(p=>p.resumeSource).map(p=>p.source)]) {
+    assert(pdf.includes(url),"Missing profile or source link in PDF");
+  }
+  const normalize=s=>s.replace(/\s+/g," ").trim();
+  const pdfText=normalize(Array.from(pdf.matchAll(/ Td \((.*)\) Tj ET/g),m=>m[1]
+    .replace(/\\225/g,"•").replace(/\\222/g,"’").replace(/\\226/g,"–").replace(/\\([()\\])/g,"$1")).join(" "));
+  const expected=[c.name,c.role,c.email,c.phone,c.summary,c.training.program,c.training.period,
+    ...c.training.highlights,...c.skills.flatMap(s=>s.tools),...c.languages,
+    ...c.projects.filter(p=>p.featured).flatMap(p=>[p.title,...p.features]),
+    ...c.education.flatMap(e=>[e.degree,e.place,e.period])];
+  for (const s of expected) {
+    assert(pdfText.includes(normalize(s)), "PDF missing "+s);
+    assert(files["resume.html"].includes(s.replace(/&/g,"&amp;")),"Online résumé missing "+s);
+  }
   const style=files["assets/css/portfolio.css"];
   assert(style.includes("prefers-reduced-motion") && style.includes("focus-visible"),"Reduced motion or focus state missing");
   assert(style.split("{").length===style.split("}").length,"CSS braces");
@@ -99,7 +114,7 @@ async function testContact(script) {
   return "Contact validation, simulated success, duplicate prevention, failure and offline handling passed.";
 }
 
-async function testInteractions(script) {
+async function testInteractions(script, projects) {
   const assert=(v,s)=>{if(!v) throw Error(s)};
   const el=(obj={})=>({
     hidden:false,dataset:{},events:{},children:[],selectors:{},
@@ -112,10 +127,11 @@ async function testInteractions(script) {
   });
   const nav=el(),menu=el(),clipboard=el({dataset:{email:"sample@example.org"},nextElementSibling:el()});
   const gallery=el(),dialog=el({showModal(){this.open=true},close(){this.open=false;this.events.close()}});
-  const cards=["Full stack","Developer tools","Full stack","UI practice","UI practice"].map((kind,i)=>el({
+  const kinds=projects.map(p=>p.type);
+  const cards=kinds.map((kind,i)=>el({
     id:"project-"+i,dataset:{kind},selectors:{".expand":el(),".cover":el(),".case":el(),h3:el({textContent:"Project "+i})}
   }));
-  const tabs=["All","Full stack","Developer tools","UI practice"].map(filter=>el({dataset:{filter}}));
+  const tabs=["All",...new Set(kinds)].map(filter=>el({dataset:{filter}}));
   const body=el();
   const items={"#menu":menu,"#navmenu":nav,"#header":el(),".filters":gallery,"#count":el(),"#detail":dialog,"#detail-body":body};
   const lists={".copy-email":[clipboard],".project":cards,"[data-filter]":tabs};
@@ -132,7 +148,8 @@ async function testInteractions(script) {
   assert(menu.focused&&menu["aria-expanded"]==="false","Escape focus return");
   tabs.forEach((t,i)=>{
     t.click();
-    assert(cards.filter(c=>!c.hidden).length===[5,2,1,2][i],"filter "+i);
+    const count=i===0 ? kinds.length : kinds.filter(k=>k===t.dataset.filter).length;
+    assert(cards.filter(c=>!c.hidden).length===count,"filter "+i);
     assert(t["aria-pressed"]==="true","active filter");
   });
   loc.hash="#project-0";
@@ -172,4 +189,6 @@ function collect(dir) {
 collect(base);
 console.log(verify(files,names));
 console.log(await testContact(files["assets/js/contact.js"]));
-console.log(await testInteractions(files["assets/js/portfolio.js"]));
+const projects = JSON.parse(files["content.json"]).projects;
+console.log(await testInteractions(files["assets/js/portfolio.js"],projects));
+console.log(await testInteractions(files["assets/js/portfolio.js"],projects.filter(p=>p.featured)));

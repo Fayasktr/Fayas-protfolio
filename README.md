@@ -4,12 +4,12 @@ A static portfolio with a responsive layout, local type and project illustration
 
 ## Update the portfolio
 
-1. Edit `content.json` for the profile, social links, project descriptions, URLs, education and skills.
+1. Edit `content.json` for the profile, training, social links, project descriptions, URLs, education and skills.
 2. Run `node tools/build.mjs` from the repo root with Node.js 18 or later. Commit the generated HTML, SVG covers and PDF together with the source changes.
 3. Run `node tools/check.mjs`. This checks local routes, heading and label structure, project links, the PDF cross-reference table and interaction logic with simulated events. The tests never send email.
 4. Check the rendered pages at phone, tablet and laptop widths. Try keyboard navigation, the menu, filters, project dialogs, reduced motion and the contact form's invalid fields.
 
-The source for layout, case study artwork and the concise PDF is in `tools/build.mjs`. Edit the PDF copy there when changing the featured projects. The first three projects appear on the homepage. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
+The home page and the one-page résumé use projects marked `featured` in `content.json`. All projects remain on `Projects.html`. The `features` entries supply the résumé bullet points. Set `resumeSource` to include a project's source link in the PDF. Live demos and source links are optional. The build checks the page bounds before writing the PDF. Layout and project artwork are in `tools/build.mjs`. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
 
 ## Existing routes
 
@@ -17,7 +17,7 @@ The source for layout, case study artwork and the concise PDF is in `tools/build
 - `Projects.html` · All projects, with filters, demos and project details. Link directly to a project using its ID, for example `Projects.html#zigo`.
 - `Skills.html` · Technology and problem solving
 - `about.html` · Background and profiles
-- `resume.html` · Education and project history, with a PDF at `assets/resume.pdf`
+- `resume.html` · Training, skills, education and featured projects, with a PDF at `assets/resume.pdf`
 - `contact.html` · Map and EmailJS contact form
 - `portfolio-detailss.html` · Original secondary contact route
 - `starter-page.html` · Starting point for an additional page

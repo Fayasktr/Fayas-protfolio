@@ -28,7 +28,13 @@ function render(c) {
   const h2 = title => `<h2>${esc(title)}${dot}</h2>`;
   const title = (name,desc="") => `<div class="page-intro"><h1>${esc(name)}${dot}</h1>${desc?`<p>${esc(desc)}</p>`:""}</div>`;
   const tags = tools => `<ul class="tags">${tools.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
-  const projectLinks = p => `<div class="actions">${external(p.demo,"Live demo","btn dark")}${p.source?external(p.source,"Source code","btn line"):""}</div>`;
+  const projectLinks = p => {
+    const demo = p.demo ? external(p.demo,esc(p.demoLabel || "Live demo"),"btn dark") : "";
+    const code = p.source ? external(p.source,"Source code","btn line") : "";
+    return demo || code ? `<div class="actions">${demo}${code}</div>` : "";
+  };
+  const featured = c.projects.filter(p=>p.featured);
+  const bullets = lines => `<ul class="features">${lines.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`;
   const copyButton = `<button hidden class="btn line copy-email" type="button" data-email="${esc(c.email)}">${icon("copy")}Copy email</button><span class="copy-result" role="status"></span>`;
   const contactBlock = `<section class="connect"><div class="wrap split"><div>${h2("Let’s talk")}<p>${email}</p></div>
       <div class="actions"><a href="contact.html" class="btn primary">${icon("mail")}Get in touch</a>${copyButton}</div></div></section>`;
@@ -82,16 +88,17 @@ function render(c) {
 `;
   }
   function gallery(home) {
-    const items = home ? c.projects.slice(0,3) : c.projects;
-    const filters = home ? ["All",...new Set(items.map(p=>p.type))] : ["All",...new Set(c.projects.map(p=>p.type))];
+    const items = home ? featured : c.projects;
+    const filters = ["All",...new Set(items.map(p=>p.type))];
     const cards = items.map(p=>`<article class="project" id="${esc(p.id)}" data-kind="${esc(p.type)}">
         <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/${esc(p.id)}.svg" alt=""></div>
         <div class="caption"><div><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p></div>
           <button class="expand" aria-label="View ${esc(p.title)} details" aria-haspopup="dialog" hidden>${icon("plus")}</button>
         </div>
         <div class="case">
+          ${p.context ? `<strong class="context">${esc(p.context)}</strong>` : ""}
           <p>${esc(p.summary)}</p>
-          <ul class="features">${p.features.map(line=>`<li>${esc(line)}</li>`).join("")}</ul>
+          ${bullets(p.features)}
           ${tags(p.tools)}
           ${projectLinks(p)}
         </div>
@@ -137,39 +144,58 @@ function render(c) {
     </div>
     </section>`;
   const bio = `<div class="wrap bio section">
-      <section id="skills">${h2("Skills")}${tags(c.skills.flatMap(s=>s.tools.slice(0,2)))}<a class="text-link" href="Skills.html">Explore all skills</a></section>
-      <section id="about">${h2("About me")}<p>${esc(c.about[0])}</p><p>${esc(c.about[2])}</p><div class="actions"><a href="about.html" class="text-link">About me</a><a href="resume.html" class="text-link">View résumé</a></div></section>
+      <section id="skills">${h2("Skills")}${tags(c.headlineSkills)}<a class="text-link" href="Skills.html">Explore all skills</a></section>
+      <section id="about">${h2("About me")}<p>${esc(c.about[0])}</p><p>${esc(c.about[1])}</p><div class="actions"><a href="about.html" class="text-link">About me</a><a href="resume.html" class="text-link">View résumé</a></div></section>
     </div>`;
-  page("index.html","Home",c.focus+" in "+c.city+". "+c.intro,[hero,gallery(true),bio,contactBlock].join("\n    "));
-  page("Projects.html","Projects","Explore ZiGo, Zoho Notes, Hot Potato and two front-end practice builds by "+c.name+".",gallery(false)+contactBlock);
+  page("index.html","Home",c.name+" · "+c.role+". "+c.intro,[hero,gallery(true),bio,contactBlock].join("\n    "));
+  page("Projects.html","Projects","Explore "+featured.map(p=>p.title).join(", ")+" and other work by "+c.name+".",gallery(false)+contactBlock);
   const skills = c.skills.map(s=>`<div class="skill-row"><div><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p></div>${tags(s.tools)}</div>`).join("\n        ");
-  page("Skills.html","Skills","Backend, databases, frontend, Flutter, infrastructure and problem solving.",`<section class="wrap section" id="skills">
+  page("Skills.html","Skills","Languages, frontend, backend, databases, testing and DevOps.",`<section class="wrap section" id="skills">
       ${title("Technical skills","The tools I use to build, test and run web and mobile apps.")}
       <div class="skill-list">${skills}</div>
-      <div class="practice split"><div><h2>Data structures &amp; algorithms</h2><p>250+ problems solved through daily practice on LeetCode.</p></div>${external(c.social.LeetCode,"LeetCode · fayas_ktr","btn dark")}</div>
+      <div class="practice split"><div><h2>Data structures &amp; algorithms</h2><p>Follow my problem-solving practice on LeetCode.</p></div>${external(c.social.LeetCode,"LeetCode · fayas_ktr","btn dark")}</div>
     </section>${contactBlock}`);
   const facts = rows => `<dl class="facts">${rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
   page("about.html","About",c.about[0],`<section class="wrap section about" id="about">
       <div><img class="about-img" src="${esc(c.aboutPhoto)}" alt="Portrait of ${esc(c.name)}">
-        ${facts([["Based in",esc(c.city)],["Degree","B.A. English"],["Email",email],["Phone",tel],["LeetCode","250+ problems solved"]])}
+        ${facts([["Based in",esc(c.city)],["Education",c.education.map(e=>esc(e.degree)).join(" · ")],["Email",email],["Phone",tel],["Languages",c.languages.map(esc).join(", ")]])}
       </div>
       <div>${title("About me")}<h2 class="sub">${esc(c.focus)}</h2>
         ${c.about.map(t=>`<p>${esc(t)}</p>`).join("\n        ")}
-        <p>My backend work covers REST API design, JWT and OAuth authentication, payment gateways and MVC architecture.</p>
+        <p>I’m a ${esc(c.training.role)} at ${esc(c.training.organisation)} in Kochi. I write and test Node.js services and review teammates’ code during Scrum sprints.</p>
         <div class="actions"><a class="btn dark" href="resume.html">View résumé</a>${linkedin}</div>
       </div>
     </section>${contactBlock}`);
   const education = c.education.map(e=>`<div class="entry"><span>${esc(e.period)}</span><h3>${esc(e.degree)}</h3><p>${esc(e.place)}</p>${e.detail?`<p>${esc(e.detail)}</p>`:""}</div>`).join("\n");
-  const history = c.projects.map(p=>`<div class="entry"><span>${esc(p.date)}</span><h3>${esc(p.title)} · ${esc(p.subtitle)}</h3><p>${esc(p.summary)}</p><p>${p.tools.map(esc).join(" · ")}</p>${projectLinks(p)}</div>`).join("\n");
-  page("resume.html","Résumé",c.name+" — education, projects and technical experience.",`<section class="wrap section resume" id="resume">
+  const training = c.training;
+  const history = featured.map(p=>`<div class="entry">
+          ${p.context ? `<span>${esc(p.context)}</span>` : ""}
+          <h3>${esc(p.title)} · ${esc(p.subtitle)}</h3>
+          ${bullets(p.features)}
+          ${projectLinks(p)}
+        </div>`).join("\n");
+  page("resume.html","Résumé",c.summary,`<section class="wrap section resume" id="resume">
       <div class="split">${title("Résumé")}${download}</div>
-      <div class="summary"><h2>${esc(c.name)}</h2><p>${esc(c.focus)}. I build web apps with Node.js, Express, MongoDB and React. My work includes REST APIs, JWT and OAuth authentication, payment integrations and MVC architecture.</p>
-      <div class="social"><span>${esc(c.city)}</span>${tel}${email}</div></div>
+      <div class="summary"><h2>${esc(c.name)} · ${esc(c.role)}</h2><p>${esc(c.summary)}</p>
+        <div class="social"><span>${esc(c.city)}</span>${tel}${email}${external(c.social.GitHub,"GitHub")}${external(c.social.LinkedIn,"LinkedIn")}</div>
+      </div>
       <div class="resume-cols">
-        <div>${h2("Education")}${education}
-        ${h2("Additional information")}<div class="entry"><h3>Competitive programming</h3><p>${external(c.social.LeetCode,"LeetCode · fayas_ktr")} · 250+ problems solved with daily practice.</p></div>
-        <div class="entry"><h3>Spoken languages</h3><p>${c.languages.map(esc).join(", ")}</p></div></div>
-        <div>${h2("Projects")}${history}</div>
+        <div>
+          ${h2("Experience and training")}
+          <div class="entry">
+            <span>${esc(training.period)}</span>
+            <h3>${esc(training.role)}, ${esc(training.organisation)}</h3>
+            <p>${esc(training.program)}</p>
+            ${bullets(training.highlights)}
+          </div>
+          ${h2("Technical skills")}
+          <dl class="resume-skills">${c.skills.map(group=>`<div><dt>${esc(group.title)}</dt><dd>${group.tools.map(esc).join(", ")}</dd></div>`).join("")}</dl>
+          ${h2("Education")}${education}
+          <div class="entry"><h3>Languages</h3><p>${c.languages.map(esc).join(", ")}</p></div>
+        </div>
+        <div>${h2("Projects")}${history}
+          <a class="text-link" href="Projects.html">See all projects</a>
+        </div>
       </div>
     </section>${contactBlock}`);
   const input = (key,label,type,autocomplete) => `<div class="field"><label for="${key}">${label}</label>
@@ -239,7 +265,7 @@ function art() {
     <g font-size="62" letter-spacing="-3.5" font-weight="bold"><text x="31" y="194">Sound in</text><text x="31" y="253">its purest</text><text x="31" y="312">form.</text></g>
     <rect x="33" y="334" width="109" height="34" rx="17" fill="#131313"/><text x="53" y="356" font-size="14" fill="white">Shop now</text>`);
   const notes=screen(["#e2dcff","#9989da"],4,"#1b1a29",`
-    <text x="27" y="46" font-size="24" font-weight="bold" fill="#faf9ff">Zoho Notes</text>
+    <text x="27" y="46" font-size="24" font-weight="bold" fill="#faf9ff">Zoho Notes Pro</text>
     <rect x="548" y="19" width="83" height="35" rx="12" fill="#c7ff9c"/><text x="577" y="42" font-weight="bold" font-size="16">Run</text>
     <path d="M0 73H656M405 74V400M0 310H405" stroke="#454359" stroke-width="2"/>
     <text x="25" y="108" fill="#a39bc1" font-size="14">main.js</text>
@@ -277,78 +303,138 @@ function art() {
     <g fill="#122e65" font-weight="bold" font-size="55" letter-spacing="-2"><text x="28" y="176">Make</text><text x="28" y="237">your mark.</text></g>
     <rect x="32" y="280" width="151" height="39" rx="19" fill="#244ba4"/><text x="50" y="305" fill="white" font-size="16">Explore books</text>
     ${["#ef875c","#213b8d"].map((color,i)=>`<g transform="translate(${333+i*62} 68) rotate(${i*26-13} 90 133)" filter="url(#shadow)"><rect width="185" height="268" rx="5" fill="${color}"/><path d="M13 0v268" stroke="#fff" stroke-width="3"/><circle cx="99" cy="130" r="65" fill="${i?"#f1ab45":"#fee3bd"}"/><path d="m30 194 56-89 31 49 21-20 35 60z" fill="#7caaff"/><text x="51" y="240" font-size="17" fill="white">classmate</text></g>`).join("")}`);
-  return {zigo, notes, potato, amazon, classmate};
+  const spotq = screen(["#ffe1ba","#ef915a"],-4,"#fffaf2",`
+    <text x="32" y="49" font-size="32" font-weight="bold" letter-spacing="-1.6">spot<tspan fill="#d74f17">Q</tspan></text>
+    <text x="188" y="45" font-size="15" fill="#57433b" word-spacing="18">Queue Takeaway Rewards</text>
+    <rect x="517" y="21" width="109" height="35" rx="17" fill="#ffe7b6"/>
+    <circle cx="538" cy="38" r="9" fill="#f5a52d"/><text x="555" y="43" font-size="14" font-weight="bold">240 pts</text>
+    <rect x="29" y="82" width="598" height="178" rx="19" fill="#242e27"/>
+    <text x="55" y="125" font-size="17" fill="#fff0cc">Estimated wait</text>
+    <text x="51" y="192" font-size="62" letter-spacing="-3" font-weight="bold" fill="white">12 min</text>
+    <text x="55" y="231" font-size="17" fill="#fff0cc">3 tables ahead of you</text>
+    <circle cx="491" cy="170" r="72" fill="none" stroke="#50584a" stroke-width="13"/>
+    <circle cx="491" cy="170" r="72" fill="none" stroke="#ff9a5b" stroke-linecap="round" stroke-dasharray="292 490" stroke-width="13" transform="rotate(-90 491 170)"/>
+    <text x="491" y="160" text-anchor="middle" font-size="14" fill="#fff0cc">Ticket</text>
+    <text x="491" y="197" text-anchor="middle" font-size="35" font-weight="bold" fill="white">Q24</text>
+    <rect x="29" y="281" width="598" height="94" rx="15" fill="#f7e8cf"/>
+    <g transform="translate(50 297)"><rect width="62" height="62" rx="14" fill="#ff7941"/>
+      <path d="M13 38a18 18 0 0 1 36 0zM10 43h42M31 15v6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <text x="133" y="321" font-size="21" font-weight="bold">Loyalty rewards</text>
+    <text x="133" y="348" font-size="16" fill="#604937">Use points at checkout</text>
+    <rect x="484" y="307" width="119" height="41" rx="20" fill="#252f28"/>
+    <text x="544" y="333" text-anchor="middle" font-size="16" fill="white">Redeem</text>`);
+  const hired = screen(["#c8e5ff","#668ec2"],4,"#f4f7fc",`
+    <path d="M17 0H125V400H17Q0 400 0 383V17Q0 0 17 0" fill="#142941"/>
+    <text x="21" y="49" font-size="28" font-weight="bold" fill="white">Hire<tspan fill="#84d2fc">D</tspan></text>
+    <rect x="12" y="85" width="102" height="37" rx="8" fill="#34557c"/>
+    <g fill="white" font-size="15"><text x="26" y="109">Reports</text><text x="26" y="160">Trips</text><text x="26" y="209">Drivers</text><text x="26" y="258">Invoices</text></g>
+    <text x="150" y="53" font-weight="bold" font-size="28" fill="#142941">Fleet overview</text>
+    <rect x="510" y="25" width="121" height="34" rx="9" fill="white" stroke="#d9e2ec"/>
+    <text x="532" y="47" font-size="14">This month</text>
+    <rect x="149" y="85" width="231" height="95" rx="13" fill="#cde8ff"/>
+    <rect x="393" y="85" width="238" height="95" rx="13" fill="#cfeee1"/>
+    <g fill="#203750" font-size="16"><text x="167" y="115">Trip revenue</text><text x="413" y="115">Driver earnings</text></g>
+    <g fill="#142941" font-size="29" font-weight="bold"><text x="167" y="155">1,86,400</text><text x="413" y="155">74,200</text></g>
+    <rect x="149" y="198" width="482" height="178" rx="14" fill="white"/>
+    <text x="170" y="230" font-size="17" font-weight="bold" fill="#142941">Revenue by week</text>
+    <path d="M173 260h430m-430 38h430m-430 38h430" fill="none" stroke="#d7e0ed" stroke-dasharray="4 5"/>
+    <path d="M173 333C226 305 242 322 291 299S356 317 400 286S470 305 521 271S571 268 602 249V350H173Z" fill="#dcecff"/>
+    <path d="M173 333C226 305 242 322 291 299S356 317 400 286S470 305 521 271S571 268 602 249" fill="none" stroke="#3067cf" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="602" cy="249" r="6" fill="#3067cf" stroke="#fff" stroke-width="2"/>`);
+  return {spotq, hired, zigo, notes, potato, amazon, classmate};
 }
 
 function resumePDF(c) {
-  // Minimal, selectable one-page résumé, using the PDF standard Helvetica faces.
-  const text = s => s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[–—]/g,"-").replace(/[’]/g,"'").replace(/[^\x20-\x7e]/g,"").replace(/[()\\]/g,"\\$&");
-  const ops = [];
-  const links = [];
-  const ink = ".09 .11 .12", muted = ".23 .26 .27", accent = ".66 .21 .06";
-  function line(s,y,size=10.5,bold=false,x=42,color=ink) {
-    ops.push(`BT ${color} rg /F${bold?2:1} ${size} Tf ${x} ${y} Td (${text(s)}) Tj ET`);
+  // One searchable page, with standard PDF fonts and active contact links.
+  const widths = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+    556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
+    667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,
+    278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+  const width=(s,size)=>[...s].reduce((total,ch)=>total+(widths[ch.charCodeAt(0)-32]??556),0)*size/1000;
+  const encode=s=>s.replace(/[()\\]/g,"\\$&").replace(/’/g,"\\222").replace(/•/g,"\\225").replace(/–/g,"\\226");
+  const ink=".08 .11 .15", muted=".23 .27 .32", accent=".60 .19 .04";
+  const ops=[], links=[];
+  const left=34,right=561;
+  let y=803;
+  const round=v=>Math.round(v*100)/100;
+  function line(s,x=left,size=10,bold=false,color=ink,link="") {
+    if (width(s,size)+x>right+1) throw Error("PDF row too wide: "+s);
+    ops.push(`BT ${color} rg /F${bold?2:1} ${size} Tf ${round(x)} ${round(y)} Td (${encode(s)}) Tj ET`);
+    if (link) links.push(`<< /Type /Annot /Subtype /Link /Rect [${round(x)} ${round(y-2)} ${round(x+width(s,size))} ${round(y+size)}] /Border [0 0 0] /A << /S /URI /URI (${encode(link)}) >> >>`);
   }
-  function link(label,url,x,y,width) {
-    line(label,y,10,true,x,accent);
-    links.push(`<< /Type /Annot /Subtype /Link /Rect [${x} ${y-3} ${x+width} ${y+11}] /Border [0 0 0] /A << /S /URI /URI (${text(url)}) >> >>`);
+  function heading(label) {
+    y-=11;
+    line(label,left,12,true,accent);
+    ops.push(`.8 .82 .85 RG .6 w ${left} ${round(y-4.8)} m ${right} ${round(y-4.8)} l S`);
+    y-=19;
   }
-  function heading(s,y) {
-    line(s,y,11,true,42,accent);
-    ops.push(`.82 .83 .81 RG .7 w 42 ${y-7} m 553 ${y-7} l S`);
+  function pair(label,detail,url="",bold=true) {
+    const x=right-width(detail,9.4);
+    if (left+width(label,10.4)*1.1+5>x) throw Error("PDF title too long: "+label);
+    line(label,left,10.4,bold);
+    if (detail) line(detail,x,9.4,false,url?accent:muted,url);
+    y-=14.5;
   }
-  line(c.name,780,26,true);
-  line("Backend-focused MERN Stack Developer",756,14,true);
-  line([c.city,c.phone,c.email].join("   |   "),735,10.5,false,42,muted);
-  link("LinkedIn",c.social.LinkedIn,42,716,47);
-  link("GitHub",c.social.GitHub,103,716,40);
-  link("LeetCode",c.social.LeetCode,157,716,50);
-  heading("PROFILE",685);
-  line("Full-stack developer focused on backend systems, REST APIs, payment integrations and responsive",660);
-  line("web applications. Built e-commerce, coding practice and student engagement tools with JavaScript.",645);
-  heading("TECHNICAL SKILLS",614);
-  [
-    ["Backend","Node.js, Express, MVC, REST APIs, JWT, OAuth, Socket.io, Sharp"],
-    ["Data","MongoDB, Mongoose, aggregation pipelines, indexing, PostgreSQL"],
-    ["Web and mobile","JavaScript, React, HTML, CSS, EJS, Bootstrap, Tailwind CSS, Flutter, Dart"],
-    ["Tools","Git, GitHub, AWS, Docker, Linux, Firebase, Cloudinary, Postman, Figma, Jira"]
-  ].forEach(([key,value],i)=>{
-    line(key,587-i*17,10.5,true);
-    line(value,587-i*17,10.5,false,141);
-  });
-  heading("PROJECTS",504);
-  const entries = [
-    ["ZiGo - Gadget e-commerce platform", "Integrated Google OAuth, Razorpay payments, wallet refunds and admin reports with Node.js and MongoDB.", "Built the product image pipeline with Cropper.js, Sharp and Cloudinary, and generated invoices with EJS."],
-    ["Zoho Notes - JavaScript compiler and notes", "Built a live JavaScript runner and notes workspace for testing snippets and practising algorithms.", "Combined code execution and structured notes in a single browser interface using Node.js and Express."],
-    ["Hot Potato - Student engagement platform", "Developed dashboards for students, coordinators and admins to track English-speaking practice by batch.", "Automated email summaries with Nodemailer and built a live leaderboard with Chart.js."],
-    ["Amazon and Classmate - Frontend UI practice", "Recreated shopping and stationery interfaces using responsive grids, navigation and product catalogues.", "Built with HTML, CSS and JavaScript."]
-  ];
-  entries.forEach(([title,a,b],i)=>{
-    const y=477-i*62;
-    const project=c.projects[i];
-    line(title,y,11.5,true);
-    line(project.date,y,10,false,503,muted);
-    line(a,y-17,10.3);
-    line(b,y-31,10.3);
-    link(i===3?"Amazon":"Live demo",project.demo,42,y-45,53);
-    if (!i) link("Source code",project.source,107,y-45,64);
-    if (i===3) link("Classmate",c.projects[4].demo,107,y-45,58);
-  });
-  heading("EDUCATION",222);
-  c.education.forEach((item,i)=>{
-    line(item.degree,195-i*36,11,true);
-    line(item.period,195-i*36,10,false,474,muted);
-    line(item.place+(i===0?"  |  "+item.detail:""),181-i*36,10.4,false,42,muted);
-  });
-  heading("ADDITIONAL INFORMATION",82);
-  line("Languages: "+c.languages.join(", ")+"     |     LeetCode: 250+ problems solved through daily practice",56);
+  function paragraph(s,bullet=false) {
+    const x=left+(bullet?12:0);
+    if (bullet) line("•",left+1);
+    let row="";
+    for(const word of s.split(/\s+/)) {
+      const next=row?row+" "+word:word;
+      if (width(next,10.5)>right-x && row) {
+        line(row,x,10.5);
+        y-=13.6;
+        row=word;
+      } else row=next;
+    }
+    line(row,x,10.5);
+    y-=14.6;
+  }
+  const display=url=>url.replace(/^https:\/\/(www\.)?/,"");
+  line(c.name,left,23,true);
+  line(c.role,right-width(c.role,13),13,false,muted);
+  y-=18;
+  line(c.city);
+  line(c.phone,147,10,false,ink,"tel:"+c.phone.replace(/\s/g,""));
+  line(c.email,271,10,false,ink,"mailto:"+c.email);
+  y-=14.5;
+  line(display(c.social.GitHub),left,10,false,accent,c.social.GitHub);
+  line(display(c.social.LinkedIn),195,10,false,accent,c.social.LinkedIn);
+  y-=14.5;
+  heading("Summary");
+  paragraph(c.summary);
+  heading("Technical Skills");
+  for (const group of c.skills) {
+    const key=group.title+":";
+    line(key,left,9.8,true);
+    line(group.tools.join(", "),left+width(key,9.8)*1.11+5,9.8);
+    y-=14;
+  }
+  heading("Experience and Training");
+  const t=c.training;
+  pair(t.role+", "+t.organisation,t.period);
+  line(t.program,left,10,false,muted);
+  y-=14.5;
+  for(const item of t.highlights) paragraph(item,true);
+  heading("Projects");
+  const featured=c.projects.filter(p=>p.featured);
+  for(const [i,p] of featured.entries()) {
+    if (i) y-=7;
+    const url=p.resumeSource?p.source:"";
+    pair(p.title+" | "+p.subtitle,p.context || (url?display(url):""),url);
+    for(const item of p.features) paragraph(item,true);
+  }
+  heading("Education");
+  for(const e of c.education) pair(e.degree+", "+e.place,e.period,"",false);
+  line("Languages: "+c.languages.join(", "));
+  if (y<28) throw Error("Résumé exceeds one page");
   const stream=ops.join("\n")+"\n";
   const objects=[
-    "<< /Type /Catalog /Pages 2 0 R >>",
+    "<< /Type /Catalog /Pages 2 0 R /Lang (en) >>",
     "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
     `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [${links.map((_,i)=>`${7+i} 0 R`).join(" ")}] >>`,
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>",
     `<< /Length ${stream.length} >>\nstream\n${stream}endstream`,...links
   ];
   let result="%PDF-1.4\n";
@@ -360,6 +446,7 @@ function resumePDF(c) {
   const xref=result.length;
   result+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;
   for (const pos of offsets) result+=String(pos).padStart(10,"0")+" 00000 n \n";
+  if (/[^\x00-\x7f]/.test(result)) throw Error("Unsupported PDF character");
   return result+`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
 }
 

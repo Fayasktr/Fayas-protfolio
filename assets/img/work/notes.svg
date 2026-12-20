@@ -9,7 +9,7 @@
   <g transform="translate(72 65) rotate(4 328 200)" font-family="Arial,sans-serif" fill="#191919">
     <rect width="656" height="400" rx="17" fill="#1b1a29" filter="url(#shadow)"/>
     
-    <text x="27" y="46" font-size="24" font-weight="bold" fill="#faf9ff">Zoho Notes</text>
+    <text x="27" y="46" font-size="24" font-weight="bold" fill="#faf9ff">Zoho Notes Pro</text>
     <rect x="548" y="19" width="83" height="35" rx="12" fill="#c7ff9c"/><text x="577" y="42" font-weight="bold" font-size="16">Run</text>
     <path d="M0 73H656M405 74V400M0 310H405" stroke="#454359" stroke-width="2"/>
     <text x="25" y="108" fill="#a39bc1" font-size="14">main.js</text>
