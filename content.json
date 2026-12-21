@@ -9,6 +9,7 @@
   "city": "Kerala, India",
   "address": "Koomulli Parambil Karathur, Codacal P O, Near HIM Madrassa",
   "map": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3869.882121575153!2d75.96027358321513!3d10.875202895546524!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba7b1f8eca99b97%3A0xded871760c16e86!2sHIM%20Karathur%20(Hall)!5e0!3m2!1sen!2sin!4v1760113391097!5m2!1sen!2sin",
+  "portfolio": "https://fayaskp.com",
   "social": {
     "GitHub": "https://github.com/Fayasktr",
     "LeetCode": "https://leetcode.com/u/fayas_ktr",
@@ -60,7 +61,9 @@
         "Zustand",
         "TanStack Query",
         "Redux Toolkit",
-        "Vite"
+        "Vite",
+        "React Hook Form",
+        "Zod"
       ],
       "description": "I build React dashboards and manage application state, API queries and cached data."
     },
@@ -71,6 +74,7 @@
         "Express.js",
         "REST APIs",
         "WebSockets",
+        "microservices",
         "RabbitMQ",
         "BullMQ",
         "InversifyJS"
@@ -89,18 +93,39 @@
       "description": "I use PostgreSQL transactions for loyalty points, Redis sorted sets for queues and MongoDB for document storage."
     },
     {
-      "title": "Testing and DevOps",
+      "title": "Cloud and hosting",
       "tools": [
-        "Jest",
-        "React Testing Library",
-        "Postman",
-        "Git",
+        "AWS (EC2, S3, IAM, Amplify)",
+        "Terraform",
+        "VPS hosting",
+        "Linux",
+        "Envoy Proxy"
+      ],
+      "description": "I work with cloud servers, storage and access permissions, and use Terraform to define infrastructure in code."
+    },
+    {
+      "title": "DevOps and testing",
+      "tools": [
+        "CI/CD",
         "GitHub Actions",
         "Docker",
         "Docker Compose",
-        "Linux"
+        "Git",
+        "Jest",
+        "React Testing Library",
+        "Postman"
       ],
       "description": "I write tests, run automated checks on GitHub and use containers to keep development environments consistent."
+    },
+    {
+      "title": "Conceptual knowledge",
+      "tools": [
+        "Load balancing",
+        "circuit breakers",
+        "the saga pattern",
+        "database replication and partitioning"
+      ],
+      "description": "I study how applications distribute traffic, handle service failures and keep data consistent across services."
     }
   ],
   "projects": [
@@ -125,14 +150,15 @@
         "Redis",
         "RabbitMQ",
         "BullMQ"
-      ]
+      ],
+      "demo": "https://spotq.site"
     },
     {
       "id": "hired",
       "title": "HireD",
       "subtitle": "Fleet operations and driver payments",
       "type": "Full stack",
-      "context": "Brototype Buildathon 2026",
+      "context": "Buildathon 2026",
       "featured": true,
       "summary": "Dispatchers can review revenue, track driver earnings and check trip distances before calculating payouts.",
       "features": [
@@ -143,7 +169,9 @@
         "React",
         "Reporting APIs",
         "GPS"
-      ]
+      ],
+      "source": "https://github.com/Fayasktr/HireD_project",
+      "resumeSource": true
     },
     {
       "id": "notes",
@@ -179,7 +207,7 @@
       "featured": true,
       "summary": "Shoppers can find products, manage their carts and use wallet balances. Store staff can track orders and inventory.",
       "features": [
-        "Built a React and Node.js storefront with product search, carts and wallets, plus an admin portal for inventory and order management.",
+        "Built a React and Node.js storefront with role-based access control (RBAC) for customers and administrators.",
         "Integrated Razorpay with webhook signature verification and idempotency keys to prevent duplicate payment processing."
       ],
       "tools": [

@@ -4,6 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const root = new URL("../", import.meta.url);
 const data = JSON.parse(readFileSync(new URL("content.json",root),"utf8"));
 
+const display=url=>url.replace(/^https:\/\/(www\.)?/,"");
+
 function render(c) {
   const pages = {};
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -150,7 +152,7 @@ function render(c) {
   page("index.html","Home",c.name+" · "+c.role+". "+c.intro,[hero,gallery(true),bio,contactBlock].join("\n    "));
   page("Projects.html","Projects","Explore "+featured.map(p=>p.title).join(", ")+" and other work by "+c.name+".",gallery(false)+contactBlock);
   const skills = c.skills.map(s=>`<div class="skill-row"><div><h2>${esc(s.title)}</h2><p>${esc(s.description)}</p></div>${tags(s.tools)}</div>`).join("\n        ");
-  page("Skills.html","Skills","Languages, frontend, backend, databases, testing and DevOps.",`<section class="wrap section" id="skills">
+  page("Skills.html","Skills","Languages, frontend, backend, databases, cloud hosting, DevOps, testing and system design.",`<section class="wrap section" id="skills">
       ${title("Technical skills","The tools I use to build, test and run web and mobile apps.")}
       <div class="skill-list">${skills}</div>
       <div class="practice split"><div><h2>Data structures &amp; algorithms</h2><p>Follow my problem-solving practice on LeetCode.</p></div>${external(c.social.LeetCode,"LeetCode · fayas_ktr","btn dark")}</div>
@@ -177,7 +179,7 @@ function render(c) {
   page("resume.html","Résumé",c.summary,`<section class="wrap section resume" id="resume">
       <div class="split">${title("Résumé")}${download}</div>
       <div class="summary"><h2>${esc(c.name)} · ${esc(c.role)}</h2><p>${esc(c.summary)}</p>
-        <div class="social"><span>${esc(c.city)}</span>${tel}${email}${external(c.social.GitHub,"GitHub")}${external(c.social.LinkedIn,"LinkedIn")}</div>
+        <div class="social"><span>${esc(c.city)}</span>${tel}${email}${external(c.portfolio,esc(display(c.portfolio)))}${external(c.social.GitHub,"GitHub")}${external(c.social.LinkedIn,"LinkedIn")}</div>
       </div>
       <div class="resume-cols">
         <div>
@@ -368,11 +370,15 @@ function resumePDF(c) {
     ops.push(`.8 .82 .85 RG .6 w ${left} ${round(y-4.8)} m ${right} ${round(y-4.8)} l S`);
     y-=19;
   }
-  function pair(label,detail,url="",bold=true) {
-    const x=right-width(detail,9.4);
+  function pair(label,details,bold=true) {
+    const gap=12;
+    let x=right-details.reduce((w,[text])=>w+width(text,9.4),0)-gap*Math.max(0,details.length-1);
     if (left+width(label,10.4)*1.1+5>x) throw Error("PDF title too long: "+label);
     line(label,left,10.4,bold);
-    if (detail) line(detail,x,9.4,false,url?accent:muted,url);
+    for (const [text,url] of details) {
+      line(text,x,9.4,false,url?accent:muted,url);
+      x+=width(text,9.4)+gap;
+    }
     y-=14.5;
   }
   function paragraph(s,bullet=false) {
@@ -390,7 +396,6 @@ function resumePDF(c) {
     line(row,x,10.5);
     y-=14.6;
   }
-  const display=url=>url.replace(/^https:\/\/(www\.)?/,"");
   line(c.name,left,23,true);
   line(c.role,right-width(c.role,13),13,false,muted);
   y-=18;
@@ -398,8 +403,9 @@ function resumePDF(c) {
   line(c.phone,147,10,false,ink,"tel:"+c.phone.replace(/\s/g,""));
   line(c.email,271,10,false,ink,"mailto:"+c.email);
   y-=14.5;
-  line(display(c.social.GitHub),left,10,false,accent,c.social.GitHub);
-  line(display(c.social.LinkedIn),195,10,false,accent,c.social.LinkedIn);
+  line("Portfolio: "+display(c.portfolio),left,10,false,accent,c.portfolio);
+  line(display(c.social.GitHub),147,10,false,accent,c.social.GitHub);
+  line(display(c.social.LinkedIn),271,10,false,accent,c.social.LinkedIn);
   y-=14.5;
   heading("Summary");
   paragraph(c.summary);
@@ -412,7 +418,7 @@ function resumePDF(c) {
   }
   heading("Experience and Training");
   const t=c.training;
-  pair(t.role+", "+t.organisation,t.period);
+  pair(t.role+", "+t.organisation,[[t.period]]);
   line(t.program,left,10,false,muted);
   y-=14.5;
   for(const item of t.highlights) paragraph(item,true);
@@ -420,12 +426,15 @@ function resumePDF(c) {
   const featured=c.projects.filter(p=>p.featured);
   for(const [i,p] of featured.entries()) {
     if (i) y-=7;
-    const url=p.resumeSource?p.source:"";
-    pair(p.title+" | "+p.subtitle,p.context || (url?display(url):""),url);
+    const details=[];
+    if (p.context) details.push([p.context]);
+    if (p.demo) details.push([display(p.demo),p.demo]);
+    if (p.resumeSource) details.push([p.demo?"GitHub":display(p.source),p.source]);
+    pair(p.title+" | "+p.subtitle,details);
     for(const item of p.features) paragraph(item,true);
   }
   heading("Education");
-  for(const e of c.education) pair(e.degree+", "+e.place,e.period,"",false);
+  for(const e of c.education) pair(e.degree+", "+e.place,[[e.period]],false);
   line("Languages: "+c.languages.join(", "));
   if (y<28) throw Error("Résumé exceeds one page");
   const stream=ops.join("\n")+"\n";

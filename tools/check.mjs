@@ -53,9 +53,13 @@ function verify(files, existing) {
   }
   assert(pdf.match(/stream\n([\s\S]*?)endstream/)[1].length===Number(pdf.match(/\/Length (\d+)/)[1]),"PDF content length");
   assert(pdf.includes("/Count 1 "), "Expected a single-page résumé");
-  for (const url of [c.social.LinkedIn,c.social.GitHub,...c.projects.filter(p=>p.resumeSource).map(p=>p.source)]) {
-    assert(pdf.includes(url),"Missing profile or source link in PDF");
+  const projectLinks=c.projects.filter(p=>p.featured)
+    .flatMap(p=>[p.demo,p.resumeSource && p.source]).filter(Boolean);
+  for (const url of [c.portfolio,c.social.LinkedIn,c.social.GitHub,...projectLinks]) {
+    assert(pdf.includes("/URI ("+url+")"),"Missing link in PDF: "+url);
+    assert(attrs(files["resume.html"],"href").includes(url.replace(/&/g,"&amp;")),"Missing link on résumé: "+url);
   }
+  assert(files["resume.html"].includes('href="assets/resume.pdf" download='),"Missing résumé download");
   const normalize=s=>s.replace(/\s+/g," ").trim();
   const pdfText=normalize(Array.from(pdf.matchAll(/ Td \((.*)\) Tj ET/g),m=>m[1]
     .replace(/\\225/g,"•").replace(/\\222/g,"’").replace(/\\226/g,"–").replace(/\\([()\\])/g,"$1")).join(" "));

@@ -52,7 +52,7 @@
           <p>Diners can check wait times and use loyalty points for discounts at checkout.</p>
           <ul class="features"><li>Led development of the loyalty program across four microservices, building APIs for point balances, transaction history and checkout discounts.</li><li>Used Prisma and PostgreSQL transactions to deduct points atomically and prevent duplicate redemptions.</li><li>Used Redis sorted sets to track queue order and integrated the team’s wait-time prediction service into the React dashboard so diners could see estimated waits.</li><li>Configured RabbitMQ dead-letter queues and BullMQ jobs for order events and notifications.</li></ul>
           <ul class="tags"><li>React</li><li>Prisma</li><li>PostgreSQL</li><li>Redis</li><li>RabbitMQ</li><li>BullMQ</li></ul>
-          
+          <div class="actions"><a class="btn dark" href="https://spotq.site" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
         </div>
       </article>
       <article class="project" id="hired" data-kind="Full stack">
@@ -61,11 +61,11 @@
           <button class="expand" aria-label="View HireD details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
         </div>
         <div class="case">
-          <strong class="context">Brototype Buildathon 2026</strong>
+          <strong class="context">Buildathon 2026</strong>
           <p>Dispatchers can review revenue, track driver earnings and check trip distances before calculating payouts.</p>
           <ul class="features"><li>Built financial reporting APIs and a React dashboard for dispatchers to filter trip revenue, driver earnings and invoices by date.</li><li>Implemented payout rules for salaried, commission-based and outsourced drivers. Compared odometer photos with GPS records to check trip distances.</li></ul>
           <ul class="tags"><li>React</li><li>Reporting APIs</li><li>GPS</li></ul>
-          
+          <div class="actions"><a class="btn line" href="https://github.com/Fayasktr/HireD_project" rel="noopener noreferrer" target="_blank">Source code<span class="sr"> (new tab)</span></a></div>
         </div>
       </article>
       <article class="project" id="notes" data-kind="Developer tools">
@@ -89,7 +89,7 @@
         <div class="case">
           
           <p>Shoppers can find products, manage their carts and use wallet balances. Store staff can track orders and inventory.</p>
-          <ul class="features"><li>Built a React and Node.js storefront with product search, carts and wallets, plus an admin portal for inventory and order management.</li><li>Integrated Razorpay with webhook signature verification and idempotency keys to prevent duplicate payment processing.</li></ul>
+          <ul class="features"><li>Built a React and Node.js storefront with role-based access control (RBAC) for customers and administrators.</li><li>Integrated Razorpay with webhook signature verification and idempotency keys to prevent duplicate payment processing.</li></ul>
           <ul class="tags"><li>React</li><li>Node.js</li><li>Razorpay</li></ul>
           <div class="actions"><a class="btn dark" href="https://zigo.buzz" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a><a class="btn line" href="https://github.com/Fayasktr/ZiGo" rel="noopener noreferrer" target="_blank">Source code<span class="sr"> (new tab)</span></a></div>
         </div>
