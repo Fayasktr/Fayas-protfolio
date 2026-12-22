@@ -288,10 +288,14 @@
     "Next.js",
     "Node.js",
     "Express.js",
+    "Microservices",
     "PostgreSQL",
     "Prisma ORM",
     "Redis",
+    "AWS",
+    "Terraform",
     "Docker",
+    "CI/CD",
     "GitHub Actions"
   ]
 }
