@@ -91,6 +91,16 @@ p,dd,.features { color:var(--gray); letter-spacing:-.012em; text-wrap:pretty }
 .cover img { width:100%; height:100%; object-fit:cover }
 .caption { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-top:1.05rem }
 .caption p { margin-top:.15rem }
+.caption .project-role { margin-top:.45rem; color:#a73912; font-size:.94rem; font-weight:600 }
+.project-label { display:block; margin-top:1.35rem; font-weight:720 }
+.project-label + .features { margin-top:.55rem }
+.project-stack { margin-top:.65rem; font-size:.95rem; line-height:1.55 }
+.project-stack>div { display:grid; grid-template-columns:minmax(7rem,29%) minmax(0,1fr); gap:.75rem; border-top:1px solid var(--line); padding:.65rem 0 }
+.project-stack dt { font-weight:650 }
+.project-stack dd { overflow-wrap:anywhere }
+@media (max-width:28rem) {
+  .project-stack>div { grid-template-columns:1fr; gap:.1rem }
+}
 .expand,.close { border-radius:50%; display:grid; place-items:center; width:2.85rem; height:2.85rem; background:#fff; border:1px solid var(--line); flex:none }
 .expand::after { position:absolute; inset:0; content:""; border-radius:1.25rem }
 .expand:focus-visible { outline:none }

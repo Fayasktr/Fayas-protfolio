@@ -37,6 +37,11 @@ function render(c) {
   };
   const featured = c.projects.filter(p=>p.featured);
   const bullets = lines => `<ul class="features">${lines.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`;
+  const contributions = p => `<p>${esc(p.summary)}</p>
+          <strong class="project-label">My contributions</strong>
+          ${bullets(p.features)}`;
+  const stack = groups => `<strong class="project-label">Team technology</strong>
+          <dl class="project-stack">${groups.map(([name,tools])=>`<div><dt>${esc(name)}</dt><dd>${esc(tools)}</dd></div>`).join("")}</dl>`;
   const copyButton = `<button hidden class="btn line copy-email" type="button" data-email="${esc(c.email)}">${icon("copy")}Copy email</button><span class="copy-result" role="status"></span>`;
   const contactBlock = `<section class="connect"><div class="wrap split"><div>${h2("Let’s talk")}<p>${email}</p></div>
       <div class="actions"><a href="contact.html" class="btn primary">${icon("mail")}Get in touch</a>${copyButton}</div></div></section>`;
@@ -94,14 +99,14 @@ function render(c) {
     const filters = ["All",...new Set(items.map(p=>p.type))];
     const cards = items.map(p=>`<article class="project" id="${esc(p.id)}" data-kind="${esc(p.type)}">
         <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/${esc(p.id)}.svg" alt=""></div>
-        <div class="caption"><div><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p></div>
+        <div class="caption"><div><h3>${esc(p.title)}</h3><p>${esc(p.subtitle)}</p>${p.role?`<p class="project-role">${esc(p.role)}</p>`:""}</div>
           <button class="expand" aria-label="View ${esc(p.title)} details" aria-haspopup="dialog" hidden>${icon("plus")}</button>
         </div>
         <div class="case">
           ${p.context ? `<strong class="context">${esc(p.context)}</strong>` : ""}
-          <p>${esc(p.summary)}</p>
-          ${bullets(p.features)}
-          ${tags(p.tools)}
+          ${p.teamStack ? contributions(p) : `<p>${esc(p.summary)}</p>
+          ${bullets(p.features)}`}
+          ${p.teamStack ? stack(p.teamStack) : tags(p.tools)}
           ${projectLinks(p)}
         </div>
       </article>`).join("\n      ");
@@ -173,7 +178,7 @@ function render(c) {
   const history = featured.map(p=>`<div class="entry">
           ${p.context ? `<span>${esc(p.context)}</span>` : ""}
           <h3>${esc(p.title)} · ${esc(p.subtitle)}</h3>
-          ${bullets(p.features)}
+          ${p.teamStack ? contributions(p) : bullets(p.features)}
           ${projectLinks(p)}
         </div>`).join("\n");
   page("resume.html","Résumé",c.summary,`<section class="wrap section resume" id="resume">
@@ -307,9 +312,9 @@ function art() {
     ${["#ef875c","#213b8d"].map((color,i)=>`<g transform="translate(${333+i*62} 68) rotate(${i*26-13} 90 133)" filter="url(#shadow)"><rect width="185" height="268" rx="5" fill="${color}"/><path d="M13 0v268" stroke="#fff" stroke-width="3"/><circle cx="99" cy="130" r="65" fill="${i?"#f1ab45":"#fee3bd"}"/><path d="m30 194 56-89 31 49 21-20 35 60z" fill="#7caaff"/><text x="51" y="240" font-size="17" fill="white">classmate</text></g>`).join("")}`);
   const spotq = screen(["#ffe1ba","#ef915a"],-4,"#fffaf2",`
     <text x="32" y="49" font-size="32" font-weight="bold" letter-spacing="-1.6">spot<tspan fill="#d74f17">Q</tspan></text>
-    <text x="188" y="45" font-size="15" fill="#57433b" word-spacing="18">Queue Takeaway Rewards</text>
+    <text x="188" y="45" font-size="15" fill="#57433b" word-spacing="18">Queue Takeaway Menu</text>
     <rect x="517" y="21" width="109" height="35" rx="17" fill="#ffe7b6"/>
-    <circle cx="538" cy="38" r="9" fill="#f5a52d"/><text x="555" y="43" font-size="14" font-weight="bold">240 pts</text>
+    <circle cx="538" cy="38" r="9" fill="#f5a52d"/><text x="555" y="43" font-size="14" font-weight="bold">In line</text>
     <rect x="29" y="82" width="598" height="178" rx="19" fill="#242e27"/>
     <text x="55" y="125" font-size="17" fill="#fff0cc">Estimated wait</text>
     <text x="51" y="192" font-size="62" letter-spacing="-3" font-weight="bold" fill="white">12 min</text>
@@ -321,10 +326,10 @@ function art() {
     <rect x="29" y="281" width="598" height="94" rx="15" fill="#f7e8cf"/>
     <g transform="translate(50 297)"><rect width="62" height="62" rx="14" fill="#ff7941"/>
       <path d="M13 38a18 18 0 0 1 36 0zM10 43h42M31 15v6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-    <text x="133" y="321" font-size="21" font-weight="bold">Loyalty rewards</text>
-    <text x="133" y="348" font-size="16" fill="#604937">Use points at checkout</text>
+    <text x="133" y="321" font-size="21" font-weight="bold">Takeaway orders</text>
+    <text x="133" y="348" font-size="16" fill="#604937">Choose dishes for pickup</text>
     <rect x="484" y="307" width="119" height="41" rx="20" fill="#252f28"/>
-    <text x="544" y="333" text-anchor="middle" font-size="16" fill="white">Redeem</text>`);
+    <text x="544" y="333" text-anchor="middle" font-size="16" fill="white">See menu</text>`);
   const hired = screen(["#c8e5ff","#668ec2"],4,"#f4f7fc",`
     <path d="M17 0H125V400H17Q0 400 0 383V17Q0 0 17 0" fill="#142941"/>
     <text x="21" y="49" font-size="28" font-weight="bold" fill="white">Hire<tspan fill="#84d2fc">D</tspan></text>

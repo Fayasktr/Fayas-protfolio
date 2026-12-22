@@ -9,7 +9,7 @@ A static portfolio with a responsive layout, local type and project illustration
 3. Run `node tools/check.mjs`. This checks local routes, heading and label structure, project links, the PDF cross-reference table and interaction logic with simulated events. The tests never send email.
 4. Check the rendered pages at phone, tablet and laptop widths. Try keyboard navigation, the menu, filters, project dialogs, reduced motion and the contact form's invalid fields.
 
-The home page and the one-page résumé use projects marked `featured` in `content.json`. All projects remain on `Projects.html`. The `features` entries supply the résumé bullet points. Set `resumeSource` to include a project's source link in the PDF. Live demos and source links are optional. The build checks the page bounds before writing the PDF. Layout and project artwork are in `tools/build.mjs`. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
+The home page and the one-page résumé use projects marked `featured` in `content.json`. All projects remain on `Projects.html`. The `features` entries supply the contribution bullets for the project detail and résumé. For a team project, add a short `role` for the card, a `summary` describing the team’s product and a `teamStack` array of `[category, description]` pairs in place of `tools`. Keep `features` focused on your own work. Set `resumeSource` to include a project's source link in the PDF. Live demos and source links are optional. The build checks the page bounds before writing the PDF. Layout and project artwork are in `tools/build.mjs`. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
 
 ## Existing routes
 

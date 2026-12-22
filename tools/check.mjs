@@ -38,6 +38,21 @@ function verify(files, existing) {
   for(const p of c.projects) {
     for (const page of p.featured ? ["Projects.html","resume.html","index.html"] : ["Projects.html"]) {
       assert(files[page].includes(p.title),page+" missing "+p.title);
+      if (p.teamStack) {
+        const html=files[page];
+        const escape=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        const overview=html.indexOf("<p>"+escape(p.summary)+"</p>");
+        const heading=html.indexOf(">My contributions</strong>",overview);
+        const list=html.indexOf('<ul class="features">',heading);
+        assert(overview>=0 && heading>overview && list>heading,page+" missing team overview or contributions for "+p.id);
+        const bullets=html.slice(list,html.indexOf("</ul>",list));
+        for(const item of p.features) assert(bullets.includes("<li>"+escape(item)+"</li>"),page+" missing contribution for "+p.id);
+        if (page!=="resume.html") {
+          const card=html.slice(html.lastIndexOf("<article ",overview),html.indexOf("</article>",overview));
+          assert(card.includes(escape(p.role)),page+" missing role for "+p.id);
+          for(const [name,value] of p.teamStack) assert(card.includes("<dt>"+escape(name)+"</dt><dd>"+escape(value)+"</dd>"),page+" missing "+name+" for "+p.id);
+        }
+      }
       for(const url of [p.demo,p.source].filter(Boolean)) assert(files[page].includes(url),page+" missing "+p.id);
     }
   }

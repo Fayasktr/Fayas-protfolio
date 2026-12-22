@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7570 >>
+<< /Length 7750 >>
 stream
 BT .08 .11 .15 rg /F2 23 Tf 34 803 Td (Fayas KP) Tj ET
 BT .23 .27 .32 rg /F1 13 Tf 441.08 803 Td (Full Stack Developer) Tj ET
@@ -27,83 +27,85 @@ BT .60 .19 .04 rg /F1 10 Tf 147 770.5 Td (github.com/Fayasktr) Tj ET
 BT .60 .19 .04 rg /F1 10 Tf 271 770.5 Td (linkedin.com/in/fayaskp) Tj ET
 BT .60 .19 .04 rg /F2 12 Tf 34 745 Td (Summary) Tj ET
 .8 .82 .85 RG .6 w 34 740.2 m 561 740.2 l S
-BT .08 .11 .15 rg /F1 10.5 Tf 34 726 Td (Full stack developer building REST APIs and React applications with TypeScript, Node.js and PostgreSQL.) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 34 712.4 Td (Implemented a restaurant loyalty program across four microservices and built financial reporting tools for fleet) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 34 698.8 Td (operators.) Tj ET
-BT .60 .19 .04 rg /F2 12 Tf 34 673.2 Td (Technical Skills) Tj ET
-.8 .82 .85 RG .6 w 34 668.4 m 561 668.4 l S
-BT .08 .11 .15 rg /F2 9.8 Tf 34 654.2 Td (Languages:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 95.85 654.2 Td (TypeScript, JavaScript \(ES6+\), SQL, HTML5, CSS3) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 640.2 Td (Frontend:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 85.56 640.2 Td (React, Next.js, Tailwind CSS, Zustand, TanStack Query, Redux Toolkit, Vite, React Hook Form, Zod) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 626.2 Td (Backend:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 84.35 626.2 Td (Node.js, Express.js, REST APIs, WebSockets, microservices, RabbitMQ, BullMQ, InversifyJS) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 612.2 Td (Data:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 65 612.2 Td (PostgreSQL, Prisma ORM, MongoDB, Mongoose, Redis) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 598.2 Td (Cloud and hosting:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 129.7 598.2 Td (AWS \(EC2, S3, IAM, Amplify\), Terraform, VPS hosting, Linux, Envoy Proxy) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 584.2 Td (DevOps and testing:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 137.55 584.2 Td (CI/CD, GitHub Actions, Docker, Docker Compose, Git, Jest, React Testing Library, Postman) Tj ET
-BT .08 .11 .15 rg /F2 9.8 Tf 34 570.2 Td (Conceptual knowledge:) Tj ET
-BT .08 .11 .15 rg /F1 9.8 Tf 152.07 570.2 Td (Load balancing, circuit breakers, the saga pattern, database replication and partitioning) Tj ET
-BT .60 .19 .04 rg /F2 12 Tf 34 545.2 Td (Experience and Training) Tj ET
-.8 .82 .85 RG .6 w 34 540.4 m 561 540.4 l S
-BT .08 .11 .15 rg /F2 10.4 Tf 34 526.2 Td (Full Stack Developer Trainee, Brototype) Tj ET
-BT .23 .27 .32 rg /F1 9.4 Tf 478.98 526.2 Td (May 2025 - Present) Tj ET
-BT .23 .27 .32 rg /F1 10 Tf 34 511.7 Td (Advanced Computing Engineers \(ACE\) Program, Kochi, India) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 497.2 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 497.2 Td (Built Node.js services using dependency injection and the repository pattern to separate business logic from) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 483.6 Td (database access.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 469 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 469 Td (Wrote Jest tests and configured GitHub Actions to run tests and lint checks on code changes. Reviewed) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 455.4 Td (teammates\222 code during Scrum sprints.) Tj ET
-BT .60 .19 .04 rg /F2 12 Tf 34 429.8 Td (Projects) Tj ET
-.8 .82 .85 RG .6 w 34 425 m 561 425 l S
-BT .08 .11 .15 rg /F2 10.4 Tf 34 410.8 Td (spotQ | Restaurant queues and takeaway ordering) Tj ET
-BT .23 .27 .32 rg /F1 9.4 Tf 453.92 410.8 Td (Team project) Tj ET
-BT .60 .19 .04 rg /F1 9.4 Tf 520.77 410.8 Td (spotq.site) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 396.3 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 396.3 Td (Led development of the loyalty program across four microservices, building APIs for point balances,) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 382.7 Td (transaction history and checkout discounts.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 368.1 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 368.1 Td (Used Prisma and PostgreSQL transactions to deduct points atomically and prevent duplicate redemptions.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 353.5 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 353.5 Td (Used Redis sorted sets to track queue order and integrated the team\222s wait-time prediction service into the) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 339.9 Td (React dashboard so diners could see estimated waits.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 325.3 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 325.3 Td (Configured RabbitMQ dead-letter queues and BullMQ jobs for order events and notifications.) Tj ET
-BT .08 .11 .15 rg /F2 10.4 Tf 34 303.7 Td (HireD | Fleet operations and driver payments) Tj ET
-BT .23 .27 .32 rg /F1 9.4 Tf 336.37 303.7 Td (Buildathon 2026) Tj ET
-BT .60 .19 .04 rg /F1 9.4 Tf 416.31 303.7 Td (github.com/Fayasktr/HireD_project) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 289.2 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 289.2 Td (Built financial reporting APIs and a React dashboard for dispatchers to filter trip revenue, driver earnings and) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 275.6 Td (invoices by date.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 261 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 261 Td (Implemented payout rules for salaried, commission-based and outsourced drivers. Compared odometer) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 247.4 Td (photos with GPS records to check trip distances.) Tj ET
-BT .08 .11 .15 rg /F2 10.4 Tf 34 225.8 Td (Zoho Notes Pro | Interactive coding notebook) Tj ET
-BT .60 .19 .04 rg /F1 9.4 Tf 412.64 225.8 Td (zoho-notes.onrender.com) Tj ET
-BT .60 .19 .04 rg /F1 9.4 Tf 531.75 225.8 Td (GitHub) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 211.3 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 211.3 Td (Combined Markdown notes with Monaco Editor and a Docker runner for JavaScript, TypeScript, Python, Java,) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 197.7 Td (C and C++. Enabled offline editing with a service worker.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 183.1 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 183.1 Td (Built a Model Context Protocol \(MCP\) server for AI agents to search and update notebooks. Integrated Google) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 169.5 Td (Gemini to explain code and summarize notes.) Tj ET
-BT .08 .11 .15 rg /F2 10.4 Tf 34 147.9 Td (ZiGo | E-commerce platform) Tj ET
-BT .60 .19 .04 rg /F1 9.4 Tf 521.29 147.9 Td (zigo.buzz) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 133.4 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 133.4 Td (Built a React and Node.js storefront with role-based access control \(RBAC\) for customers and administrators.) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 35 118.8 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 118.8 Td (Integrated Razorpay with webhook signature verification and idempotency keys to prevent duplicate payment) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 105.2 Td (processing.) Tj ET
-BT .60 .19 .04 rg /F2 12 Tf 34 79.6 Td (Education) Tj ET
-.8 .82 .85 RG .6 w 34 74.8 m 561 74.8 l S
-BT .08 .11 .15 rg /F1 10.4 Tf 34 60.6 Td (MA in Arabic, Maulana Azad National Urdu University) Tj ET
-BT .23 .27 .32 rg /F1 9.4 Tf 513.98 60.6 Td (In progress) Tj ET
-BT .08 .11 .15 rg /F1 10.4 Tf 34 46.1 Td (BA in English, University of Calicut) Tj ET
-BT .23 .27 .32 rg /F1 9.4 Tf 510.83 46.1 Td (2020 - 2023) Tj ET
-BT .08 .11 .15 rg /F1 10 Tf 34 31.6 Td (Languages: Malayalam \(native\), English, Arabic) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 34 726 Td (Full stack developer building React applications and REST APIs with TypeScript, Node.js and PostgreSQL.) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 34 712.4 Td (Worked on restaurant analytics, driver booking and live trip tracking.) Tj ET
+BT .60 .19 .04 rg /F2 12 Tf 34 686.8 Td (Technical Skills) Tj ET
+.8 .82 .85 RG .6 w 34 682 m 561 682 l S
+BT .08 .11 .15 rg /F2 9.8 Tf 34 667.8 Td (Languages:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 95.85 667.8 Td (TypeScript, JavaScript \(ES6+\), SQL, HTML5, CSS3) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 653.8 Td (Frontend:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 85.56 653.8 Td (React, Next.js, Tailwind CSS, Zustand, TanStack Query, Redux Toolkit, Vite, React Hook Form, Zod) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 639.8 Td (Backend:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 84.35 639.8 Td (Node.js, Express.js, REST APIs, WebSockets, microservices, RabbitMQ, BullMQ, InversifyJS) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 625.8 Td (Data:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 65 625.8 Td (PostgreSQL, Prisma ORM, MongoDB, Mongoose, Redis) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 611.8 Td (Cloud and hosting:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 129.7 611.8 Td (AWS \(EC2, S3, IAM, Amplify\), Terraform, VPS hosting, Linux, Envoy Proxy) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 597.8 Td (DevOps and testing:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 137.55 597.8 Td (CI/CD, GitHub Actions, Docker, Docker Compose, Git, Jest, React Testing Library, Postman) Tj ET
+BT .08 .11 .15 rg /F2 9.8 Tf 34 583.8 Td (Conceptual knowledge:) Tj ET
+BT .08 .11 .15 rg /F1 9.8 Tf 152.07 583.8 Td (Load balancing, circuit breakers, the saga pattern, database replication and partitioning) Tj ET
+BT .60 .19 .04 rg /F2 12 Tf 34 558.8 Td (Experience and Training) Tj ET
+.8 .82 .85 RG .6 w 34 554 m 561 554 l S
+BT .08 .11 .15 rg /F2 10.4 Tf 34 539.8 Td (Full Stack Developer Trainee, Brototype) Tj ET
+BT .23 .27 .32 rg /F1 9.4 Tf 478.98 539.8 Td (May 2025 - Present) Tj ET
+BT .23 .27 .32 rg /F1 10 Tf 34 525.3 Td (Advanced Computing Engineers \(ACE\) Program, Kochi, India) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 510.8 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 510.8 Td (Built Node.js services using dependency injection and the repository pattern to separate business logic from) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 497.2 Td (database access.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 482.6 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 482.6 Td (Wrote Jest tests and configured GitHub Actions to run tests and lint checks on code changes. Reviewed) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 469 Td (teammates\222 code during Scrum sprints.) Tj ET
+BT .60 .19 .04 rg /F2 12 Tf 34 443.4 Td (Projects) Tj ET
+.8 .82 .85 RG .6 w 34 438.6 m 561 438.6 l S
+BT .08 .11 .15 rg /F2 10.4 Tf 34 424.4 Td (spotQ | Restaurant queues, orders and analytics) Tj ET
+BT .23 .27 .32 rg /F1 9.4 Tf 453.92 424.4 Td (Team project) Tj ET
+BT .60 .19 .04 rg /F1 9.4 Tf 520.77 424.4 Td (spotq.site) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 409.9 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 409.9 Td (Built two React dashboards. Restaurant owners track sales and top dishes, while platform admins track) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 396.3 Td (customer growth and subscription revenue.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 381.7 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 381.7 Td (Combined data from four microservices and used circuit breakers to keep partial reports available.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 367.1 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 367.1 Td (Built restaurant search and menu APIs that show diners whether they are already in the queue.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 352.5 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 352.5 Td (Added order search, date and status filters, and a detail view so staff can look up individual orders.) Tj ET
+BT .08 .11 .15 rg /F2 10.4 Tf 34 330.9 Td (HireD | On-demand drivers for company vehicles) Tj ET
+BT .23 .27 .32 rg /F1 9.4 Tf 336.37 330.9 Td (Buildathon 2026) Tj ET
+BT .60 .19 .04 rg /F1 9.4 Tf 416.31 330.9 Td (github.com/Fayasktr/HireD_project) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 316.4 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 316.4 Td (Built React screens for companies to book drivers, edit requests and track trips in real time.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 301.8 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 301.8 Td (Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 287.2 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 287.2 Td (Added live trip alerts to the admin panel using Firebase Cloud Messaging.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 272.6 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 272.6 Td (Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 258 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 258 Td (Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it.) Tj ET
+BT .08 .11 .15 rg /F2 10.4 Tf 34 236.4 Td (Zoho Notes Pro | Interactive coding notebook) Tj ET
+BT .60 .19 .04 rg /F1 9.4 Tf 412.64 236.4 Td (zoho-notes.onrender.com) Tj ET
+BT .60 .19 .04 rg /F1 9.4 Tf 531.75 236.4 Td (GitHub) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 221.9 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 221.9 Td (Combined Markdown notes with Monaco Editor and a Docker runner for JavaScript, TypeScript, Python, Java,) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 208.3 Td (C and C++. Enabled offline editing with a service worker.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 193.7 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 193.7 Td (Built a Model Context Protocol \(MCP\) server for AI agents to search and update notebooks. Integrated Google) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 180.1 Td (Gemini to explain code and summarize notes.) Tj ET
+BT .08 .11 .15 rg /F2 10.4 Tf 34 158.5 Td (ZiGo | E-commerce platform) Tj ET
+BT .60 .19 .04 rg /F1 9.4 Tf 521.29 158.5 Td (zigo.buzz) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 144 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 144 Td (Built a React and Node.js storefront with role-based access control \(RBAC\) for customers and administrators.) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 35 129.4 Td (\225) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 129.4 Td (Integrated Razorpay with webhook signature verification and idempotency keys to prevent duplicate payment) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 115.8 Td (processing.) Tj ET
+BT .60 .19 .04 rg /F2 12 Tf 34 90.2 Td (Education) Tj ET
+.8 .82 .85 RG .6 w 34 85.4 m 561 85.4 l S
+BT .08 .11 .15 rg /F1 10.4 Tf 34 71.2 Td (MA in Arabic, Maulana Azad National Urdu University) Tj ET
+BT .23 .27 .32 rg /F1 9.4 Tf 513.98 71.2 Td (In progress) Tj ET
+BT .08 .11 .15 rg /F1 10.4 Tf 34 56.7 Td (BA in English, University of Calicut) Tj ET
+BT .23 .27 .32 rg /F1 9.4 Tf 510.83 56.7 Td (2020 - 2023) Tj ET
+BT .08 .11 .15 rg /F1 10 Tf 34 42.2 Td (Languages: Malayalam \(native\), English, Arabic) Tj ET
 endstream
 endobj
 7 0 obj
@@ -122,19 +124,19 @@ endobj
 << /Type /Annot /Subtype /Link /Rect [271 768.5 374.37 780.5] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/fayaskp) >> >>
 endobj
 12 0 obj
-<< /Type /Annot /Subtype /Link /Rect [520.77 408.8 561 420.2] /Border [0 0 0] /A << /S /URI /URI (https://spotq.site) >> >>
+<< /Type /Annot /Subtype /Link /Rect [520.77 422.4 561 433.8] /Border [0 0 0] /A << /S /URI /URI (https://spotq.site) >> >>
 endobj
 13 0 obj
-<< /Type /Annot /Subtype /Link /Rect [416.31 301.7 561 313.1] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr/HireD_project) >> >>
+<< /Type /Annot /Subtype /Link /Rect [416.31 328.9 561 340.3] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr/HireD_project) >> >>
 endobj
 14 0 obj
-<< /Type /Annot /Subtype /Link /Rect [412.64 223.8 519.75 235.2] /Border [0 0 0] /A << /S /URI /URI (https://zoho-notes.onrender.com) >> >>
+<< /Type /Annot /Subtype /Link /Rect [412.64 234.4 519.75 245.8] /Border [0 0 0] /A << /S /URI /URI (https://zoho-notes.onrender.com) >> >>
 endobj
 15 0 obj
-<< /Type /Annot /Subtype /Link /Rect [531.75 223.8 561 235.2] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr/zohoNotesPro.dev) >> >>
+<< /Type /Annot /Subtype /Link /Rect [531.75 234.4 561 245.8] /Border [0 0 0] /A << /S /URI /URI (https://github.com/Fayasktr/zohoNotesPro.dev) >> >>
 endobj
 16 0 obj
-<< /Type /Annot /Subtype /Link /Rect [521.29 145.9 561 157.3] /Border [0 0 0] /A << /S /URI /URI (https://zigo.buzz) >> >>
+<< /Type /Annot /Subtype /Link /Rect [521.29 156.5 561 167.9] /Border [0 0 0] /A << /S /URI /URI (https://zigo.buzz) >> >>
 endobj
 xref
 0 17
@@ -145,18 +147,18 @@ xref
 0000000339 00000 n 
 0000000436 00000 n 
 0000000538 00000 n 
-0000008159 00000 n 
-0000008293 00000 n 
-0000008437 00000 n 
-0000008576 00000 n 
-0000008725 00000 n 
-0000008882 00000 n 
-0000009022 00000 n 
-0000009185 00000 n 
-0000009341 00000 n 
-0000009507 00000 n 
+0000008339 00000 n 
+0000008473 00000 n 
+0000008617 00000 n 
+0000008756 00000 n 
+0000008905 00000 n 
+0000009062 00000 n 
+0000009202 00000 n 
+0000009365 00000 n 
+0000009521 00000 n 
+0000009687 00000 n 
 trailer
 << /Size 17 /Root 1 0 R >>
 startxref
-9646
+9826
 %%EOF

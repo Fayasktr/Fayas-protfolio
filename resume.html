@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfcfa">
   <title>Résumé | Fayas KP</title>
-  <meta name="description" content="Full stack developer building REST APIs and React applications with TypeScript, Node.js and PostgreSQL. Implemented a restaurant loyalty program across four microservices and built financial reporting tools for fleet operators.">
+  <meta name="description" content="Full stack developer building React applications and REST APIs with TypeScript, Node.js and PostgreSQL. Worked on restaurant analytics, driver booking and live trip tracking.">
   <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/portfolio.css">
@@ -32,7 +32,7 @@
   <main id="main">
     <section class="wrap section resume" id="resume">
       <div class="split"><div class="page-intro"><h1>Résumé<span class="period" aria-hidden="true">.</span></h1></div><a class="btn dark" href="assets/resume.pdf" download="Fayas-KP-Resume.pdf"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>Download PDF résumé</a></div>
-      <div class="summary"><h2>Fayas KP · Full Stack Developer</h2><p>Full stack developer building REST APIs and React applications with TypeScript, Node.js and PostgreSQL. Implemented a restaurant loyalty program across four microservices and built financial reporting tools for fleet operators.</p>
+      <div class="summary"><h2>Fayas KP · Full Stack Developer</h2><p>Full stack developer building React applications and REST APIs with TypeScript, Node.js and PostgreSQL. Worked on restaurant analytics, driver booking and live trip tracking.</p>
         <div class="social"><span>Kerala, India</span><a href="tel:+917592047575">+91 75920 47575</a><a href="mailto:fayaskpktr@gmail.com">fayaskpktr@gmail.com</a><a class="" href="https://fayaskp.com" rel="noopener noreferrer" target="_blank">fayaskp.com<span class="sr"> (new tab)</span></a><a class="" href="https://github.com/Fayasktr" rel="noopener noreferrer" target="_blank">GitHub<span class="sr"> (new tab)</span></a><a class="" href="https://www.linkedin.com/in/fayaskp" rel="noopener noreferrer" target="_blank">LinkedIn<span class="sr"> (new tab)</span></a></div>
       </div>
       <div class="resume-cols">
@@ -52,14 +52,18 @@
         </div>
         <div><h2>Projects<span class="period" aria-hidden="true">.</span></h2><div class="entry">
           <span>Team project</span>
-          <h3>spotQ · Restaurant queues and takeaway ordering</h3>
-          <ul class="features"><li>Led development of the loyalty program across four microservices, building APIs for point balances, transaction history and checkout discounts.</li><li>Used Prisma and PostgreSQL transactions to deduct points atomically and prevent duplicate redemptions.</li><li>Used Redis sorted sets to track queue order and integrated the team’s wait-time prediction service into the React dashboard so diners could see estimated waits.</li><li>Configured RabbitMQ dead-letter queues and BullMQ jobs for order events and notifications.</li></ul>
+          <h3>spotQ · Restaurant queues, orders and analytics</h3>
+          <p>Our team built spotQ to help diners find restaurants, join a live queue and order takeaway. Staff use it to manage tables and orders. Owners can compare sales over time and see which dishes sell best.</p>
+          <strong class="project-label">My contributions</strong>
+          <ul class="features"><li>Built two React dashboards. Restaurant owners track sales and top dishes, while platform admins track customer growth and subscription revenue.</li><li>Combined data from four microservices and used circuit breakers to keep partial reports available.</li><li>Built restaurant search and menu APIs that show diners whether they are already in the queue.</li><li>Added order search, date and status filters, and a detail view so staff can look up individual orders.</li></ul>
           <div class="actions"><a class="btn dark" href="https://spotq.site" rel="noopener noreferrer" target="_blank">Live demo<span class="sr"> (new tab)</span></a></div>
         </div>
 <div class="entry">
           <span>Buildathon 2026</span>
-          <h3>HireD · Fleet operations and driver payments</h3>
-          <ul class="features"><li>Built financial reporting APIs and a React dashboard for dispatchers to filter trip revenue, driver earnings and invoices by date.</li><li>Implemented payout rules for salaried, commission-based and outsourced drivers. Compared odometer photos with GPS records to check trip distances.</li></ul>
+          <h3>HireD · On-demand drivers for company vehicles</h3>
+          <p>Our team built HireD for companies that have vehicles and need drivers for individual trips. Companies request drivers through a web portal. Dispatchers match drivers to vehicles in an admin panel, and drivers use a Flutter app to accept trips and share live updates.</p>
+          <strong class="project-label">My contributions</strong>
+          <ul class="features"><li>Built React screens for companies to book drivers, edit requests and track trips in real time.</li><li>Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.</li><li>Added live trip alerts to the admin panel using Firebase Cloud Messaging.</li><li>Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.</li><li>Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it.</li></ul>
           <div class="actions"><a class="btn line" href="https://github.com/Fayasktr/HireD_project" rel="noopener noreferrer" target="_blank">Source code<span class="sr"> (new tab)</span></a></div>
         </div>
 <div class="entry">

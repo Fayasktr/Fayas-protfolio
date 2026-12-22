@@ -10,9 +10,9 @@
     <rect width="656" height="400" rx="17" fill="#fffaf2" filter="url(#shadow)"/>
     
     <text x="32" y="49" font-size="32" font-weight="bold" letter-spacing="-1.6">spot<tspan fill="#d74f17">Q</tspan></text>
-    <text x="188" y="45" font-size="15" fill="#57433b" word-spacing="18">Queue Takeaway Rewards</text>
+    <text x="188" y="45" font-size="15" fill="#57433b" word-spacing="18">Queue Takeaway Menu</text>
     <rect x="517" y="21" width="109" height="35" rx="17" fill="#ffe7b6"/>
-    <circle cx="538" cy="38" r="9" fill="#f5a52d"/><text x="555" y="43" font-size="14" font-weight="bold">240 pts</text>
+    <circle cx="538" cy="38" r="9" fill="#f5a52d"/><text x="555" y="43" font-size="14" font-weight="bold">In line</text>
     <rect x="29" y="82" width="598" height="178" rx="19" fill="#242e27"/>
     <text x="55" y="125" font-size="17" fill="#fff0cc">Estimated wait</text>
     <text x="51" y="192" font-size="62" letter-spacing="-3" font-weight="bold" fill="white">12 min</text>
@@ -24,9 +24,9 @@
     <rect x="29" y="281" width="598" height="94" rx="15" fill="#f7e8cf"/>
     <g transform="translate(50 297)"><rect width="62" height="62" rx="14" fill="#ff7941"/>
       <path d="M13 38a18 18 0 0 1 36 0zM10 43h42M31 15v6" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-    <text x="133" y="321" font-size="21" font-weight="bold">Loyalty rewards</text>
-    <text x="133" y="348" font-size="16" fill="#604937">Use points at checkout</text>
+    <text x="133" y="321" font-size="21" font-weight="bold">Takeaway orders</text>
+    <text x="133" y="348" font-size="16" fill="#604937">Choose dishes for pickup</text>
     <rect x="484" y="307" width="119" height="41" rx="20" fill="#252f28"/>
-    <text x="544" y="333" text-anchor="middle" font-size="16" fill="white">Redeem</text>
+    <text x="544" y="333" text-anchor="middle" font-size="16" fill="white">See menu</text>
   </g>
 </svg>

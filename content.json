@@ -20,8 +20,8 @@
   "aboutPhoto": "assets/img/about%20image.jpg",
   "about": [
     "I’m a full stack developer based in Kerala, India. I build REST APIs with Node.js and TypeScript, and I use React to turn complex workflows into screens people can use every day.",
-    "On spotQ, I led the loyalty program across four microservices. The part I cared about most was getting checkout right. A diner should never lose points twice for the same order.",
-    "For HireD, I built reporting tools that help dispatchers see trip revenue, driver earnings and invoices in one place. I also built Zoho Notes Pro so developers can write notes, run code and keep editing offline."
+    "On spotQ, I built dashboards that help restaurant owners see which dishes sell best. I also built reporting APIs so platform admins can track customer growth and subscription revenue across restaurants.",
+    "For HireD, I worked on the React portals and Node.js APIs that companies and dispatchers use to book drivers, track trips and review invoices. I also built Zoho Notes Pro, a notebook for writing notes and running code."
   ],
   "languages": [
     "Malayalam (native)",
@@ -90,7 +90,7 @@
         "Mongoose",
         "Redis"
       ],
-      "description": "I use PostgreSQL transactions for loyalty points, Redis sorted sets for queues and MongoDB for document storage."
+      "description": "I use PostgreSQL and Prisma for reporting and billing, Redis for caching and MongoDB for document storage."
     },
     {
       "title": "Cloud and hosting",
@@ -132,46 +132,74 @@
     {
       "id": "spotq",
       "title": "spotQ",
-      "subtitle": "Restaurant queues and takeaway ordering",
+      "subtitle": "Restaurant queues, orders and analytics",
       "type": "Full stack",
       "context": "Team project",
       "featured": true,
-      "summary": "Diners can check wait times and use loyalty points for discounts at checkout.",
+      "summary": "Our team built spotQ to help diners find restaurants, join a live queue and order takeaway. Staff use it to manage tables and orders. Owners can compare sales over time and see which dishes sell best.",
       "features": [
-        "Led development of the loyalty program across four microservices, building APIs for point balances, transaction history and checkout discounts.",
-        "Used Prisma and PostgreSQL transactions to deduct points atomically and prevent duplicate redemptions.",
-        "Used Redis sorted sets to track queue order and integrated the team’s wait-time prediction service into the React dashboard so diners could see estimated waits.",
-        "Configured RabbitMQ dead-letter queues and BullMQ jobs for order events and notifications."
+        "Built two React dashboards. Restaurant owners track sales and top dishes, while platform admins track customer growth and subscription revenue.",
+        "Combined data from four microservices and used circuit breakers to keep partial reports available.",
+        "Built restaurant search and menu APIs that show diners whether they are already in the queue.",
+        "Added order search, date and status filters, and a detail view so staff can look up individual orders."
       ],
-      "tools": [
-        "React",
-        "Prisma",
-        "PostgreSQL",
-        "Redis",
-        "RabbitMQ",
-        "BullMQ"
+      "demo": "https://spotq.site",
+      "teamStack": [
+        [
+          "Web app",
+          "React, TypeScript, TanStack Query and Recharts"
+        ],
+        [
+          "Services",
+          "Node.js microservices and an Envoy API gateway with gRPC support"
+        ],
+        [
+          "Data and jobs",
+          "PostgreSQL, Prisma, Redis, RabbitMQ and BullMQ"
+        ],
+        [
+          "Infrastructure",
+          "Docker, AWS and Terraform"
+        ]
       ],
-      "demo": "https://spotq.site"
+      "role": "I built analytics dashboards and reporting APIs."
     },
     {
       "id": "hired",
       "title": "HireD",
-      "subtitle": "Fleet operations and driver payments",
+      "subtitle": "On-demand drivers for company vehicles",
       "type": "Full stack",
       "context": "Buildathon 2026",
       "featured": true,
-      "summary": "Dispatchers can review revenue, track driver earnings and check trip distances before calculating payouts.",
+      "summary": "Our team built HireD for companies that have vehicles and need drivers for individual trips. Companies request drivers through a web portal. Dispatchers match drivers to vehicles in an admin panel, and drivers use a Flutter app to accept trips and share live updates.",
       "features": [
-        "Built financial reporting APIs and a React dashboard for dispatchers to filter trip revenue, driver earnings and invoices by date.",
-        "Implemented payout rules for salaried, commission-based and outsourced drivers. Compared odometer photos with GPS records to check trip distances."
-      ],
-      "tools": [
-        "React",
-        "Reporting APIs",
-        "GPS"
+        "Built React screens for companies to book drivers, edit requests and track trips in real time.",
+        "Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.",
+        "Added live trip alerts to the admin panel using Firebase Cloud Messaging.",
+        "Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.",
+        "Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it."
       ],
       "source": "https://github.com/Fayasktr/HireD_project",
-      "resumeSource": true
+      "resumeSource": true,
+      "teamStack": [
+        [
+          "Web portals",
+          "React, TypeScript, TanStack Query and Zustand"
+        ],
+        [
+          "Backend",
+          "Node.js, Express, Prisma and PostgreSQL"
+        ],
+        [
+          "Live updates",
+          "Firebase Cloud Messaging and GPS tracking"
+        ],
+        [
+          "Driver app",
+          "Flutter"
+        ]
+      ],
+      "role": "I worked on the React portals and Node.js APIs."
     },
     {
       "id": "notes",
@@ -271,7 +299,7 @@
       ]
     }
   ],
-  "summary": "Full stack developer building REST APIs and React applications with TypeScript, Node.js and PostgreSQL. Implemented a restaurant loyalty program across four microservices and built financial reporting tools for fleet operators.",
+  "summary": "Full stack developer building React applications and REST APIs with TypeScript, Node.js and PostgreSQL. Worked on restaurant analytics, driver booking and live trip tracking.",
   "training": {
     "role": "Full Stack Developer Trainee",
     "organisation": "Brototype",
