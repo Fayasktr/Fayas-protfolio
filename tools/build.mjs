@@ -6,12 +6,20 @@ const data = JSON.parse(readFileSync(new URL("content.json",root),"utf8"));
 
 const display=url=>url.replace(/^https:\/\/(www\.)?/,"");
 
-function render(c) {
+// Give changed assets fresh URLs without invalidating unchanged downloads.
+function versioned(path, text) {
+  let value = 2166136261;
+  for (let i=0; i<text.length; i++) value=Math.imul(value ^ text.charCodeAt(i),16777619);
+  return path+"?v="+(value>>>0).toString(16).padStart(8,"0");
+}
+
+function render(c, css, js, pdf) {
   const pages = {};
   const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const paths = {
     mail:'<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 7.6 6a2.3 2.3 0 0 0 2.8 0L21 6"/>',
-    grid: [3,14].flatMap(x=>[3,14].map(y=>`<rect x="${x}" y="${y}" width="7" height="7" rx="1.6"/>`)).join(""),
+    down:'<path d="M12 4v16m-7-7 7 7 7-7"/>',
+    replay:'<path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.9 8"/>',
     linkedin:'<path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.1 7.4h3v9.5h-3zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.5 4.8h2.85v1.3h.05c.4-.8 1.4-1.6 2.83-1.6 3 0 3.57 1.98 3.57 4.56v5.24h-3v-4.64c0-1.1 0-2.54-1.55-2.54-1.57 0-1.77 1.21-1.77 2.46v4.72H10.1Z"/>',
     copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16q-2 0-2-2V6q0-3 3-3h8q2 0 2 2"/>',
     x:'<path d="m6 6 12 12M6 18 18 6"/>',
@@ -45,7 +53,7 @@ function render(c) {
   const copyButton = `<button hidden class="btn line copy-email" type="button" data-email="${esc(c.email)}">${icon("copy")}Copy email</button><span class="copy-result" role="status"></span>`;
   const contactBlock = `<section class="connect"><div class="wrap split"><div>${h2("Let’s talk")}<p>${email}</p></div>
       <div class="actions"><a href="contact.html" class="btn primary">${icon("mail")}Get in touch</a>${copyButton}</div></div></section>`;
-  const download = `<a class="btn dark" href="assets/resume.pdf" download="Fayas-KP-Resume.pdf">${icon("file")}Download PDF résumé</a>`;
+  const download = `<a class="btn dark" href="${versioned("assets/resume.pdf",pdf)}" download="Fayas-KP-Resume.pdf">${icon("file")}Download PDF résumé</a>`;
   function page(file, name, desc, body, extra="") {
     const home = file === "index.html";
     const current = file === "portfolio-detailss.html" ? "contact.html" : file;
@@ -59,8 +67,8 @@ function render(c) {
   <meta name="description" content="${esc(desc)}">
   <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
-  <script defer src="assets/js/portfolio.js"></script>
+  <link rel="stylesheet" href="${versioned("assets/css/portfolio.css",css)}">
+  <script defer src="${versioned("assets/js/portfolio.js",js)}"></script>
   ${extra}
 </head>
 <body id="top">
@@ -128,23 +136,31 @@ function render(c) {
     </dialog>
     </section>`;
   }
+  const name = c.name.split(" ").map(word=>`<span class="name-word">${esc(word)}</span>`).join(" ");
   const hero = `<section class="hero" id="hero">
     <div class="wrap intro">
       <div class="copy">
         <p class="hello">Hi, I’m</p>
-        <h1>${esc(c.name)}${dot}</h1>
+        <h1 aria-label="${esc(c.name)}">${name}${dot}</h1>
         <p class="role">${esc(c.role)}</p>
         <p class="blurb">${esc(c.intro)}</p>
         <div class="actions">
-          <a class="btn primary" href="Projects.html">${icon("grid")}View projects</a>
+          <a class="btn primary to-work" href="#projects">View projects${icon("down")}</a>
           ${linkedin}
         </div>
       </div>
       <div class="stage">
-        <div class="disc" aria-hidden="true"></div>
+        <div class="disc" aria-hidden="true">
+          <div class="orbit"><i></i><i></i></div>
+        </div>
         <div class="dots" aria-hidden="true"></div>
-        <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path pathLength="1" d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>
-        <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>
+        <div class="badge frontend" aria-hidden="true">
+          <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path pathLength="1" d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>React
+        </div>
+        <div class="badge backend" aria-hidden="true">
+          <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>Node.js
+        </div>
+        <button class="replay" type="button" hidden>${icon("replay")}Replay intro</button>
         <img src="${esc(c.portrait)}" width="1254" height="1254" fetchpriority="high" alt="${esc(c.name)} speaking into a microphone">
       </div>
     </div>
@@ -463,11 +479,14 @@ function resumePDF(c) {
   return result+`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
 }
 
-for (const [file, markup] of Object.entries(render(data))) {
+const pdf = resumePDF(data);
+const css = readFileSync(new URL("assets/css/portfolio.css",root),"utf8");
+const js = readFileSync(new URL("assets/js/portfolio.js",root),"utf8");
+for (const [file, markup] of Object.entries(render(data,css,js,pdf))) {
   writeFileSync(new URL(file,root),markup);
 }
 mkdirSync(new URL("assets/img/work/",root),{recursive:true});
 for (const [name,svg] of Object.entries(art())) {
   writeFileSync(new URL("assets/img/work/"+name+".svg",root),svg);
 }
-writeFileSync(new URL("assets/resume.pdf",root),resumePDF(data));
+writeFileSync(new URL("assets/resume.pdf",root),pdf);

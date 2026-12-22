@@ -21,7 +21,7 @@
   "about": [
     "I’m a full stack developer based in Kerala, India. I build REST APIs with Node.js and TypeScript, and I use React to turn complex workflows into screens people can use every day.",
     "On spotQ, I built dashboards that help restaurant owners see which dishes sell best. I also built reporting APIs so platform admins can track customer growth and subscription revenue across restaurants.",
-    "For HireD, I worked on the React portals and Node.js APIs that companies and dispatchers use to book drivers, track trips and review invoices. I also built Zoho Notes Pro, a notebook for writing notes and running code."
+    "On HireD, I led the team on selected features and worked across both React portals and the Node.js backend, from driver booking to monthly billing. I also built Zoho Notes Pro, a notebook for writing notes and running code."
   ],
   "languages": [
     "Malayalam (native)",
@@ -173,8 +173,8 @@
       "featured": true,
       "summary": "Our team built HireD for companies that have vehicles and need drivers for individual trips. Companies request drivers through a web portal. Dispatchers match drivers to vehicles in an admin panel, and drivers use a Flutter app to accept trips and share live updates.",
       "features": [
-        "Built React screens for companies to book drivers, edit requests and track trips in real time.",
-        "Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.",
+        "Led the team on selected features and built React screens for driver bookings and live trip tracking.",
+        "Built Node.js APIs with Express, Prisma and PostgreSQL for trip scheduling and driver assignment.",
         "Added live trip alerts to the admin panel using Firebase Cloud Messaging.",
         "Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.",
         "Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it."
@@ -199,7 +199,7 @@
           "Flutter"
         ]
       ],
-      "role": "I worked on the React portals and Node.js APIs."
+      "role": "I led the team on selected features and worked across booking, dispatch, tracking and billing."
     },
     {
       "id": "notes",

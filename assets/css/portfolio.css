@@ -75,9 +75,28 @@ p,dd,.features { color:var(--gray); letter-spacing:-.012em; text-wrap:pretty }
 .stage::before { content:""; position:absolute; inset:-10% -20% 0 -14%; z-index:-3; background-image:linear-gradient(#20211d0e 1px,transparent 1px),linear-gradient(to right,#20211d0e 1px,transparent 1px); background-size:42px 42px; mask-image:radial-gradient(ellipse,#000 10%,transparent 71%) }
 .disc { background:var(--accent); width:81%; aspect-ratio:1; position:absolute; left:14%; top:11%; border-radius:50%; z-index:-2 }
 .dots { background:radial-gradient(#151615 1.45px,transparent 1.8px) 0 0/14px 14px; width:18%; height:21%; position:absolute; bottom:7%; right:-3%; z-index:-1; transform:translate(var(--x,0),var(--y,0)) }
-.sketch { position:absolute; z-index:1; stroke:var(--ink); stroke-width:6; stroke-linecap:round; stroke-linejoin:round; fill:none; transform:translate(var(--x,0),var(--y,0)) rotate(var(--tilt)) }
-.code { width:12%; top:14%; left:10%; --tilt:-13deg }
-.braces { width:9%; top:32%; right:-.5%; --tilt:14deg; stroke-width:5.4 }
+.name-word,.copy h1 .period { display:inline-block; transform-origin:50% 90% }
+.orbit { position:absolute; inset:-6.5%; border:1px solid #cc441a66; border-radius:50%; transform:rotate(40deg) }
+.orbit::before,.orbit::after,.orbit i { position:absolute; border-radius:50%; content:""; width:2.7%; aspect-ratio:1; background:var(--ink); translate:-50% -50% }
+.orbit::before { left:50%; top:0; background:var(--accent); box-shadow:0 0 0 6px #ff642f22 }
+.orbit::after { left:50%; top:100% }
+.orbit i:first-child { left:0; top:50%; width:1.8% }
+.orbit i:last-child { left:100%; top:50%; width:1.8%; background:var(--accent) }
+.badge,.replay {
+  position:absolute; z-index:1; display:inline-flex; align-items:center; gap:.55em;
+  background:var(--paper); border:1px solid #1718171a; box-shadow:0 .5em 1.45em #1718171a
+}
+.badge {
+  border-radius:1em; padding:.68em .9em; line-height:1.3; pointer-events:none;
+  font-size:clamp(.82rem,1.25vw,1.12rem); font-weight:760; letter-spacing:-.035em;
+  transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--tilt))
+}
+.frontend { top:20%; left:4%; --tilt:-9deg }
+.backend { top:63%; right:0; --tilt:7deg; color:white; background:var(--ink); box-shadow:0 .5em 1.6em #1718172b }
+.sketch { width:1.6em; height:1.35em; stroke:currentColor; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; fill:none; color:#cf4411 }
+.braces { color:#ff926b; stroke-width:6 }
+.replay { left:3%; bottom:8%; border-radius:2rem; min-height:2.75rem; padding:.65rem 1rem; font-size:.82rem; font-weight:700; letter-spacing:-.02em }
+.replay .icon { width:1.15rem; height:1.15rem }
 .stage img { width:auto; height:100%; position:absolute; right:4%; bottom:-1px; object-fit:contain; object-position:bottom; pointer-events:none }
 .band { background:var(--soft); padding-top:clamp(3rem,4.5vw,4.8rem) }
 .filters { display:flex; flex-wrap:wrap; gap:.2rem; padding:4px; border-radius:2rem; background:white; border:1px solid var(--line) }
@@ -170,7 +189,7 @@ input,textarea { display:block; padding:.7rem .86rem; width:100%; border-radius:
 .credits { padding-bottom:1.5rem }
 body:has(dialog[open]) { overflow:hidden }
 dialog { width:min(36rem,calc(100% - 2rem)); max-height:88vh; max-height:88dvh; border:0; border-radius:1.4rem; padding:0; background:var(--paper); color:inherit; overscroll-behavior:contain; box-shadow:0 1.5rem 6rem #0004 }
-dialog::backdrop { background:#111418a6 }
+dialog::backdrop { background:#111418a6; backdrop-filter:blur(5px) }
 dialog form { position:sticky; height:0; top:0; z-index:1 }
 .close { position:absolute; top:.9rem; right:.9rem; box-shadow:0 3px 12px #0002 }
 dialog .cover { border-radius:0; max-height:33vh }
@@ -198,7 +217,6 @@ dialog .cover { border-radius:0; max-height:33vh }
   .stage { aspect-ratio:.99 }
   .stage img { right:0; width:100% }
   .disc { width:85%; left:12%; top:13% }
-  .braces { right:-3% }
   .btn { padding-inline:1.16rem }
   .caption { align-items:start }
   .bio,.skill-row,.contact-grid,.resume-cols,.about { gap:4vw }
@@ -237,8 +255,10 @@ dialog .cover { border-radius:0; max-height:33vh }
   .stage { width:min(100%,25rem); aspect-ratio:1.07; margin:2.1rem auto 0 }
   .stage img { right:2% }
   .disc { width:82%; left:13%; top:10% }
-  .code { left:8.5% }
-  .braces { right:-1% }
+  .badge { font-size:clamp(.75rem,3.25vw,.9rem) }
+  .frontend { left:1% }
+  .backend { right:-1%; top:67% }
+  .replay { left:0; padding:.45rem .8rem; font-size:.78rem }
   .dots { background-size:11px 11px; right:-1% }
   .section,.work { padding-block:3rem }
   .bio,.resume-cols,.contact-grid,.about,.skill-row { grid-template-columns:minmax(0,1fr); gap:2.8rem }
@@ -272,21 +292,38 @@ dialog .cover { border-radius:0; max-height:33vh }
 @media screen and (prefers-reduced-motion:no-preference) {
   :root { scroll-behavior:smooth }
 
-  /* Intro: the type leads, then the portrait and drawn brackets settle in. */
-  .copy>*,.page-intro,.stage img { animation:rise .62s var(--ease) backwards }
-  .copy h1 { animation-delay:55ms }
-  .role { animation-delay:110ms }
-  .blurb { animation-delay:165ms }
-  .copy .actions { animation-delay:220ms }
-  .disc { animation:grow .76s var(--ease) backwards }
-  .stage img { animation-duration:.8s }
-  .sketch,.dots { transition:transform .65s var(--ease) }
-  .sketch path { stroke-dasharray:1; animation:draw .84s var(--ease) .33s backwards }
-  .braces path { animation-delay:.48s }
+  /* Let the words, portrait and floating labels arrive in sequence. */
+  .hero.restarting * { animation:none !important }
+  .hello,.role,.blurb,.copy .actions,.page-intro { animation:rise .65s var(--ease) backwards }
+  .name-word { animation:name-in .86s cubic-bezier(.16,1,.3,1) .07s backwards }
+  .name-word:nth-child(2) { animation-delay:.19s }
+  .copy h1 .period { animation:dot-in .68s var(--ease) .4s backwards }
+  .role { animation-delay:.27s }
+  .blurb { animation-delay:.36s }
+  .copy .actions { animation-delay:.44s }
+  .to-work .icon { animation:nudge .75s ease-in-out .95s 2 }
+  .disc { animation:grow 1s cubic-bezier(.18,.94,.26,1.15) backwards }
+  .orbit { animation:orbit-in 3.4s cubic-bezier(.16,.67,.25,1) backwards }
+  .stage img { transform-origin:bottom; animation:portrait-in .94s var(--ease) .09s backwards }
+  .badge,.dots { transition:transform .55s var(--ease) }
+  .badge { animation:badge-in .86s var(--ease) .55s backwards }
+  .backend { animation-delay:.77s }
+  .sketch path { stroke-dasharray:1; animation:draw .86s var(--ease) .75s backwards }
+  .braces path { animation-delay:.97s }
+  .replay .icon { transition:transform .5s var(--ease) }
+  .replay:is(:hover,:focus-visible) .icon { transform:rotate(-300deg) }
+  .replay:active { scale:.96 }
+  .backend { transform:translate(calc(-1 * var(--x,0px)),calc(-1 * var(--y,0px))) rotate(var(--tilt)) }
 
   /* Animate only the section entering the viewport, with small offsets for its siblings. */
   .in-view { animation:rise .54s var(--ease) backwards }
-  .project.in-view { animation-name:card-in; animation-duration:.62s }
+  .project.in-view { animation-name:card-in; animation-duration:.76s }
+  .project.in-view .caption { animation:rise .6s var(--ease) .16s backwards }
+  .project.in-view .expand .icon { animation:pop-icon .55s var(--ease) .33s backwards }
+  .skill-row.in-view .tags li,.bio .in-view .tags li { animation-name:chip-in }
+  .entry.in-view,.facts>div.in-view { animation-name:edge-in }
+  .connect .in-view h2 { animation:name-in .82s var(--ease) backwards }
+  .connect .in-view .period { display:inline-block; animation:dot-in .68s var(--ease) .35s backwards }
   .about-img.in-view,.summary.in-view { animation-name:card-in }
   .connect .actions.in-view,.filters.in-view { animation-delay:70ms }
   .in-view .tags li { animation:rise .37s var(--ease) 45ms backwards }
@@ -311,15 +348,34 @@ dialog .cover { border-radius:0; max-height:33vh }
       animation:progress auto linear both; animation-timeline:scroll(root block)
     }
   }
-  @supports (view-timeline-name:--portrait) and (animation-range:exit 0% exit 100%) {
+  @supports (view-timeline-name:--portrait) and (animation-range:entry 0% entry 100%) {
     .stage { view-timeline-name:--portrait }
-    .sketch,.dots {
-      animation:drift auto linear both; animation-timeline:--portrait;
-      animation-range:exit 0% exit 100%
+    .dots,.stage::before {
+      animation:drift auto linear both;
+      animation-timeline:--portrait; animation-range:exit 0% exit 100%
     }
-    .code { --drift:-26px }
-    .braces { --drift:20px }
-    .dots { --drift:-14px }
+    .badge {
+      animation:badge-in .86s var(--ease) .55s backwards, drift auto linear both;
+      animation-timeline:auto, --portrait; animation-range:normal, exit 0% exit 100%
+    }
+    .backend { animation-delay:.77s,0s }
+    .disc {
+      animation:grow 1s cubic-bezier(.18,.94,.26,1.15) backwards, orbit-scroll auto linear both;
+      animation-timeline:auto, --portrait; animation-range:normal, exit 0% exit 100%
+    }
+    .frontend { --drift:-5rem }
+    .backend { --drift:4rem }
+    .dots { --drift:-3rem }
+    .stage::before { --drift:5rem }
+    .project { view-timeline-name:--art }
+    .project:not(:focus-within,:target)>.cover {
+      animation:approach auto linear both;
+      animation-timeline:--art; animation-range:entry 0% entry 74%
+    }
+    .project>.cover img {
+      animation:art-pan auto linear both; animation-timeline:--art;
+      animation-range:entry 0% exit 100%
+    }
   }
 
   /* Short responses for navigation, dialogs, and form feedback. */
@@ -338,9 +394,16 @@ dialog .cover { border-radius:0; max-height:33vh }
     #navmenu a:not([aria-current])::before { display:none }
     #menu[aria-expanded=true] + #navmenu { animation:unfold .24s var(--ease) backwards }
   }
-  dialog[open] { animation:card-in .28s var(--ease) backwards }
   dialog[open]::backdrop { animation:fade .2s ease-out backwards }
-  dialog[open] .detail-info { animation:rise .32s var(--ease) .055s backwards }
+  dialog[open] .detail-info { animation:rise .44s var(--ease) .1s backwards }
+  dialog[open] .close .icon { animation:pop-icon .5s var(--ease) .15s backwards }
+  dialog.leaving::backdrop { animation:fade .22s ease-in reverse forwards }
+  .project>.cover { transition:transform .42s var(--ease),box-shadow .42s var(--ease) }
+  .filters button[aria-pressed=true] { animation:select-filter .34s var(--ease) }
+  #contact-form.in-view .field { animation:edge-in .48s var(--ease) backwards }
+  #contact-form .field:nth-child(2) { animation-delay:70ms }
+  #contact-form .field:nth-child(3) { animation-delay:140ms }
+  #contact-form .field:nth-child(4) { animation-delay:210ms }
   .field label { transition:color .18s }
   input,textarea { transition:border-color .18s,box-shadow .18s }
   :is(input,textarea):focus { box-shadow:0 0 0 5px #ff642f1a }
@@ -348,9 +411,39 @@ dialog .cover { border-radius:0; max-height:33vh }
   .social a,.foot a,.text-link { transition:text-underline-offset .2s,transform .25s var(--ease) }
 
   @keyframes rise { from { opacity:0; transform:translateY(14px) } }
-  @keyframes grow { from { opacity:.4; transform:scale(.86) } }
+  @keyframes name-in {
+    from { opacity:0; transform:perspective(610px) rotateX(-68deg) translateY(.46em) }
+    68% { opacity:1; transform:perspective(610px) rotateX(5deg) translateY(-.035em) }
+    to { transform:perspective(610px) rotateX(0) translateY(0) }
+  }
+  @keyframes dot-in {
+    from { opacity:0; transform:translateY(-.85em) scale(.4) }
+    45% { opacity:1; transform:translateY(0) scale(1.18,.8) }
+    68% { transform:translateY(-.16em) }
+    85% { transform:translateY(0) }
+  }
+  @keyframes nudge { 50% { transform:translateY(4px) } }
+  @keyframes grow { from { opacity:.2; transform:scale(.32) } }
+  @keyframes orbit-in { from { opacity:0; transform:rotate(-155deg) } 22% { opacity:1 } }
+  @keyframes orbit-scroll { from { rotate:0deg; translate:0 0 } to { rotate:75deg; translate:0 12% } }
+  @keyframes portrait-in { from { opacity:0; transform:translateY(46px) scale(.92) } }
+  @keyframes badge-in {
+    from { opacity:0; scale:.35; rotate:-22deg }
+    55% { opacity:1; scale:1.12; rotate:4deg }
+    78% { scale:.97; rotate:-1deg }
+    to { scale:1; rotate:0deg }
+  }
+  @keyframes pop-icon { from { opacity:0; scale:.4; rotate:-100deg } 64% { opacity:1; scale:1.15 } }
+  @keyframes chip-in { from { opacity:0; transform:translateY(18px) scale(.86) } 76% { transform:translateY(-2px) } }
+  @keyframes edge-in { from { opacity:0; transform:translateX(-23px) } }
+  @keyframes select-filter { from { scale:.88 } 60% { scale:1.05 } }
+  @keyframes approach { from { scale:.92; rotate:x 15deg; opacity:.66 } to { scale:1; rotate:x 0deg; opacity:1 } }
+  @keyframes art-pan { from { scale:1.065; translate:0 -2.8% } to { scale:1.065; translate:0 2.8% } }
   @keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
-  @keyframes card-in { from { opacity:0; transform:translateY(20px) scale(.985) } }
+  @keyframes card-in {
+    from { opacity:0; transform:perspective(1100px) translateY(42px) rotateX(10deg) scale(.94) }
+    to { opacity:1; transform:perspective(1100px) translateY(0) rotateX(0) scale(1) }
+  }
   @keyframes progress { to { transform:scaleX(1) } }
   @keyframes drift { from { translate:0 0 } to { translate:0 var(--drift) } }
   @keyframes fade { from { opacity:0 } }
@@ -359,7 +452,17 @@ dialog .cover { border-radius:0; max-height:33vh }
 @media screen and (prefers-reduced-motion:no-preference) and (hover:hover) {
   .btn:enabled:hover,a.btn:hover,.social a:hover { transform:translateY(-2px) }
   .btn:hover .icon { transform:scale(1.09) }
-  .project:hover .cover img { transform:scale(1.04) }
+  .project:hover>.cover {
+    transform:perspective(1000px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+    box-shadow:0 1.2rem 2.1rem -.85rem #161b253b; transition-duration:.18s,.35s
+  }
+  .project>.cover { position:relative; pointer-events:none }
+  .project>.cover::after {
+    content:""; position:absolute; inset:0; opacity:0; transition:opacity .25s;
+    background:radial-gradient(circle at var(--light-x,50%) var(--light-y,50%),#ffffff47,transparent 58%)
+  }
+  .project:hover>.cover::after { opacity:1 }
+  .project:hover>.cover img { transform:scale(1.02) }
   .project:hover .expand .icon { transform:rotate(90deg) }
   .project:hover .expand { background:#ff8556; border-color:transparent }
   .text-link:hover { transform:translateX(3px) }
@@ -367,6 +470,7 @@ dialog .cover { border-radius:0; max-height:33vh }
 }
 @media(prefers-reduced-motion:reduce) {
   .stage { --x:0px !important; --y:0px !important }
+  .replay { display:none }
 }
 @media print {
   :root { font-size:10pt; background:white }

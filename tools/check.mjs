@@ -13,6 +13,7 @@ function verify(files, existing) {
   for (const path of pages) {
     const html=files[path];
     assert(html, "Missing page "+path);
+    assert(/portfolio\.css\?v=[0-9a-f]{8}/.test(html) && /portfolio\.js\?v=[0-9a-f]{8}/.test(html),"Missing asset version on "+path);
     const ids = attrs(html,"id");
     assert(new Set(ids).size===ids.length, "Duplicate IDs on "+path);
     assert((html.match(/<h1[ >]/g)||[]).length===1,"H1 "+path);
@@ -20,7 +21,7 @@ function verify(files, existing) {
     for (const url of attrs(html,"src").concat(attrs(html,"href"))) {
       if (/^(https:|tel:|mailto:)/.test(url)) continue;
       if (url.startsWith("#")) assert(ids.includes(url.slice(1)),path+" missing anchor "+url);
-      else assert(existing.has(decodeURIComponent(url)),"Missing asset "+url);
+      else assert(existing.has(decodeURIComponent(url.split("?")[0])),"Missing asset "+url);
       checked++;
     }
     for (const ref of ["for","aria-controls","aria-describedby"]) {
@@ -57,6 +58,7 @@ function verify(files, existing) {
     }
   }
   assert(files["index.html"].includes('<p class="hello">Hi, I’m</p>'),"Check the homepage greeting");
+  assert(files["index.html"].includes('href="#projects"') && files["index.html"].includes('class="replay"'),"Missing work jump or replay button");
   const contact=files["contact.html"];
   assert(contact.includes('id="contact-form"') && contact.includes("<iframe"),"Contact form and map");
   for (const id of ["name","subject","message","email"]) assert(contact.includes(`id="${id}-error"`),"Field "+id);
@@ -75,7 +77,7 @@ function verify(files, existing) {
     assert(pdf.includes("/URI ("+url+")"),"Missing link in PDF: "+url);
     assert(attrs(files["resume.html"],"href").includes(url.replace(/&/g,"&amp;")),"Missing link on résumé: "+url);
   }
-  assert(files["resume.html"].includes('href="assets/resume.pdf" download='),"Missing résumé download");
+  assert(/href="assets\/resume\.pdf\?v=[0-9a-f]{8}" download=/.test(files["resume.html"]),"Missing versioned résumé download");
   const normalize=s=>s.replace(/\s+/g," ").trim();
   const pdfText=normalize(Array.from(pdf.matchAll(/ Td \((.*)\) Tj ET/g),m=>m[1]
     .replace(/\\225/g,"•").replace(/\\222/g,"’").replace(/\\226/g,"–").replace(/\\([()\\])/g,"$1")).join(" "));
@@ -134,14 +136,20 @@ async function testContact(script) {
   return "Contact validation, simulated success, duplicate prevention, failure and offline handling passed.";
 }
 
-async function testInteractions(script, projects) {
+async function testInteractions(script, projects, motion=false) {
   const assert=(v,s)=>{if(!v) throw Error(s)};
   const el=(obj={})=>({
     hidden:false,dataset:{},events:{},children:[],selectors:{},
     addEventListener(k,fn){this.events[k]=fn},
     setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},
     querySelector(k){return this.selectors[k]},
-    classList:{toggle(){}},cloneNode(){return el({hidden:this.hidden})},
+    classList:{toggle(){},add(){},remove(){}},
+    getBoundingClientRect(){return {left:20,top:80,bottom:300,width:340,height:220}},
+    animate(keyframes,options){
+      this.lastAnimation={keyframes,options,cancel(){}};
+      return this.lastAnimation;
+    },
+    cloneNode(){return el({hidden:this.hidden})},
     append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},
     focus(){this.focused=true},click(){return this.events.click?.({target:this})},...obj
   });
@@ -156,11 +164,11 @@ async function testInteractions(script, projects) {
   const items={"#menu":menu,"#navmenu":nav,"#header":el(),".filters":gallery,"#count":el(),"#detail":dialog,"#detail-body":body};
   const lists={".copy-email":[clipboard],".project":cards,"[data-filter]":tabs};
   const doc=el({selectors:items,querySelectorAll:k=>lists[k],createElement:()=>el()});
-  const win=el({scrollY:0});
+  const win=el({scrollY:0,innerHeight:820});
   let copied;
   const loc={hash:""};
   new Function("document","window","location","matchMedia","navigator",script)(
-    doc,win,loc,()=>el(),{clipboard:{writeText:s=>{copied=s}}}
+    doc,win,loc,()=>el({matches:motion}),{clipboard:{writeText:s=>{copied=s}}}
   );
   menu.click();
   assert(menu["aria-expanded"]==="true","Menu did not open");
@@ -176,16 +184,24 @@ async function testInteractions(script, projects) {
   win.events.hashchange();
   assert(dialog.open&&!cards[0].hidden,"deep link");
   dialog.close();
-  for (const card of cards) {
+  for (const [index,card] of cards.entries()) {
     const trigger=card.querySelector(".expand");
     trigger.click();
     assert(dialog.open && !body.children[1].children[1].hidden,"Project details");
-    dialog.close();
-    assert(trigger.focused,"Focus return");
+    assert(!!dialog.lastAnimation===motion,"Motion preference ignored on open");
+    const action=["cancel","submit","click"][index%3];
+    let stopped=false;
+    dialog.events[action]({target:dialog,clientX:-5,clientY:-5,preventDefault(){stopped=true}});
+    assert(stopped,"Expected controlled dismissal via "+action);
+    if (motion) {
+      assert(dialog.open && dialog.lastAnimation.onfinish,"Missing return animation");
+      dialog.lastAnimation.onfinish();
+    }
+    assert(!dialog.open && trigger.focused,"Focus return");
   }
   await clipboard.click();
   assert(copied===clipboard.dataset.email,"copy address");
-  return "Menu, Escape, project filters, detail views, deep links, focus return and clipboard passed.";
+  return "Menu, filters, project dialogs, deep links, focus and clipboard passed with motion "+(motion?"on.":"off.");
 }
 
 // Simulate scroll entry separately from the gallery so non-project pages are covered too.
@@ -215,6 +231,36 @@ function testMotion(script) {
     new Function("document","window","matchMedia",script)(doc,win,q=>q.includes("prefers-reduced-motion")?media:stub);
     return {targets,active,enter,change};
   }
+  function checkReplay(enabled) {
+    const events=[],properties=new Map();
+    const replay={addEventListener(k,f){this[k]=f}};
+    const stage={
+      addEventListener(k,f){this[k]=f},querySelector:()=>replay,
+      getBoundingClientRect:()=>({left:0,top:0,width:300,height:300}),
+      style:{setProperty(k,v){properties.set(k,v)}}
+    };
+    const hero={classList:{add:k=>events.push("+"+k),remove:k=>events.push("-"+k)}};
+    const stub={addEventListener(){},classList:{toggle(){}}};
+    const doc={addEventListener(){}, querySelectorAll:()=>[], querySelector:s=>
+      ({".stage":stage,"#hero":hero,"#header":stub,"#navmenu":stub,"#menu":stub})[s]};
+    const win={scrollY:0,addEventListener(){},requestAnimationFrame(fn){this.frame=fn;return 1}};
+    new Function("document","window","matchMedia",script)(doc,win,()=>({matches:enabled,addEventListener(){}}));
+    assert(replay.hidden===!enabled,"Intro control preference");
+    stage.pointermove({clientX:270,clientY:30,pointerType:"touch"});
+    assert(!win.frame,"Touch should not start pointer effects");
+    stage.pointermove({clientX:270,clientY:30,pointerType:"mouse"});
+    assert(!!win.frame===enabled,"Pointer motion preference");
+    if (enabled) {
+      replay.click();
+      assert(events.join(",")==="+restarting,-restarting","Replay must restart and reset");
+      win.frame();
+      assert(parseFloat(properties.get("--x"))>0 && parseFloat(properties.get("--y"))<0,"Portrait depth direction");
+      stage.pointerleave();
+      assert(properties.get("--x")==="0px" && properties.get("--y")==="0px","Portrait should return to rest");
+    }
+  }
+  checkReplay(true);
+  checkReplay(false);
   assert(!setup(false).enter,"Reduced motion started an observer");
   assert(!setup(true,false).enter,"Unsupported observer fallback failed");
   const {targets,active,enter,change}=setup(true);
@@ -251,5 +297,5 @@ console.log(verify(files,names));
 console.log(testMotion(files["assets/js/portfolio.js"]));
 console.log(await testContact(files["assets/js/contact.js"]));
 const projects = JSON.parse(files["content.json"]).projects;
-console.log(await testInteractions(files["assets/js/portfolio.js"],projects));
+console.log(await testInteractions(files["assets/js/portfolio.js"],projects,true));
 console.log(await testInteractions(files["assets/js/portfolio.js"],projects.filter(p=>p.featured)));

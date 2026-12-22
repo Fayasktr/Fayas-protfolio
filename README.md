@@ -5,7 +5,7 @@ A static portfolio with a responsive layout, local type and project illustration
 ## Update the portfolio
 
 1. Edit `content.json` for the profile, training, social links, project descriptions, URLs, education and skills.
-2. Run `node tools/build.mjs` from the repo root with Node.js 18 or later. Commit the generated HTML, SVG covers and PDF together with the source changes.
+2. Run `node tools/build.mjs` from the repo root with Node.js 18 or later after content, CSS or script changes. The build versions stylesheet, portfolio script and résumé links from their contents. Commit the generated HTML, SVG covers and PDF together with the source changes.
 3. Run `node tools/check.mjs`. This checks local routes, heading and label structure, project links, the PDF cross-reference table and interaction logic with simulated events. The tests never send email.
 4. Check the rendered pages at phone, tablet and laptop widths. Try keyboard navigation, the menu, filters, project dialogs, reduced motion and the contact form's invalid fields.
 
@@ -26,7 +26,7 @@ Keep the original route names and capitalisation for existing bookmarks. The sit
 
 ## Implementation notes
 
-- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences. The reading indicator and portrait accents use native scroll timelines where supported.
+- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences. The reading indicator, portrait layers and project covers use native scroll timelines where supported. The intro replay, card tilt, filter transitions and project dialog animations respect reduced motion.
 - `assets/js/portfolio.js` adds the mobile menu, project filters, dialogs and copy action. An IntersectionObserver triggers section entrances once. The page stays readable without it and respects reduced motion. If scripts are disabled, the navigation and complete project descriptions remain visible.
 - `assets/js/contact.js` uses the existing EmailJS browser integration. The mail service and embedded Google map require a connection. A direct email link remains available.
 - The local Plus Jakarta Sans font is distributed with its OFL in `assets/fonts/`. The original Kelly template assets and credits remain in the repository.

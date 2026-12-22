@@ -15,7 +15,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 7750 >>
+<< /Length 7758 >>
 stream
 BT .08 .11 .15 rg /F2 23 Tf 34 803 Td (Fayas KP) Tj ET
 BT .23 .27 .32 rg /F1 13 Tf 441.08 803 Td (Full Stack Developer) Tj ET
@@ -74,9 +74,9 @@ BT .08 .11 .15 rg /F2 10.4 Tf 34 330.9 Td (HireD | On-demand drivers for company
 BT .23 .27 .32 rg /F1 9.4 Tf 336.37 330.9 Td (Buildathon 2026) Tj ET
 BT .60 .19 .04 rg /F1 9.4 Tf 416.31 330.9 Td (github.com/Fayasktr/HireD_project) Tj ET
 BT .08 .11 .15 rg /F1 10 Tf 35 316.4 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 316.4 Td (Built React screens for companies to book drivers, edit requests and track trips in real time.) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 316.4 Td (Led the team on selected features and built React screens for driver bookings and live trip tracking.) Tj ET
 BT .08 .11 .15 rg /F1 10 Tf 35 301.8 Td (\225) Tj ET
-BT .08 .11 .15 rg /F1 10.5 Tf 46 301.8 Td (Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.) Tj ET
+BT .08 .11 .15 rg /F1 10.5 Tf 46 301.8 Td (Built Node.js APIs with Express, Prisma and PostgreSQL for trip scheduling and driver assignment.) Tj ET
 BT .08 .11 .15 rg /F1 10 Tf 35 287.2 Td (\225) Tj ET
 BT .08 .11 .15 rg /F1 10.5 Tf 46 287.2 Td (Added live trip alerts to the admin panel using Firebase Cloud Messaging.) Tj ET
 BT .08 .11 .15 rg /F1 10 Tf 35 272.6 Td (\225) Tj ET
@@ -147,18 +147,18 @@ xref
 0000000339 00000 n 
 0000000436 00000 n 
 0000000538 00000 n 
-0000008339 00000 n 
-0000008473 00000 n 
-0000008617 00000 n 
-0000008756 00000 n 
-0000008905 00000 n 
-0000009062 00000 n 
-0000009202 00000 n 
-0000009365 00000 n 
-0000009521 00000 n 
-0000009687 00000 n 
+0000008347 00000 n 
+0000008481 00000 n 
+0000008625 00000 n 
+0000008764 00000 n 
+0000008913 00000 n 
+0000009070 00000 n 
+0000009210 00000 n 
+0000009373 00000 n 
+0000009529 00000 n 
+0000009695 00000 n 
 trailer
 << /Size 17 /Root 1 0 R >>
 startxref
-9826
+9834
 %%EOF

@@ -8,8 +8,8 @@
   <meta name="description" content="Fayas KP · Full Stack Developer. I build REST APIs and React apps with TypeScript, Node.js and PostgreSQL. Based in Kerala, India.">
   <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/portfolio.css">
-  <script defer src="assets/js/portfolio.js"></script>
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=1d127c16">
+  <script defer src="assets/js/portfolio.js?v=4019db92"></script>
   
 </head>
 <body id="top">
@@ -33,19 +33,26 @@
     <div class="wrap intro">
       <div class="copy">
         <p class="hello">Hi, I’m</p>
-        <h1>Fayas KP<span class="period" aria-hidden="true">.</span></h1>
+        <h1 aria-label="Fayas KP"><span class="name-word">Fayas</span> <span class="name-word">KP</span><span class="period" aria-hidden="true">.</span></h1>
         <p class="role">Full Stack Developer</p>
         <p class="blurb">I build REST APIs and React apps with TypeScript, Node.js and PostgreSQL. Based in Kerala, India.</p>
         <div class="actions">
-          <a class="btn primary" href="Projects.html"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>View projects</a>
+          <a class="btn primary to-work" href="#projects">View projects<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           <a class="btn line" href="https://www.linkedin.com/in/fayaskp" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.1 7.4h3v9.5h-3zm1.5-4.8a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm3.5 4.8h2.85v1.3h.05c.4-.8 1.4-1.6 2.83-1.6 3 0 3.57 1.98 3.57 4.56v5.24h-3v-4.64c0-1.1 0-2.54-1.55-2.54-1.57 0-1.77 1.21-1.77 2.46v4.72H10.1Z"/></svg>LinkedIn<span class="sr"> (new tab)</span></a>
         </div>
       </div>
       <div class="stage">
-        <div class="disc" aria-hidden="true"></div>
+        <div class="disc" aria-hidden="true">
+          <div class="orbit"><i></i><i></i></div>
+        </div>
         <div class="dots" aria-hidden="true"></div>
-        <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path pathLength="1" d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>
-        <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>
+        <div class="badge frontend" aria-hidden="true">
+          <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path pathLength="1" d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>React
+        </div>
+        <div class="badge backend" aria-hidden="true">
+          <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>Node.js
+        </div>
+        <button class="replay" type="button" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.9 8"/></svg>Replay intro</button>
         <img src="assets/img/fayas-speaker.png" width="1254" height="1254" fetchpriority="high" alt="Fayas KP speaking into a microphone">
       </div>
     </div>
@@ -78,14 +85,14 @@
       </article>
       <article class="project" id="hired" data-kind="Full stack">
         <div class="cover"><img loading="lazy" width="800" height="530" src="assets/img/work/hired.svg" alt=""></div>
-        <div class="caption"><div><h3>HireD</h3><p>On-demand drivers for company vehicles</p><p class="project-role">I worked on the React portals and Node.js APIs.</p></div>
+        <div class="caption"><div><h3>HireD</h3><p>On-demand drivers for company vehicles</p><p class="project-role">I led the team on selected features and worked across booking, dispatch, tracking and billing.</p></div>
           <button class="expand" aria-label="View HireD details" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
         </div>
         <div class="case">
           <strong class="context">Buildathon 2026</strong>
           <p>Our team built HireD for companies that have vehicles and need drivers for individual trips. Companies request drivers through a web portal. Dispatchers match drivers to vehicles in an admin panel, and drivers use a Flutter app to accept trips and share live updates.</p>
           <strong class="project-label">My contributions</strong>
-          <ul class="features"><li>Built React screens for companies to book drivers, edit requests and track trips in real time.</li><li>Developed Node.js APIs with Express, Prisma and PostgreSQL to schedule trips and assign drivers.</li><li>Added live trip alerts to the admin panel using Firebase Cloud Messaging.</li><li>Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.</li><li>Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it.</li></ul>
+          <ul class="features"><li>Led the team on selected features and built React screens for driver bookings and live trip tracking.</li><li>Built Node.js APIs with Express, Prisma and PostgreSQL for trip scheduling and driver assignment.</li><li>Added live trip alerts to the admin panel using Firebase Cloud Messaging.</li><li>Created reports that let dispatchers filter trip revenue, driver payouts and billing issues by date.</li><li>Built a monthly billing workflow where one admin prepares an invoice and a second admin approves it.</li></ul>
           <strong class="project-label">Team technology</strong>
           <dl class="project-stack"><div><dt>Web portals</dt><dd>React, TypeScript, TanStack Query and Zustand</dd></div><div><dt>Backend</dt><dd>Node.js, Express, Prisma and PostgreSQL</dd></div><div><dt>Live updates</dt><dd>Firebase Cloud Messaging and GPS tracking</dd></div><div><dt>Driver app</dt><dd>Flutter</dd></div></dl>
           <div class="actions"><a class="btn line" href="https://github.com/Fayasktr/HireD_project" rel="noopener noreferrer" target="_blank">Source code<span class="sr"> (new tab)</span></a></div>
