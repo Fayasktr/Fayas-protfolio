@@ -26,7 +26,7 @@ Keep the original route names and capitalisation for existing bookmarks. The sit
 
 ## Implementation notes
 
-- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences.
-- `assets/js/portfolio.js` adds the mobile menu, project filters, dialogs and copy action. If scripts are disabled, the navigation and complete project descriptions remain visible.
+- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences. The reading indicator and portrait accents use native scroll timelines where supported.
+- `assets/js/portfolio.js` adds the mobile menu, project filters, dialogs and copy action. An IntersectionObserver triggers section entrances once. The page stays readable without it and respects reduced motion. If scripts are disabled, the navigation and complete project descriptions remain visible.
 - `assets/js/contact.js` uses the existing EmailJS browser integration. The mail service and embedded Google map require a connection. A direct email link remains available.
 - The local Plus Jakarta Sans font is distributed with its OFL in `assets/fonts/`. The original Kelly template assets and credits remain in the repository.

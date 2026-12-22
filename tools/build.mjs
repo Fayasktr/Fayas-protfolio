@@ -65,7 +65,6 @@ function render(c) {
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <div id="preloader" aria-hidden="true"></div>
   <header class="mast" id="header">
     <div class="wrap bar">
       <a class="logo" href="index.html" aria-label="${esc(c.name)} home">${esc(c.initials)}${dot}</a>
@@ -132,7 +131,7 @@ function render(c) {
   const hero = `<section class="hero" id="hero">
     <div class="wrap intro">
       <div class="copy">
-        <p class="hello">Hi, I’m <span aria-hidden="true" class="hand">👋</span></p>
+        <p class="hello">Hi, I’m</p>
         <h1>${esc(c.name)}${dot}</h1>
         <p class="role">${esc(c.role)}</p>
         <p class="blurb">${esc(c.intro)}</p>
@@ -144,8 +143,8 @@ function render(c) {
       <div class="stage">
         <div class="disc" aria-hidden="true"></div>
         <div class="dots" aria-hidden="true"></div>
-        <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>
-        <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>
+        <svg class="sketch code" viewBox="0 0 99 69" aria-hidden="true"><path pathLength="1" d="M26 11 5 32l20 19m36-46L38 63m36-48 20 19-22 18"/></svg>
+        <svg class="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>
         <img src="${esc(c.portrait)}" width="1254" height="1254" fetchpriority="high" alt="${esc(c.name)} speaking into a microphone">
       </div>
     </div>

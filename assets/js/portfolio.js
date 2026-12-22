@@ -29,6 +29,33 @@
   window.addEventListener("scroll", markScroll, { passive: true });
   markScroll();
 
+  // Only add motion on entry. Content stays visible if JavaScript or observation is unavailable.
+  const motionAllowed = matchMedia("(prefers-reduced-motion:no-preference)");
+  if (motionAllowed.matches && window.IntersectionObserver) {
+    const sections = [
+      ".project-head > h2", ".filters", ".project", ".bio > section",
+      ".skill-row", ".practice", ".about-img", ".about .sub", ".about > div > p", ".about .actions",
+      ".summary", ".resume-cols h2", ".entry", ".resume-skills > div",
+      ".facts > div", ".contact-grid .actions", ".contact-grid iframe", "#contact-form",
+      ".legacy > .btn", ".connect .split > *", ".footer-top", ".foot"
+    ];
+    const observer = new window.IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        // Never fade out the destination of a keyboard jump or direct link.
+        if (motionAllowed.matches && !target.matches(":focus-within, :target")) {
+          target.classList.add("in-view");
+        }
+      }
+    });
+    all(sections.join(", ")).forEach(section => observer.observe(section));
+    motionAllowed.addEventListener("change", () => {
+      observer.disconnect();
+      all(".in-view").forEach(section => section.classList.remove("in-view"));
+    }, { once: true });
+  }
+
   const stage = one(".stage");
   if (stage) {
     const motion = matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");

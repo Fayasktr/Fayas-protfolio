@@ -56,6 +56,7 @@ function verify(files, existing) {
       for(const url of [p.demo,p.source].filter(Boolean)) assert(files[page].includes(url),page+" missing "+p.id);
     }
   }
+  assert(files["index.html"].includes('<p class="hello">Hi, I’m</p>'),"Check the homepage greeting");
   const contact=files["contact.html"];
   assert(contact.includes('id="contact-form"') && contact.includes("<iframe"),"Contact form and map");
   for (const id of ["name","subject","message","email"]) assert(contact.includes(`id="${id}-error"`),"Field "+id);
@@ -187,6 +188,46 @@ async function testInteractions(script, projects) {
   return "Menu, Escape, project filters, detail views, deep links, focus return and clipboard passed.";
 }
 
+// Simulate scroll entry separately from the gallery so non-project pages are covered too.
+function testMotion(script) {
+  const assert=(ok,msg)=>{ if(!ok) throw Error(msg); };
+  function setup(allowed,supported=true) {
+    const targets=[false,true,false].map(skip=>({
+      matches:()=>skip, classes:new Set(),
+      get classList(){ return {add:k=>this.classes.add(k),remove:k=>this.classes.delete(k)}; }
+    }));
+    const active=new Set();
+    let enter,change;
+    const media={matches:allowed,addEventListener(type,fn){change=fn}};
+    const stub={addEventListener(){},classList:{toggle(){}}};
+    const doc={
+      addEventListener(){},
+      querySelector:s=>["#menu","#navmenu","#header"].includes(s)?stub:null,
+      querySelectorAll:s=>s===".copy-email"?[]:targets
+    };
+    const win={scrollY:0,addEventListener(){}};
+    if (supported) win.IntersectionObserver=class {
+      constructor(fn){ enter=fn; }
+      observe(target){ active.add(target); }
+      unobserve(target){ active.delete(target); }
+      disconnect(){ active.clear(); }
+    };
+    new Function("document","window","matchMedia",script)(doc,win,q=>q.includes("prefers-reduced-motion")?media:stub);
+    return {targets,active,enter,change};
+  }
+  assert(!setup(false).enter,"Reduced motion started an observer");
+  assert(!setup(true,false).enter,"Unsupported observer fallback failed");
+  const {targets,active,enter,change}=setup(true);
+  assert(active.size===3 && targets.every(t=>!t.classes.size),"Content changed before entry");
+  enter(targets.map((target,i)=>({target,isIntersecting:i<2})));
+  assert(targets[0].classes.has("in-view"),"Section did not animate");
+  assert(!targets[1].classes.size && !targets[2].classes.size,"Animated a focused or off-screen section");
+  assert(active.size===1 && active.has(targets[2]),"Already visible sections still observed");
+  change();
+  assert(!active.size && targets.every(t=>!t.classes.size),"Preference change left motion enabled");
+  return "Scroll entry, focus, reduced motion and observer fallback passed.";
+}
+
 const base = dirname(dirname(fileURLToPath(import.meta.url)));
 const files = {};
 const names = new Set();
@@ -207,6 +248,7 @@ function collect(dir) {
 }
 collect(base);
 console.log(verify(files,names));
+console.log(testMotion(files["assets/js/portfolio.js"]));
 console.log(await testContact(files["assets/js/contact.js"]));
 const projects = JSON.parse(files["content.json"]).projects;
 console.log(await testInteractions(files["assets/js/portfolio.js"],projects));

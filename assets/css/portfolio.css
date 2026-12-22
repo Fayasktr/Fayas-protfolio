@@ -66,8 +66,7 @@ p,dd,.features { color:var(--gray); letter-spacing:-.012em; text-wrap:pretty }
 .hero { overflow:clip }
 .intro { display:grid; grid-template-columns:48% 52%; align-items:center; padding-top:clamp(2.3rem,3.95vw,4rem) }
 .copy { position:relative; z-index:2; min-width:0; padding-bottom:clamp(3.8rem,5.6vw,5.5rem) }
-.hello { display:flex; align-items:center; gap:.56rem; font-weight:650; color:inherit; font-size:clamp(1.32rem,2vw,1.8rem); line-height:1.3; letter-spacing:-.04em }
-.hand { display:inline-block; transform-origin:75% 80% }
+.hello { font-weight:650; color:inherit; font-size:clamp(1.32rem,2vw,1.8rem); line-height:1.3; letter-spacing:-.04em }
 .copy h1 { margin:.27rem 0 .9rem -.05em; font-size:clamp(4.4rem,8.08vw,7.45rem); letter-spacing:-.08em; line-height:1.13 }
 .role { color:inherit; font-size:clamp(1.7rem,2.75vw,2.65rem); letter-spacing:-.054em; font-weight:690 }
 .blurb { font-size:clamp(1rem,1.35vw,1.2rem); max-width:min(25em,94%); line-height:1.68; margin-top:1.35rem; font-weight:450 }
@@ -146,6 +145,7 @@ dd { min-width:0; overflow-wrap:anywhere }
 .contact-grid iframe { border:0; max-width:100%; width:100%; border-radius:1.2rem; margin-top:1.8rem }
 #contact-form { padding:clamp(1.25rem,3vw,2.5rem); border-radius:1.4rem; background:var(--soft); min-width:0 }
 .field { margin-bottom:1.1rem }
+.field:focus-within label { color:#a73912 }
 label { display:block; font-weight:650; font-size:.97rem }
 input,textarea { display:block; padding:.7rem .86rem; width:100%; border-radius:.72rem; background:white; margin-top:.38rem; border:1px solid #a1a39f; resize:vertical }
 [aria-invalid=true] { border-color:#a52011 }
@@ -229,7 +229,7 @@ dialog .cover { border-radius:0; max-height:33vh }
   #navmenu [aria-current]::after { bottom:calc(50% - 3px); left:0 }
   .intro { display:flex; flex-direction:column; padding-top:clamp(1.6rem,6.8vw,3rem); text-align:center }
   .copy { padding:0; width:100% }
-  .hello { justify-content:center; font-size:1.28rem }
+  .hello { font-size:1.28rem }
   .copy h1 { font-size:clamp(3.5rem,15.5vw,5.65rem); margin:.2rem 0 .64rem }
   .role { font-size:clamp(1.5rem,6.5vw,2.05rem) }
   .blurb { text-wrap:balance; max-width:min(26em,100%); margin-inline:auto; line-height:1.6 }
@@ -268,40 +268,109 @@ dialog .cover { border-radius:0; max-height:33vh }
   .filters button { min-width:2.8rem; padding-inline:.53rem }
   .facts>div { display:block }
 }
-@media(prefers-reduced-motion:no-preference) {
+/* Motion is optional. No section depends on an animation to become visible. */
+@media screen and (prefers-reduced-motion:no-preference) {
   :root { scroll-behavior:smooth }
-  #preloader { position:fixed; top:0; inset-inline:0; height:2px; z-index:22; background:var(--accent); transform-origin:left; animation:load .55s var(--ease) forwards }
-  .btn,.expand,.close,.filters button,.mast,#menu span { transition:background .22s,border-color .22s,transform .3s var(--ease) }
-  .cover img { transition:transform .55s var(--ease) }
-  .sketch,.dots { transition:transform .67s var(--ease) }
-  .copy>*,.page-intro,.project,.disc,.stage img,dialog[open] { animation:rise .62s var(--ease) backwards }
-  .copy h1 { animation-delay:.05s }
-  .role { animation-delay:.1s }
-  .blurb { animation-delay:.14s }
-  .copy .actions { animation-delay:.19s }
-  .hand { animation:wave 1.3s ease-in-out .4s }
-  .disc { animation:grow .77s var(--ease) backwards }
-  .stage img { animation-duration:.85s }
-  .project { animation-duration:.38s }
-  .project:nth-child(2) { animation-delay:.045s }
-  .project:nth-child(3) { animation-delay:.09s }
-  dialog[open] { animation-duration:.26s }
-  .btn:active { transform:scale(.98) }
-  @keyframes load { 0%{transform:scaleX(.05)} 80%{opacity:1} to{opacity:0;transform:scaleX(1);visibility:hidden} }
-  @keyframes rise { from { opacity:0; transform:translateY(13px) } to { opacity:1; transform:none } }
-  @keyframes grow { from { opacity:.35; transform:scale(.88) } to { opacity:1; transform:none } }
-  @keyframes wave { 0%,100% { transform:none } 23%,65% { transform:rotate(17deg) } 44%,85% { transform:rotate(-9deg) } }
+
+  /* Intro: the type leads, then the portrait and drawn brackets settle in. */
+  .copy>*,.page-intro,.stage img { animation:rise .62s var(--ease) backwards }
+  .copy h1 { animation-delay:55ms }
+  .role { animation-delay:110ms }
+  .blurb { animation-delay:165ms }
+  .copy .actions { animation-delay:220ms }
+  .disc { animation:grow .76s var(--ease) backwards }
+  .stage img { animation-duration:.8s }
+  .sketch,.dots { transition:transform .65s var(--ease) }
+  .sketch path { stroke-dasharray:1; animation:draw .84s var(--ease) .33s backwards }
+  .braces path { animation-delay:.48s }
+
+  /* Animate only the section entering the viewport, with small offsets for its siblings. */
+  .in-view { animation:rise .54s var(--ease) backwards }
+  .project.in-view { animation-name:card-in; animation-duration:.62s }
+  .about-img.in-view,.summary.in-view { animation-name:card-in }
+  .connect .actions.in-view,.filters.in-view { animation-delay:70ms }
+  .in-view .tags li { animation:rise .37s var(--ease) 45ms backwards }
+  .in-view .tags li:nth-child(n+3) { animation-delay:90ms }
+  .in-view .tags li:nth-child(n+5) { animation-delay:135ms }
+  .in-view .tags li:nth-child(n+7) { animation-delay:180ms }
+  .in-view .tags li:nth-child(n+9) { animation-delay:225ms }
+  @media (min-width:38.01rem) {
+    .project.in-view:nth-child(even) { animation-delay:75ms }
+  }
+  @media (min-width:57.01rem) {
+    .work:not(.band) .project.in-view:nth-child(3n+1) { animation-delay:0s }
+    .work:not(.band) .project.in-view:nth-child(3n+2) { animation-delay:65ms }
+    .work:not(.band) .project.in-view:nth-child(3n) { animation-delay:130ms }
+  }
+
+  /* Native scroll timelines leave touch, wheel and keyboard scrolling alone. */
+  @supports (animation-timeline:scroll()) {
+    .mast::after {
+      content:""; position:absolute; inset:auto 0 -1px; height:2px; pointer-events:none;
+      background:var(--accent); transform:scaleX(0); transform-origin:left;
+      animation:progress auto linear both; animation-timeline:scroll(root block)
+    }
+  }
+  @supports (view-timeline-name:--portrait) and (animation-range:exit 0% exit 100%) {
+    .stage { view-timeline-name:--portrait }
+    .sketch,.dots {
+      animation:drift auto linear both; animation-timeline:--portrait;
+      animation-range:exit 0% exit 100%
+    }
+    .code { --drift:-26px }
+    .braces { --drift:20px }
+    .dots { --drift:-14px }
+  }
+
+  /* Short responses for navigation, dialogs, and form feedback. */
+  .btn,.expand,.close,.filters button,.mast,#menu span { transition:background-color .22s,border-color .22s,transform .3s var(--ease) }
+  .btn:active,.filters button:active { transform:scale(.97) }
+  .cover img { transition:transform .52s var(--ease) }
+  .expand .icon,.btn .icon { transition:transform .35s var(--ease) }
+  #navmenu a { transition:color .2s }
+  #navmenu a:not([aria-current])::before {
+    content:""; position:absolute; bottom:4px; left:0; right:0; height:2px;
+    background:var(--accent); transform:scaleX(0); transform-origin:left;
+    transition:transform .24s var(--ease)
+  }
+  #navmenu a:is(:hover,:focus-visible)::before { transform:scaleX(1) }
+  @media (max-width:49rem) {
+    #navmenu a:not([aria-current])::before { display:none }
+    #menu[aria-expanded=true] + #navmenu { animation:unfold .24s var(--ease) backwards }
+  }
+  dialog[open] { animation:card-in .28s var(--ease) backwards }
+  dialog[open]::backdrop { animation:fade .2s ease-out backwards }
+  dialog[open] .detail-info { animation:rise .32s var(--ease) .055s backwards }
+  .field label { transition:color .18s }
+  input,textarea { transition:border-color .18s,box-shadow .18s }
+  :is(input,textarea):focus { box-shadow:0 0 0 5px #ff642f1a }
+  #status:not(:empty),.copy-result:not(:empty) { animation:rise .25s var(--ease) backwards }
+  .social a,.foot a,.text-link { transition:text-underline-offset .2s,transform .25s var(--ease) }
+
+  @keyframes rise { from { opacity:0; transform:translateY(14px) } }
+  @keyframes grow { from { opacity:.4; transform:scale(.86) } }
+  @keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+  @keyframes card-in { from { opacity:0; transform:translateY(20px) scale(.985) } }
+  @keyframes progress { to { transform:scaleX(1) } }
+  @keyframes drift { from { translate:0 0 } to { translate:0 var(--drift) } }
+  @keyframes fade { from { opacity:0 } }
+  @keyframes unfold { from { opacity:0; transform:translateY(-8px) } }
 }
-@media(prefers-reduced-motion:no-preference) and (hover:hover) {
-  .btn:hover { transform:translateY(-2px) }
-  .project:hover img { transform:scale(1.045) }
+@media screen and (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .btn:enabled:hover,a.btn:hover,.social a:hover { transform:translateY(-2px) }
+  .btn:hover .icon { transform:scale(1.09) }
+  .project:hover .cover img { transform:scale(1.04) }
+  .project:hover .expand .icon { transform:rotate(90deg) }
+  .project:hover .expand { background:#ff8556; border-color:transparent }
+  .text-link:hover { transform:translateX(3px) }
+  #scroll-top:hover { transform:translateY(-3px) }
 }
 @media(prefers-reduced-motion:reduce) {
   .stage { --x:0px !important; --y:0px !important }
 }
 @media print {
   :root { font-size:10pt; background:white }
-  .mast,footer,.connect,.actions,.filters,.btn,.expand,.cover,.stage,#preloader { display:none !important }
+  .mast,footer,.connect,.actions,.filters,.btn,.expand,.cover,.stage { display:none !important }
   .wrap { width:100%; padding:0 }
   .resume-cols { display:block }
   h1 { font-size:24pt }
