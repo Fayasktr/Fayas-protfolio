@@ -37,7 +37,7 @@ async function test(engine) {
     console.log(engine,'all pages, titles and images passed')
     await visit(page,base)
     assert.equal(await el('.hello').textContent(),'Hi, I’m')
-    assert.equal(await el('.project').count(), data.projects.filter(p => p.featured).length)
+    assert.equal(await el('.project').count(), data.projects.length)
     assert.ok(await el('.replay').isVisible())
     await el('.replay').click()
     assert.ok(await page.evaluate(() => document.querySelector('#hero').getAnimations({subtree:true}).length > 0))
@@ -50,8 +50,15 @@ async function test(engine) {
     await waitFor(page, () => document.querySelector('.project.in-view'))
     await page.emulateMedia({reducedMotion:'reduce'})
     await waitFor(page, () => document.querySelector('.replay').hidden && !document.querySelector('.in-view'))
-    await el('.more').click()
-    await page.waitForURL('**/Projects.html')
+    assert.deepEqual(await el('main > section').evaluateAll(nodes => nodes.map(n => n.id)),
+      ['hero','projects','skills','about','resume','contact'])
+    assert.equal(await el('.stage img').getAttribute('src'),data.portrait)
+    assert.equal(await el('.about-img').getAttribute('src'),data.aboutPhoto)
+    for (const id of ['skills','about','resume','projects']) {
+      await el('#navmenu a[href="#'+id+'"]').click()
+      await el('#navmenu a[href="#'+id+'"][aria-current="location"]').waitFor()
+      assert.equal(new URL(page.url()).hash,'#'+id)
+    }
     await el('button.expand').first().waitFor()
     assert.equal(await el('.project').count(),7)
     for (const kind of ['Full stack','Developer tools','UI practice','All']) {
@@ -98,8 +105,8 @@ async function test(engine) {
     assert.equal(await el('#menu').getAttribute('aria-expanded'),'false')
     assert.ok(await el('#menu').evaluate(node=>node === document.activeElement))
     await el('#menu').click()
-    await el('#navmenu a[href="resume.html"]').click()
-    await page.waitForURL('**/resume.html')
+    await el('#navmenu a[href="#resume"]').click()
+    await page.waitForURL('**/#resume')
     const download = el('a[download]')
     assert.equal(await download.getAttribute('download'),'Fayas-KP-Resume.pdf')
     const pdf = await page.evaluate(async () => {
@@ -112,7 +119,7 @@ async function test(engine) {
     await page.goForward()
     await el('#resume').waitFor()
     await el('.talk').click()
-    await page.waitForURL('**/contact.html')
+    await page.waitForURL('**/#contact')
     await el('#contact-form button:enabled').waitFor()
     await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{
       configurable:true, value:{writeText: async text => { window.testEmail = text }}

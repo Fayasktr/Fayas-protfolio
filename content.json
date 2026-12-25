@@ -17,7 +17,7 @@
     "Instagram": "https://www.instagram.com/fayas_ktr?igsh=MXN5czducjlsYnBkNA=="
   },
   "portrait": "assets/img/fayas-speaker.png",
-  "aboutPhoto": "assets/img/about%20image.jpg",
+  "aboutPhoto": "assets/img/portfolio-about.png",
   "about": [
     "I’m a full stack developer based in Kerala, India. I build REST APIs with Node.js and TypeScript, and I use React to turn complex workflows into screens people can use every day.",
     "On spotQ, I built dashboards that help restaurant owners see which dishes sell best. I also built reporting APIs so platform admins can track customer growth and subscription revenue across restaurants.",

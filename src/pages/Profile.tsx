@@ -1,10 +1,11 @@
 import { c } from '../content'
 import { Connect, Email, External, Facts, Intro, LinkedIn, Phone, Tags } from '../components/Common'
 
-export function Skills() {
+export function Skills({ embedded = false }: { embedded?: boolean }) {
   return <>
     <section className="wrap section" id="skills">
-      <Intro title="Technical skills" description="The tools I use to build, test and run web and mobile apps."/>
+      <Intro embedded={embedded} title="Technical skills" description="The tools I use to build, test and run web and mobile apps."/>
+      {embedded && <div className="headline-skills"><Tags items={c.headlineSkills}/></div>}
       <div className="skill-list">
         {c.skills.map(skill => <div className="skill-row" key={skill.title}>
           <div><h2>{skill.title}</h2><p>{skill.description}</p></div><Tags items={skill.tools}/>
@@ -15,28 +16,28 @@ export function Skills() {
         <External href={c.social.LeetCode} className="btn dark">LeetCode · fayas_ktr</External>
       </div>
     </section>
-    <Connect/>
+    {!embedded && <Connect/>}
   </>
 }
 
-export function About() {
+export function About({ embedded = false }: { embedded?: boolean }) {
   return <>
     <section className="wrap section about" id="about">
       <div>
-        <img className="about-img" src={c.aboutPhoto} alt={'Portrait of ' + c.name}/>
+        <img loading={embedded ? "lazy" : undefined} className="about-img" src={c.aboutPhoto} alt={'Portrait of ' + c.name}/>
         <Facts rows={[
           ['Based in', c.city], ['Education', c.education.map(e => e.degree).join(' · ')],
           ['Email', <Email/>], ['Phone', <Phone/>], ['Languages', c.languages.join(', ')]
         ]}/>
       </div>
       <div>
-        <Intro title="About me"/><h2 className="sub">{c.focus}</h2>
+        <Intro embedded={embedded} title="About me"/><h2 className="sub">{c.focus}</h2>
         {c.about.map(text => <p key={text}>{text}</p>)}
         <p>{'I’m a ' + c.training.role + ' at ' + c.training.organisation + ' in Kochi. I write and test Node.js services and review teammates’ code during Scrum sprints.'}</p>
-        <div className="actions"><a className="btn dark" href="resume.html">View résumé</a><LinkedIn/></div>
+        <div className="actions"><a className="btn dark" href={embedded ? '#resume' : 'resume.html'}>View résumé</a><LinkedIn/></div>
       </div>
     </section>
-    <Connect/>
+    {!embedded && <Connect/>}
   </>
 }
 

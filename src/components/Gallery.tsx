@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { c, featured, type Project } from '../content'
+import { c, type Project } from '../content'
 import { useMotion, usePointerDepth, useReady } from '../motion'
 import { Heading, Icon, Intro } from './Common'
 import { Cover, ProjectDetails } from './ProjectDetails'
@@ -95,7 +95,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null, onClose:
 }
 
 export function Gallery({ home = false }: { home?: boolean }) {
-  const items = home ? featured : c.projects
+  const items = c.projects
   const filters = ['All', ...new Set(items.map(p => p.type))]
   const ready = useReady()
   const interactive = ready && typeof HTMLDialogElement !== 'undefined' && !!HTMLDialogElement.prototype.showModal
@@ -149,7 +149,7 @@ export function Gallery({ home = false }: { home?: boolean }) {
   return <section className={home ? 'work band' : 'work'} id="projects" aria-label="Projects">
     <div className="wrap">
       <div className="project-head">
-        {home ? <Heading>Selected projects</Heading> : <Intro title="Projects"/>}
+        {home ? <Heading>Projects</Heading> : <Intro title="Projects"/>}
         <div className="filters" role="group" aria-label="Filter projects" hidden={!ready}>
           {filters.map(kind => <button key={kind} type="button" aria-pressed={kind === (filter ?? 'All')}
             data-filter={kind} onClick={() => choose(kind)}>{kind}</button>)}
@@ -159,7 +159,6 @@ export function Gallery({ home = false }: { home?: boolean }) {
       <div className="cards" ref={cards}>
         {items.map(p => <Card key={p.id} project={p} hidden={!visible(p)} interactive={interactive} onOpen={() => setActive(p)}/>)}
       </div>
-      {home && <a className="btn line more" href="Projects.html">All projects</a>}
     </div>
     <ProjectDialog project={active} onClose={() => setActive(null)}/>
   </section>

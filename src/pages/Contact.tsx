@@ -88,9 +88,9 @@ function ContactForm() {
   </form>
 }
 
-export function Contact() {
+export function Contact({ embedded = false }: { embedded?: boolean }) {
   return <section className="wrap section" id="contact">
-    <Intro title="Let’s talk" description="Have a project in mind? Tell me what you’d like to build."/>
+    <Intro embedded={embedded} title="Let’s talk" description="Have a project in mind? Tell me what you’d like to build."/>
     <div className="contact-grid">
       <div>
         <Facts rows={[['Email', <Email/>], ['Phone', <Phone/>], ['Address', c.address]]}/>

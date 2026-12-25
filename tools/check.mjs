@@ -6,7 +6,7 @@ function verify(files, existing) {
   const pages = ["index.html","about.html","resume.html","contact.html","Projects.html","Skills.html","portfolio-detailss.html","starter-page.html"];
   const attrs = (html,key) => Array.from(html.matchAll(new RegExp('\\b'+key+'="([^"]+)"','g')),m=>m[1]);
   const c = JSON.parse(files["content.json"]);
-  const needed = [...pages.slice(0,6),...Object.values(c.social).map(url=>url.replace(/&/g,"&amp;"))];
+  const social = Object.values(c.social).map(url=>url.replace(/&/g,"&amp;"));
   let checked = 0;
   for (const path of pages) {
     const html=files[path]?.replaceAll('<!-- -->','').replaceAll('&#x27;', "'");
@@ -16,7 +16,8 @@ function verify(files, existing) {
     const ids = attrs(html,"id");
     assert(new Set(ids).size===ids.length, "Duplicate IDs on "+path);
     assert((html.match(/<h1[ >]/g)||[]).length===1,"H1 "+path);
-    for(const url of needed) assert(attrs(html,"href").includes(url), path + " missing "+url);
+    const links = path === 'index.html' ? ['#hero','#projects','#skills','#about','#resume','#contact'] : pages.slice(0,6);
+    for(const url of [...links,...social]) assert(attrs(html,"href").includes(url), path + " missing "+url);
     for (const url of attrs(html,"src").concat(attrs(html,"href"))) {
       if (/^(https:|tel:|mailto:)/.test(url)) continue;
       if (url.startsWith("#")) assert(ids.includes(url.slice(1)),path+" missing anchor "+url);
@@ -36,7 +37,7 @@ function verify(files, existing) {
     assert(!stack.length,"Unclosed tag in "+path);
   }
   for(const p of c.projects) {
-    for (const page of p.featured ? ["Projects.html","resume.html","index.html"] : ["Projects.html"]) {
+    for (const page of p.featured ? ["Projects.html","resume.html","index.html"] : ["Projects.html","index.html"]) {
       assert(files[page].includes(p.title),page+" missing "+p.title);
       if (p.teamStack) {
         const html=files[page];

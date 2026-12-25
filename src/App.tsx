@@ -3,7 +3,7 @@ import { useScrollReveal } from './motion'
 import { Header, Footer } from './components/Layout'
 import { Gallery } from './components/Gallery'
 import { Connect } from './components/Common'
-import { Home } from './pages/Home'
+import { Hero } from './pages/Home'
 import { About, ContactDetails, Skills, StarterPage } from './pages/Profile'
 import { Resume } from './pages/Resume'
 import { Contact } from './pages/Contact'
@@ -12,7 +12,14 @@ type Props = { file: Route, pdf: string }
 
 function Page({ file, pdf }: Props) {
   switch (file) {
-    case 'index.html': return <Home/>
+    case 'index.html': return <>
+      <Hero/>
+      <Gallery home/>
+      <Skills embedded/>
+      <About embedded/>
+      <Resume embedded pdf={pdf}/>
+      <Contact embedded/>
+    </>
     case 'Projects.html': return <><Gallery/><Connect/></>
     case 'Skills.html': return <Skills/>
     case 'about.html': return <About/>

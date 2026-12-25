@@ -1,10 +1,9 @@
 import { Fragment, useRef } from 'react'
 import { c } from '../content'
 import { useMotion, usePointerDepth } from '../motion'
-import { Connect, Heading, Icon, LinkedIn, Period, Tags } from '../components/Common'
-import { Gallery } from '../components/Gallery'
+import { Icon, LinkedIn, Period } from '../components/Common'
 
-function Hero() {
+export function Hero() {
   const stage = usePointerDepth<HTMLDivElement>('stage')
   const hero = useRef<HTMLElement>(null)
   const motion = useMotion()
@@ -43,24 +42,4 @@ function Hero() {
       </div>
     </div>
     </section>
-}
-
-export function Home() {
-  return <>
-    <Hero/>
-    <Gallery home/>
-    <div className="wrap bio section">
-      <section id="skills"><Heading>Skills</Heading><Tags items={c.headlineSkills}/>
-        <a className="text-link" href="Skills.html">Explore all skills</a>
-      </section>
-      <section id="about"><Heading>About me</Heading>
-        <p>{c.about[0]}</p><p>{c.about[1]}</p>
-        <div className="actions">
-          <a href="about.html" className="text-link">About me</a>
-          <a href="resume.html" className="text-link">View résumé</a>
-        </div>
-      </section>
-    </div>
-    <Connect/>
-  </>
 }

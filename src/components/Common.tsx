@@ -40,8 +40,9 @@ export function Period() {
 export function Heading({ children }: { children: string }) {
   return <h2>{children}<Period/></h2>
 }
-export function Intro({ title, description }: { title: string, description?: string }) {
-  return <div className="page-intro"><h1>{title}<Period/></h1>{description && <p>{description}</p>}</div>
+export function Intro({ title, description, embedded }: { title: string, description?: string, embedded?: boolean }) {
+  const Title = embedded ? 'h2' : 'h1'
+  return <div className="page-intro"><Title>{title}<Period/></Title>{description && <p>{description}</p>}</div>
 }
 export function Tags({ items }: { items: string[] }) {
   return <ul className="tags">{items.map(item => <li key={item}>{item}</li>)}</ul>

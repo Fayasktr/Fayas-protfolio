@@ -2,12 +2,12 @@ import { c, featured } from '../content'
 import { Bullets, Connect, Email, External, Heading, Icon, Intro, Phone } from '../components/Common'
 import { ProjectDetails } from '../components/ProjectDetails'
 
-export function Resume({ pdf }: { pdf: string }) {
+export function Resume({ pdf, embedded = false }: { pdf: string, embedded?: boolean }) {
   const { training } = c
   return <>
     <section className="wrap section resume" id="resume">
       <div className="split">
-        <Intro title="Résumé"/>
+        <Intro embedded={embedded} title="Résumé"/>
         <a className="btn dark" href={pdf} download="Fayas-KP-Resume.pdf"><Icon name="file"/>Download PDF résumé</a>
       </div>
       <div className="summary">
@@ -44,10 +44,10 @@ export function Resume({ pdf }: { pdf: string }) {
             <h3>{project.title + ' · ' + project.subtitle}</h3>
             <ProjectDetails project={project} resume/>
           </div>)}
-          <a className="text-link" href="Projects.html">See all projects</a>
+          <a className="text-link" href={embedded ? '#projects' : 'Projects.html'}>See all projects</a>
         </div>
       </div>
     </section>
-    <Connect/>
+    {!embedded && <Connect/>}
   </>
 }
