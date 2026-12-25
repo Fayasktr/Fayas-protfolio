@@ -22,7 +22,9 @@ export function renderPage(file: Route, client: string, dev = false) {
       <meta name="theme-color" content="#fcfcfa"/>
       <title>{file === 'index.html' ? c.name + ' | ' + c.role : title + ' | ' + c.name}</title>
       <meta name="description" content={description}/>
-      <link rel="icon" href="assets/img/fk.svg" type="image/svg+xml"/>
+      <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"/>
+      <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96"/>
+      <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180"/>
       <link rel="preload" href="assets/fonts/jakarta.ttf" as="font" type="font/ttf" crossOrigin="anonymous"/>
       <link rel="stylesheet" href={css}/>
       {dev && <script type="module" src="/@vite/client"/>}

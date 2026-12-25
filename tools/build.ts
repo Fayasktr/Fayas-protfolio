@@ -13,6 +13,7 @@ if (!client) throw Error('Missing client bundle')
 // Only publish files referenced by the portfolio, omitting development and legacy files.
 const assets = [
   'assets/css/portfolio.css', 'assets/fonts/jakarta.ttf', 'assets/fonts/OFL.txt',
+  'favicon.ico', 'assets/img/favicon-96.png', 'assets/img/apple-touch-icon.png',
   'assets/img/fk.svg', c.portrait, decodeURIComponent(c.aboutPhoto), 'assets/resume.pdf',
   ...c.projects.map(project => 'assets/img/work/' + project.id + '.svg')
 ]
