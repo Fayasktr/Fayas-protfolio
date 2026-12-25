@@ -1,0 +1,33 @@
+{
+  "name": "fayas-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "assets": "node tools/assets.mjs",
+    "dev": "npm run assets && vite",
+    "build": "npm run assets && tsc && tsx tools/build.ts && node tools/check.mjs",
+    "preview": "vite preview",
+    "test": "npm run build && node tests/browser.mjs",
+    "test:visual": "node tests/visual.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "@emailjs/browser": "^4.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "pixelmatch": "^7.2.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

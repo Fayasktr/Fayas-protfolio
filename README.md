@@ -1,15 +1,26 @@
 # Fayas KP · Developer portfolio
 
-A static portfolio with a responsive layout, local type and project illustrations. The HTML is already built. Open `index.html` directly, or use a local static server. No package install or build service is needed.
+React, TypeScript and Vite generate eight static HTML documents. Each page contains the full content before JavaScript runs. React hydrates the body so the original flex layout, CSS selectors and URLs keep working.
+
+## Run locally
+
+Use Node.js 22.12 or later. From the directory containing this README, run these commands.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local address printed by Vite. For a production build, run `npm run build` followed by `npm run preview`. Serve the site over HTTP so browsers can load ES modules.
 
 ## Update the portfolio
 
-1. Edit `content.json` for the profile, training, social links, project descriptions, URLs, education and skills.
-2. Run `node tools/build.mjs` from the repo root with Node.js 18 or later after content, CSS or script changes. The build versions stylesheet, portfolio script and résumé links from their contents. Commit the generated HTML, SVG covers and PDF together with the source changes.
-3. Run `node tools/check.mjs`. This checks local routes, heading and label structure, project links, the PDF cross-reference table and interaction logic with simulated events. The tests never send email.
-4. Check the rendered pages at phone, tablet and laptop widths. Try keyboard navigation, the menu, filters, project dialogs, reduced motion and the contact form's invalid fields.
+1. Edit `content.json`. It supplies profile details, training, education, social links, skills, project descriptions and the résumé. Project IDs also identify the direct project links.
+2. Use `featured` to include a project on the homepage and résumé. For a team project, use `summary` for the product description, `role` for the card, `teamStack` for the team's technologies and `features` for personal contributions. Use `resumeSource` to include a source link in the PDF.
+3. Update artwork in `tools/assets.mjs` for new projects. That script also builds the one-page PDF and checks its bounds. Run `npm run assets` again when editing data during a development session.
+4. Run `npm test`. Commit the source and any regenerated SVG and PDF changes together.
 
-The home page and the one-page résumé use projects marked `featured` in `content.json`. All projects remain on `Projects.html`. The `features` entries supply the contribution bullets for the project detail and résumé. For a team project, add a short `role` for the card, a `summary` describing the team’s product and a `teamStack` array of `[category, description]` pairs in place of `tools`. Keep `features` focused on your own work. Set `resumeSource` to include a project's source link in the PDF. Live demos and source links are optional. The build checks the page bounds before writing the PDF. Layout and project artwork are in `tools/build.mjs`. Each project ID needs a matching SVG in `assets/img/work/`. The covers are illustrative mockups.
+The stylesheet at `assets/css/portfolio.css` is copied unchanged. Keep the existing class names, DOM hierarchy and asset paths when editing components. The local Plus Jakarta Sans font includes its OFL in `assets/fonts/`. Original template credits remain in the repository.
 
 ## Existing routes
 
@@ -24,9 +35,21 @@ The home page and the one-page résumé use projects marked `featured` in `conte
 
 Keep the original route names and capitalisation for existing bookmarks. The site uses relative links for hosting under a repository path.
 
-## Implementation notes
 
-- `assets/css/portfolio.css` contains the palette, responsive breakpoints, print layout and motion preferences. The reading indicator, portrait layers and project covers use native scroll timelines where supported. The intro replay, card tilt, filter transitions and project dialog animations respect reduced motion.
-- `assets/js/portfolio.js` adds the mobile menu, project filters, dialogs and copy action. An IntersectionObserver triggers section entrances once. The page stays readable without it and respects reduced motion. If scripts are disabled, the navigation and complete project descriptions remain visible.
-- `assets/js/contact.js` uses the existing EmailJS browser integration. The mail service and embedded Google map require a connection. A direct email link remains available.
-- The local Plus Jakarta Sans font is distributed with its OFL in `assets/fonts/`. The original Kelly template assets and credits remain in the repository.
+## Implementation
+
+- `src/content.ts` holds the page list and metadata. `src/App.tsx` selects the page component.
+- `src/render.tsx` renders HTML for development and production. `src/main.tsx` hydrates it in the browser.
+- `src/motion.ts` handles scroll reveals, pointer depth and motion preferences. The original CSS controls intro timing and scroll timelines. The gallery handles filter transitions and the native project dialog.
+- `src/pages/Contact.tsx` loads the EmailJS browser SDK only on the contact page. Keep private credentials out of client code. The existing email and phone links remain available without JavaScript.
+- `tools/build.ts` produces the static site in `dist/`. Publish only that directory. Keep the existing case-sensitive filenames and leave clean URLs disabled. A catch-all rewrite to the homepage would break deep links.
+
+## Tests
+
+- `npm run build` regenerates the illustrations and PDF, checks TypeScript, builds pages and validates local references, contribution text, form labels and PDF contents.
+- `npm test` runs the build and browser tests. Chrome is the default. Set the environment variable `BROWSER` to `msedge`, `firefox`, `webkit` or `chromium` to run another engine. Playwright's bundled engines require the corresponding runtime, for example `npx playwright install chromium`. Set `TEST_URL` to test a hosted preview. EmailJS requests are intercepted and the map is stubbed to avoid external side effects.
+- `npm run test:visual` compares the built pages against the pre-migration checkout in `../baseline`. To recreate it, run `git worktree add --detach ../baseline 0584866`. Alternatively set `BASELINE` to another copy of that version. Run after building. The suite compares fonts, stylesheet, PDF, metadata, links, images, element geometry and full-page screenshots at six widths with motion reduced, plus two open-dialog comparisons. Interaction tests exercise motion separately. Differences are written to `test-results/`.
+
+## Preview and release
+
+The local migration branch is separate from the GitHub Pages source. Keep the Pages branch intact until the hosting cutover is complete. The Vercel settings use `npm ci`, `npm run build` and the `dist` output directory. A temporary preview can be made by deploying an isolated copy of `dist` using `vercel deploy --temporary`. Its URL expires unless claimed. No DNS change is needed to review a preview.

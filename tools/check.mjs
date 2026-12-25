@@ -1,7 +1,5 @@
-// Run with node tools/check.mjs. The mocks make no network requests.
 import {readFileSync, readdirSync} from "node:fs";
-import {dirname, join, relative, sep} from "node:path";
-import {fileURLToPath} from "node:url";
+import {join} from "node:path";
 
 function verify(files, existing) {
   const assert = (v,msg) => { if(!v) throw new Error(msg); };
@@ -11,9 +9,10 @@ function verify(files, existing) {
   const needed = [...pages.slice(0,6),...Object.values(c.social).map(url=>url.replace(/&/g,"&amp;"))];
   let checked = 0;
   for (const path of pages) {
-    const html=files[path];
+    const html=files[path]?.replaceAll('<!-- -->','').replaceAll('&#x27;', "'");
+    files[path]=html;
     assert(html, "Missing page "+path);
-    assert(/portfolio\.css\?v=[0-9a-f]{8}/.test(html) && /portfolio\.js\?v=[0-9a-f]{8}/.test(html),"Missing asset version on "+path);
+    assert(/portfolio\.css\?v=[0-9a-f]{8}/.test(html) && /assets\/portfolio-[\w-]+\.js/.test(html),"Missing asset version on "+path);
     const ids = attrs(html,"id");
     assert(new Set(ids).size===ids.length, "Duplicate IDs on "+path);
     assert((html.match(/<h1[ >]/g)||[]).length===1,"H1 "+path);
@@ -95,207 +94,12 @@ function verify(files, existing) {
   return `${pages.length} pages, ${checked} internal links and assets, ${c.projects.length} projects and PDF structure verified.`;
 }
 
-async function testContact(script) {
-  const assert=(value,msg)=>{if(!value)throw Error(msg)};
-  let listener, sendCount=0,resetCount=0, focused, reject=false;
-  const fields=["name","email","subject","message"].map(id=>({
-    id,name:id,value:"",validity:{valid:true},addEventListener(){},
-    focus(){focused=id},setAttribute(k,v){this[k]=v}
-  }));
-  const status={},button={disabled:true},errors={};
-  const form={querySelector:()=>button,querySelectorAll:()=>fields,
-    addEventListener:(type,fn)=>{if(type==="submit")listener=fn},reset:()=>resetCount++};
-  const document={querySelector:id=>id==="#contact-form"?form:status,getElementById:id=>errors[id]??={}};
-  const window={emailjs:{send:async(service,template,params,options)=>{
-    sendCount++;
-    assert(service&&template&&options.publicKey,"service parameters");
-    assert(params.from_name==="Test User"&&params.from_email==="sample@example.org","email template mapping");
-    if(reject)throw Error("Simulated service failure");
-  }}};
-  new Function("document","window",script)(document,window);
-  const submit=()=>listener({preventDefault(){}});
-  await submit();
-  assert(focused==="name"&&sendCount===0,"blank form blocked");
-  ["Test User","sample@example.org","Testing","Example message"].forEach((s,i)=>fields[i].value=s);
-  fields[1].validity.valid=false;
-  await submit();
-  assert(focused==="email"&&sendCount===0,"invalid email blocked");
-  fields[1].validity.valid=true;
-  reject=true;
-  await submit();
-  assert(!button.disabled && resetCount===0 && status.className==="error","failure keeps input");
-  reject=false;
-  const pending=submit();
-  assert(button.disabled&&fields.every(f=>f.readOnly),"in-flight state");
-  await submit();
-  await pending;
-  assert(sendCount===2 && resetCount===1 && status.className==="success" && !button.disabled,"duplicate prevention and success");
-  delete window.emailjs;
-  await submit();
-  assert(!button.disabled&&status.className==="error"&&resetCount===1,"offline failure");
-  return "Contact validation, simulated success, duplicate prevention, failure and offline handling passed.";
+const names = new Set(readdirSync('dist', {recursive:true}).map(p => p.replaceAll('\\','/')))
+const files = { 'content.json': readFileSync('content.json','utf8') }
+for (const path of names) {
+  if (/\.(html|css|pdf)$/.test(path)) files[path]=readFileSync(join('dist', path),'utf8')
 }
-
-async function testInteractions(script, projects, motion=false) {
-  const assert=(v,s)=>{if(!v) throw Error(s)};
-  const el=(obj={})=>({
-    hidden:false,dataset:{},events:{},children:[],selectors:{},
-    addEventListener(k,fn){this.events[k]=fn},
-    setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},
-    querySelector(k){return this.selectors[k]},
-    classList:{toggle(){},add(){},remove(){}},
-    getBoundingClientRect(){return {left:20,top:80,bottom:300,width:340,height:220}},
-    animate(keyframes,options){
-      this.lastAnimation={keyframes,options,cancel(){}};
-      return this.lastAnimation;
-    },
-    cloneNode(){return el({hidden:this.hidden})},
-    append(...nodes){this.children.push(...nodes)},replaceChildren(...nodes){this.children=nodes},
-    focus(){this.focused=true},click(){return this.events.click?.({target:this})},...obj
-  });
-  const nav=el(),menu=el(),clipboard=el({dataset:{email:"sample@example.org"},nextElementSibling:el()});
-  const gallery=el(),dialog=el({showModal(){this.open=true},close(){this.open=false;this.events.close()}});
-  const kinds=projects.map(p=>p.type);
-  const cards=kinds.map((kind,i)=>el({
-    id:"project-"+i,dataset:{kind},selectors:{".expand":el(),".cover":el(),".case":el(),h3:el({textContent:"Project "+i})}
-  }));
-  const tabs=["All",...new Set(kinds)].map(filter=>el({dataset:{filter}}));
-  const body=el();
-  const items={"#menu":menu,"#navmenu":nav,"#header":el(),".filters":gallery,"#count":el(),"#detail":dialog,"#detail-body":body};
-  const lists={".copy-email":[clipboard],".project":cards,"[data-filter]":tabs};
-  const doc=el({selectors:items,querySelectorAll:k=>lists[k],createElement:()=>el()});
-  const win=el({scrollY:0,innerHeight:820});
-  let copied;
-  const loc={hash:""};
-  new Function("document","window","location","matchMedia","navigator",script)(
-    doc,win,loc,()=>el({matches:motion}),{clipboard:{writeText:s=>{copied=s}}}
-  );
-  menu.click();
-  assert(menu["aria-expanded"]==="true","Menu did not open");
-  doc.events.keydown({key:"Escape"});
-  assert(menu.focused&&menu["aria-expanded"]==="false","Escape focus return");
-  tabs.forEach((t,i)=>{
-    t.click();
-    const count=i===0 ? kinds.length : kinds.filter(k=>k===t.dataset.filter).length;
-    assert(cards.filter(c=>!c.hidden).length===count,"filter "+i);
-    assert(t["aria-pressed"]==="true","active filter");
-  });
-  loc.hash="#project-0";
-  win.events.hashchange();
-  assert(dialog.open&&!cards[0].hidden,"deep link");
-  dialog.close();
-  for (const [index,card] of cards.entries()) {
-    const trigger=card.querySelector(".expand");
-    trigger.click();
-    assert(dialog.open && !body.children[1].children[1].hidden,"Project details");
-    assert(!!dialog.lastAnimation===motion,"Motion preference ignored on open");
-    const action=["cancel","submit","click"][index%3];
-    let stopped=false;
-    dialog.events[action]({target:dialog,clientX:-5,clientY:-5,preventDefault(){stopped=true}});
-    assert(stopped,"Expected controlled dismissal via "+action);
-    if (motion) {
-      assert(dialog.open && dialog.lastAnimation.onfinish,"Missing return animation");
-      dialog.lastAnimation.onfinish();
-    }
-    assert(!dialog.open && trigger.focused,"Focus return");
-  }
-  await clipboard.click();
-  assert(copied===clipboard.dataset.email,"copy address");
-  return "Menu, filters, project dialogs, deep links, focus and clipboard passed with motion "+(motion?"on.":"off.");
+for (const asset of ['assets/css/portfolio.css','assets/resume.pdf']) {
+  if (!readFileSync(asset).equals(readFileSync(join('dist', asset)))) throw Error('Modified asset ' + asset)
 }
-
-// Simulate scroll entry separately from the gallery so non-project pages are covered too.
-function testMotion(script) {
-  const assert=(ok,msg)=>{ if(!ok) throw Error(msg); };
-  function setup(allowed,supported=true) {
-    const targets=[false,true,false].map(skip=>({
-      matches:()=>skip, classes:new Set(),
-      get classList(){ return {add:k=>this.classes.add(k),remove:k=>this.classes.delete(k)}; }
-    }));
-    const active=new Set();
-    let enter,change;
-    const media={matches:allowed,addEventListener(type,fn){change=fn}};
-    const stub={addEventListener(){},classList:{toggle(){}}};
-    const doc={
-      addEventListener(){},
-      querySelector:s=>["#menu","#navmenu","#header"].includes(s)?stub:null,
-      querySelectorAll:s=>s===".copy-email"?[]:targets
-    };
-    const win={scrollY:0,addEventListener(){}};
-    if (supported) win.IntersectionObserver=class {
-      constructor(fn){ enter=fn; }
-      observe(target){ active.add(target); }
-      unobserve(target){ active.delete(target); }
-      disconnect(){ active.clear(); }
-    };
-    new Function("document","window","matchMedia",script)(doc,win,q=>q.includes("prefers-reduced-motion")?media:stub);
-    return {targets,active,enter,change};
-  }
-  function checkReplay(enabled) {
-    const events=[],properties=new Map();
-    const replay={addEventListener(k,f){this[k]=f}};
-    const stage={
-      addEventListener(k,f){this[k]=f},querySelector:()=>replay,
-      getBoundingClientRect:()=>({left:0,top:0,width:300,height:300}),
-      style:{setProperty(k,v){properties.set(k,v)}}
-    };
-    const hero={classList:{add:k=>events.push("+"+k),remove:k=>events.push("-"+k)}};
-    const stub={addEventListener(){},classList:{toggle(){}}};
-    const doc={addEventListener(){}, querySelectorAll:()=>[], querySelector:s=>
-      ({".stage":stage,"#hero":hero,"#header":stub,"#navmenu":stub,"#menu":stub})[s]};
-    const win={scrollY:0,addEventListener(){},requestAnimationFrame(fn){this.frame=fn;return 1}};
-    new Function("document","window","matchMedia",script)(doc,win,()=>({matches:enabled,addEventListener(){}}));
-    assert(replay.hidden===!enabled,"Intro control preference");
-    stage.pointermove({clientX:270,clientY:30,pointerType:"touch"});
-    assert(!win.frame,"Touch should not start pointer effects");
-    stage.pointermove({clientX:270,clientY:30,pointerType:"mouse"});
-    assert(!!win.frame===enabled,"Pointer motion preference");
-    if (enabled) {
-      replay.click();
-      assert(events.join(",")==="+restarting,-restarting","Replay must restart and reset");
-      win.frame();
-      assert(parseFloat(properties.get("--x"))>0 && parseFloat(properties.get("--y"))<0,"Portrait depth direction");
-      stage.pointerleave();
-      assert(properties.get("--x")==="0px" && properties.get("--y")==="0px","Portrait should return to rest");
-    }
-  }
-  checkReplay(true);
-  checkReplay(false);
-  assert(!setup(false).enter,"Reduced motion started an observer");
-  assert(!setup(true,false).enter,"Unsupported observer fallback failed");
-  const {targets,active,enter,change}=setup(true);
-  assert(active.size===3 && targets.every(t=>!t.classes.size),"Content changed before entry");
-  enter(targets.map((target,i)=>({target,isIntersecting:i<2})));
-  assert(targets[0].classes.has("in-view"),"Section did not animate");
-  assert(!targets[1].classes.size && !targets[2].classes.size,"Animated a focused or off-screen section");
-  assert(active.size===1 && active.has(targets[2]),"Already visible sections still observed");
-  change();
-  assert(!active.size && targets.every(t=>!t.classes.size),"Preference change left motion enabled");
-  return "Scroll entry, focus, reduced motion and observer fallback passed.";
-}
-
-const base = dirname(dirname(fileURLToPath(import.meta.url)));
-const files = {};
-const names = new Set();
-function collect(dir) {
-  for (const entry of readdirSync(dir,{withFileTypes:true})) {
-    if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
-    const path = join(dir,entry.name);
-    if (entry.isDirectory()) {
-      collect(path);
-      continue;
-    }
-    const key = relative(base,path).split(sep).join("/");
-    names.add(key);
-    if (/\.html$/.test(key) || ["content.json","assets/resume.pdf","assets/css/portfolio.css","assets/js/contact.js","assets/js/portfolio.js"].includes(key)) {
-      files[key]=readFileSync(path,"utf8");
-    }
-  }
-}
-collect(base);
-console.log(verify(files,names));
-console.log(testMotion(files["assets/js/portfolio.js"]));
-console.log(await testContact(files["assets/js/contact.js"]));
-const projects = JSON.parse(files["content.json"]).projects;
-console.log(await testInteractions(files["assets/js/portfolio.js"],projects,true));
-console.log(await testInteractions(files["assets/js/portfolio.js"],projects.filter(p=>p.featured)));
+console.log(verify(files,names))
