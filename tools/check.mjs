@@ -89,6 +89,29 @@ function verify(files, existing) {
     assert(pdfText.includes(normalize(s)), "PDF missing "+s);
     assert(files["resume.html"].includes(s.replace(/&/g,"&amp;")),"Online résumé missing "+s);
   }
+  const sitemap = readFileSync('dist/sitemap.xml','utf8');
+  const root = 'https://www.fayaskp.com/';
+  assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+root+'sitemap.xml'), 'Missing sitemap directive');
+  for (const file of pages) {
+    const html = files[file];
+    const url = file === 'index.html' ? root : root + file;
+    assert(html.includes('<link rel="canonical" href="'+url+'"'), file+' canonical');
+    const listed = sitemap.includes('<loc>'+url+'</loc>');
+    assert(listed === pages.slice(0,6).includes(file), file+' sitemap inclusion');
+    assert(listed !== html.includes('content="noindex,follow"'), file+' indexing directive');
+  }
+  for (const file of ['index.html','about.html']) {
+    const html = readFileSync(join('dist',file),'utf8');
+    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert(json, file+' missing structured data');
+    const graph = JSON.parse(json[1])['@graph'];
+    const person = graph.find(item => item['@type'] === 'Person');
+    assert(person?.name === c.name && Object.values(c.social).every(link => person.sameAs.includes(link.split('?')[0])), file+' profile identity');
+    if (file === 'about.html') assert(graph.some(item => item['@type'] === 'ProfilePage' && item.mainEntity['@id'] === person['@id']), 'About profile');
+    else for (const image of [c.aboutPhoto,c.portrait]) {
+      assert(person.image.includes(root+image) && sitemap.includes('<image:loc>'+root+image+'</image:loc>'), 'Missing portrait '+image);
+    }
+  }
   const style=files["assets/css/portfolio.css"];
   assert(style.includes("prefers-reduced-motion") && style.includes("focus-visible"),"Reduced motion or focus state missing");
   assert(style.split("{").length===style.split("}").length,"CSS braces");

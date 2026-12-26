@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
+import { canonical, indexed, pageTitle, photos, searchData } from './seo'
 import { App } from './App'
 import { c, routes, type Route } from './content'
 
@@ -12,7 +13,8 @@ function versioned(path: string) {
 }
 
 export function renderPage(file: Route, client: string, dev = false) {
-  const [title, description] = routes[file]
+  const [, description] = routes[file]
+  const title = pageTitle(file)
   const pdf = versioned('assets/resume.pdf')
   const css = versioned('assets/css/portfolio.css')
   return '<!doctype html>\n' + renderToString(<html lang="en">
@@ -20,7 +22,19 @@ export function renderPage(file: Route, client: string, dev = false) {
       <meta charSet="utf-8"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <meta name="theme-color" content="#fcfcfa"/>
-      <title>{file === 'index.html' ? c.name + ' | ' + c.role : title + ' | ' + c.name}</title>
+      <title>{title}</title>
+      <link rel="canonical" href={canonical(file)}/>
+      <meta name="robots" content={indexed(file) ? 'max-image-preview:large' : 'noindex,follow'}/>
+      <meta property="og:site_name" content={c.name}/>
+      <meta property="og:type" content="website"/>
+      <meta property="og:url" content={canonical(file)}/>
+      <meta property="og:title" content={title}/>
+      <meta property="og:description" content={description}/>
+      <meta property="og:image" content={photos[0]}/>
+      <meta property="og:image:alt" content={'Portrait of ' + c.name}/>
+      <meta name="twitter:card" content="summary"/>
+      <meta name="twitter:image" content={photos[0]}/>
+      {indexed(file) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: searchData(file) }}/>}
       <meta name="description" content={description}/>
       <link rel="icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48"/>
       <link rel="icon" href="assets/img/favicon-96.png?v=2" type="image/png" sizes="96x96"/>

@@ -150,6 +150,8 @@ p,dd,.features { color:var(--gray); letter-spacing:-.012em; text-wrap:pretty }
 dt { font-weight:680 }
 dd { min-width:0; overflow-wrap:anywhere }
 .summary>p { max-width:80ch }
+.hero-profiles { margin-top:.9rem; font-size:.94rem }
+.hero-profiles a { text-decoration:underline; text-underline-offset:.24em; text-decoration-color:var(--line) }
 .summary .social { margin-top:1.2rem }
 .resume-cols { grid-template-columns:.85fr 1.15fr; margin-top:3.3rem }
 .resume-cols h2 { font-size:clamp(1.75rem,2.45vw,2.25rem); margin-bottom:1.5rem }
@@ -253,7 +255,7 @@ dialog .cover { border-radius:0; max-height:33vh }
   .copy h1 { font-size:clamp(3.5rem,15.5vw,5.65rem); margin:.2rem 0 .64rem }
   .role { font-size:clamp(1.5rem,6.5vw,2.05rem) }
   .blurb { text-wrap:balance; max-width:min(26em,100%); margin-inline:auto; line-height:1.6 }
-  .copy .actions { justify-content:center }
+  .copy .actions,.hero-profiles { justify-content:center }
   .stage { width:min(100%,25rem); aspect-ratio:1.07; margin:2.1rem auto 0 }
   .stage img { right:2% }
   .disc { width:82%; left:13%; top:10% }

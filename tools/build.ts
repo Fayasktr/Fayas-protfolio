@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { build } from 'vite'
 import { c, isRoute, routes } from '../src/content'
+import { canonical, indexed, photos, root } from '../src/seo'
 import { renderPage } from '../src/render'
 
 const result = await build()
@@ -25,3 +26,16 @@ for (const path of assets) {
 for (const file of Object.keys(routes)) {
   if (isRoute(file)) writeFileSync(join('dist', file), renderPage(file, client.fileName))
 }
+
+const sitemap = Object.keys(routes).filter(isRoute).filter(indexed).map(file => {
+  const images = file === 'index.html' ? photos : file === 'about.html' ? photos.slice(0, 1) : []
+  return '  <url><loc>' + canonical(file) + '</loc>' +
+    images.map(src => '<image:image><image:loc>' + src + '</image:loc></image:image>').join('') +
+    '</url>'
+})
+writeFileSync('dist/sitemap.xml', [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+  ...sitemap, '</urlset>', ''
+].join('\n'))
+writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + root + 'sitemap.xml\n')

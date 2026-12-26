@@ -25,6 +25,12 @@ export function Hero() {
           <a className="btn primary to-work" href="#projects">View projects<Icon name="down"/></a>
           <LinkedIn/>
         </div>
+        <nav className="social hero-profiles" aria-label="More profiles">
+          {Object.entries(c.social).filter(([name]) => name !== 'LinkedIn').map(([name, url]) =>
+            <a key={name} href={url.split('?')[0]} rel="me noopener noreferrer" target="_blank">
+              {name}<span className="sr"> (new tab)</span>
+            </a>)}
+        </nav>
       </div>
       <div className="stage" ref={stage}>
         <div className="disc" aria-hidden="true">
