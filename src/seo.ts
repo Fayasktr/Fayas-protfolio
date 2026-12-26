@@ -15,6 +15,7 @@ export function searchData(file: Route) {
     givenName, alternateName: [givenName, instagram, github],
     description: c.about[0], mainEntityOfPage: { '@id': absolute('about.html#page') },
     jobTitle: c.role, image: about ? [photos[0]] : photos,
+    homeLocation: { '@type': 'Place', name: c.city },
     sameAs: Object.values(c.social)
   }
   const images = person.image.map((src, i) => ({
@@ -38,6 +39,6 @@ export function searchData(file: Route) {
 
 export function pageTitle(file: Route) {
   if (file === 'about.html') return 'About ' + c.name + ' | ' + c.role + ' (@' + instagram + ')'
-  return file === 'index.html' ? c.name + ' | ' + c.role + ' in ' + c.city
+  return file === 'index.html' ? c.name + ' | ' + c.role + ' from ' + c.city
     : routes[file][0] + ' | ' + c.name
 }

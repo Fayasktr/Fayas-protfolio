@@ -26,7 +26,7 @@ export function About({ embedded = false }: { embedded?: boolean }) {
       <div>
         <img loading={embedded ? "lazy" : undefined} className="about-img" src={c.aboutPhoto} width="1254" height="1254" alt={portraitAlt}/>
         <Facts rows={[
-          ['Based in', c.city], ['Education', c.education.map(e => e.degree).join(' · ')],
+          ['Hometown', c.city], ['Education', c.education.map(e => e.degree).join(' · ')],
           ['Email', <Email/>], ['Phone', <Phone/>], ['Languages', c.languages.join(', ')]
         ]}/>
       </div>
@@ -38,7 +38,7 @@ export function About({ embedded = false }: { embedded?: boolean }) {
           and on GitHub as <a className="text-link" rel="me" href={c.social.GitHub}>@{github}</a>.
         </p>
         {c.about.map(text => <p key={text}>{text}</p>)}
-        <p>{'I’m a ' + c.training.role + ' at ' + c.training.organisation + ' in Kochi. I write and test Node.js services and review teammates’ code during Scrum sprints.'}</p>
+        <p>{'I’m a ' + c.training.role + ' at ' + c.training.organisation + ' (Kochi training centre). I write and test Node.js services and review teammates’ code during Scrum sprints.'}</p>
         <div className="actions"><a className="btn dark" href={embedded ? '#resume' : 'resume.html'}>View résumé</a><LinkedIn/></div>
       </div>
     </section>

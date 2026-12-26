@@ -93,7 +93,7 @@ export function Contact({ embedded = false }: { embedded?: boolean }) {
     <Intro embedded={embedded} title="Let’s talk" description="Have a project in mind? Tell me what you’d like to build."/>
     <div className="contact-grid">
       <div>
-        <Facts rows={[['Email', <Email/>], ['Phone', <Phone/>], ['Address', c.address]]}/>
+        <Facts rows={[['Email', <Email/>], ['Phone', <Phone/>], ['Address', c.address + ', ' + c.city]]}/>
         <div className="actions"><LinkedIn/><CopyEmail/></div>
         <iframe title="Map of Karathur, Kerala" src={c.map} width="480" height="280"
           loading="lazy" allowFullScreen referrerPolicy="no-referrer-when-downgrade"/>
