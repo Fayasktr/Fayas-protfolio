@@ -22,6 +22,7 @@ export function renderPage(file: Route, client: string, dev = false) {
       <meta charSet="utf-8"/>
       <meta name="viewport" content="width=device-width, initial-scale=1"/>
       <meta name="theme-color" content="#fcfcfa"/>
+      {file === 'index.html' && <meta name="google-site-verification" content="Du0eHmLI7M09A0ucp4U7dYrhi2OnzfIdLWZUNfkLkdU"/>}
       <title>{title}</title>
       <link rel="canonical" href={canonical(file)}/>
       <meta name="robots" content={indexed(file) ? 'max-image-preview:large' : 'noindex,follow'}/>
