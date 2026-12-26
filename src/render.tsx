@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { canonical, indexed, pageTitle, photos, searchData } from './seo'
 import { App } from './App'
-import { c, routes, type Route } from './content'
+import { c, givenName, portraitAlt, routes, type Route } from './content'
 
 // Match the original cache keys so unchanged CSS and PDF URLs stay identical.
 function versioned(path: string) {
@@ -27,12 +27,17 @@ export function renderPage(file: Route, client: string, dev = false) {
       <link rel="canonical" href={canonical(file)}/>
       <meta name="robots" content={indexed(file) ? 'max-image-preview:large' : 'noindex,follow'}/>
       <meta property="og:site_name" content={c.name}/>
-      <meta property="og:type" content="website"/>
+      <meta property="og:type" content={file === 'about.html' ? 'profile' : 'website'}/>
+      {file === 'about.html' && <meta property="profile:first_name" content={givenName}/>}
+      <meta name="author" content={c.name}/>
       <meta property="og:url" content={canonical(file)}/>
       <meta property="og:title" content={title}/>
       <meta property="og:description" content={description}/>
       <meta property="og:image" content={photos[0]}/>
-      <meta property="og:image:alt" content={'Portrait of ' + c.name}/>
+      <meta property="og:image:alt" content={portraitAlt}/>
+      <meta property="og:image:width" content="1254"/>
+      <meta property="og:image:height" content="1254"/>
+      <meta name="twitter:image:alt" content={portraitAlt}/>
       <meta name="twitter:card" content="summary"/>
       <meta name="twitter:image" content={photos[0]}/>
       {indexed(file) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: searchData(file) }}/>}

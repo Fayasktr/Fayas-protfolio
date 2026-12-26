@@ -88,7 +88,7 @@ export function Header({ file }: { file: Route }) {
 export function Footer({ file }: { file: Route }) {
   return <footer id="footer">
     <div className="wrap footer-top">
-      <div><strong>{c.name}</strong><p>{c.focus}</p></div>
+      <div><strong><a href="about.html">{c.name}</a></strong><p>{c.focus}</p></div>
       <nav className="social" aria-label="Social profiles">
         {Object.entries(c.social).map(([name, url]) => <External key={name} href={url}>{name}</External>)}
       </nav>

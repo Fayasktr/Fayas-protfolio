@@ -107,6 +107,13 @@ function verify(files, existing) {
     const graph = JSON.parse(json[1])['@graph'];
     const person = graph.find(item => item['@type'] === 'Person');
     assert(person?.name === c.name && Object.values(c.social).every(link => person.sameAs.includes(link.split('?')[0])), file+' profile identity');
+    const handle = new URL(c.social.Instagram).pathname.split('/')[1];
+    assert(person.alternateName.includes(c.name.split(' ')[0]) && person.alternateName.includes(handle), file+' missing name or handle');
+    assert(html.includes('@'+handle) && person.sameAs.includes(c.social.Instagram), file+' Instagram identity');
+    for (const url of person.image) {
+      const image = graph.find(item => item['@type'] === 'ImageObject' && item.contentUrl === url);
+      assert(image?.about['@id'] === person['@id'] && image.name.includes(c.name), file+' missing named photo');
+    }
     if (file === 'about.html') assert(graph.some(item => item['@type'] === 'ProfilePage' && item.mainEntity['@id'] === person['@id']), 'About profile');
     else for (const image of [c.aboutPhoto,c.portrait]) {
       assert(person.image.includes(root+image) && sitemap.includes('<image:loc>'+root+image+'</image:loc>'), 'Missing portrait '+image);

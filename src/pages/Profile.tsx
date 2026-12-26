@@ -1,4 +1,4 @@
-import { c } from '../content'
+import { c, givenName, github, instagram, portraitAlt } from '../content'
 import { Connect, Email, External, Facts, Intro, LinkedIn, Phone, Tags } from '../components/Common'
 
 export function Skills({ embedded = false }: { embedded?: boolean }) {
@@ -24,14 +24,19 @@ export function About({ embedded = false }: { embedded?: boolean }) {
   return <>
     <section className="wrap section about" id="about">
       <div>
-        <img loading={embedded ? "lazy" : undefined} className="about-img" src={c.aboutPhoto} alt={'Portrait of ' + c.name}/>
+        <img loading={embedded ? "lazy" : undefined} className="about-img" src={c.aboutPhoto} width="1254" height="1254" alt={portraitAlt}/>
         <Facts rows={[
           ['Based in', c.city], ['Education', c.education.map(e => e.degree).join(' · ')],
           ['Email', <Email/>], ['Phone', <Phone/>], ['Languages', c.languages.join(', ')]
         ]}/>
       </div>
       <div>
-        <Intro embedded={embedded} title="About me"/><h2 className="sub">{c.focus}</h2>
+        <Intro embedded={embedded} title={embedded ? 'About me' : 'About ' + c.name}/>
+        <h2 className="sub">{c.focus}</h2>
+        <p>Hi, I’m {givenName}. You can find me on Instagram as{' '}
+          <a className="text-link" rel="me" href={c.social.Instagram}>@{instagram}</a>{' '}
+          and on GitHub as <a className="text-link" rel="me" href={c.social.GitHub}>@{github}</a>.
+        </p>
         {c.about.map(text => <p key={text}>{text}</p>)}
         <p>{'I’m a ' + c.training.role + ' at ' + c.training.organisation + ' in Kochi. I write and test Node.js services and review teammates’ code during Scrum sprints.'}</p>
         <div className="actions"><a className="btn dark" href={embedded ? '#resume' : 'resume.html'}>View résumé</a><LinkedIn/></div>

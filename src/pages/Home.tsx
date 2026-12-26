@@ -1,5 +1,5 @@
 import { Fragment, useRef } from 'react'
-import { c } from '../content'
+import { c, instagram, speakerAlt } from '../content'
 import { useMotion, usePointerDepth } from '../motion'
 import { Icon, LinkedIn, Period } from '../components/Common'
 
@@ -27,8 +27,8 @@ export function Hero() {
         </div>
         <nav className="social hero-profiles" aria-label="More profiles">
           {Object.entries(c.social).filter(([name]) => name !== 'LinkedIn').map(([name, url]) =>
-            <a key={name} href={url.split('?')[0]} rel="me noopener noreferrer" target="_blank">
-              {name}<span className="sr"> (new tab)</span>
+            <a key={name} href={url} rel="me noopener noreferrer" target="_blank">
+              {name === 'Instagram' ? 'Instagram @' + instagram : name}<span className="sr"> (new tab)</span>
             </a>)}
         </nav>
       </div>
@@ -44,7 +44,7 @@ export function Hero() {
           <svg className="sketch braces" viewBox="0 0 75 63" aria-hidden="true"><path pathLength="1" d="M24 4C5 2 24 28 4 31c20 3 1 29 20 28M51 4c19-2 0 24 20 27-20 3-1 29-20 28"/></svg>Node.js
         </div>
         <button className="replay" type="button" hidden={!motion} onClick={replay}><Icon name="replay"/>Replay intro</button>
-        <img src={c.portrait} width="1254" height="1254" fetchPriority="high" alt={c.name + " speaking into a microphone"}/>
+        <img src={c.portrait} width="1254" height="1254" fetchPriority="high" alt={speakerAlt}/>
       </div>
     </div>
     </section>

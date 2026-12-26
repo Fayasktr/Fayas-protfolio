@@ -144,8 +144,9 @@ p,dd,.features { color:var(--gray); letter-spacing:-.012em; text-wrap:pretty }
 .practice,.summary { background:#f6e6db; border-radius:1.4rem; padding:clamp(1.3rem,3vw,2.75rem) }
 .practice { margin-top:1.75rem }
 .about { grid-template-columns:.9fr 1.1fr }
-.about-img { width:100%; max-height:29rem; border-radius:1.4rem; object-fit:cover; object-position:50% 34% }
+.about-img { width:100%; height:auto; max-height:29rem; border-radius:1.4rem; object-fit:cover; object-position:50% 34% }
 .about .sub,.about .facts { margin-top:2rem }
+.about p .text-link { padding:0; white-space:nowrap }
 .facts>div { display:grid; grid-template-columns:6.3rem 1fr; gap:1rem; padding:1rem 0; border-bottom:1px solid var(--line) }
 dt { font-weight:680 }
 dd { min-width:0; overflow-wrap:anywhere }
